@@ -3,19 +3,21 @@
 package epostix
 
 type resources struct {
-	Analytics    *AnalyticsResource
-	APIKeys      *APIKeysResource
-	Attachments  *AttachmentsResource
-	Broadcasts   *BroadcastsResource
-	Contacts     *ContactsResource
-	Domains      *DomainsResource
-	Emails       *EmailsResource
-	Events       *EventsResource
-	Inbound      *InboundResource
-	Suppressions *SuppressionsResource
-	Tags         *TagsResource
-	Templates    *TemplatesResource
-	Webhooks     *WebhooksResource
+	Analytics     *AnalyticsResource
+	APIKeys       *APIKeysResource
+	Attachments   *AttachmentsResource
+	Broadcasts    *BroadcastsResource
+	ContactEvents *ContactEventsResource
+	Contacts      *ContactsResource
+	CustomFields  *CustomFieldsResource
+	Domains       *DomainsResource
+	Emails        *EmailsResource
+	Events        *EventsResource
+	Inbound       *InboundResource
+	Suppressions  *SuppressionsResource
+	Tags          *TagsResource
+	Templates     *TemplatesResource
+	Webhooks      *WebhooksResource
 }
 
 func (r *TemplatesResource) attachChildren(client *Client) {
@@ -28,19 +30,21 @@ func (r *WebhooksResource) attachChildren(client *Client) {
 
 func buildResources(client *Client) resources {
 	built := resources{
-		Analytics:    &AnalyticsResource{client: client},
-		APIKeys:      &APIKeysResource{client: client},
-		Attachments:  &AttachmentsResource{client: client},
-		Broadcasts:   &BroadcastsResource{client: client},
-		Contacts:     &ContactsResource{client: client},
-		Domains:      &DomainsResource{client: client},
-		Emails:       &EmailsResource{client: client},
-		Events:       &EventsResource{client: client},
-		Inbound:      &InboundResource{client: client},
-		Suppressions: &SuppressionsResource{client: client},
-		Tags:         &TagsResource{client: client},
-		Templates:    &TemplatesResource{client: client},
-		Webhooks:     &WebhooksResource{client: client},
+		Analytics:     &AnalyticsResource{client: client},
+		APIKeys:       &APIKeysResource{client: client},
+		Attachments:   &AttachmentsResource{client: client},
+		Broadcasts:    &BroadcastsResource{client: client},
+		ContactEvents: &ContactEventsResource{client: client},
+		Contacts:      &ContactsResource{client: client},
+		CustomFields:  &CustomFieldsResource{client: client},
+		Domains:       &DomainsResource{client: client},
+		Emails:        &EmailsResource{client: client},
+		Events:        &EventsResource{client: client},
+		Inbound:       &InboundResource{client: client},
+		Suppressions:  &SuppressionsResource{client: client},
+		Tags:          &TagsResource{client: client},
+		Templates:     &TemplatesResource{client: client},
+		Webhooks:      &WebhooksResource{client: client},
 	}
 
 	built.Templates.attachChildren(client)

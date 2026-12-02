@@ -17,7 +17,7 @@ func Example() {
 	email, err := client.Emails.SendEmail(context.Background(), &epostix.EmailCreate{
 		From:    epostix.Addr("billing@mailer.example.com"),
 		To:      []string{"delivered@epostix.dev"},
-		Subject: "Your receipt",
+		Subject: new("Your receipt"),
 		Text:    ptr("Your order is confirmed."),
 	}, epostix.WithIdempotencyKey("order-4821-receipt"))
 	if err != nil {
@@ -172,7 +172,7 @@ func ExampleOutcomeUnknownError() {
 	_, err := client.Emails.SendEmail(context.Background(), &epostix.EmailCreate{
 		From:    epostix.Addr("billing@mailer.example.com"),
 		To:      []string{"delivered@epostix.dev"},
-		Subject: "Your receipt",
+		Subject: new("Your receipt"),
 	}, epostix.WithIdempotencyKey("order-4821-receipt"))
 
 	var unknown *epostix.OutcomeUnknownError

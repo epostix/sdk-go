@@ -20,8 +20,26 @@ func (r *InboundResource) GetInboundEmailRaw(
 	inboundID string,
 	opts ...RequestOption,
 ) (*RawContent, error) {
-	if r.client.configErr != nil {
-		return nil, r.client.configErr
+	return r.client.fetchRaw(ctx, operations.GetInboundEmailRaw, inboundID, "the raw message", opts)
+}
+
+func (r *ContactsResource) DownloadContactExport(
+	ctx context.Context,
+	exportID string,
+	opts ...RequestOption,
+) (*RawContent, error) {
+	return r.client.fetchRaw(ctx, operations.DownloadContactExport, exportID, "the export file", opts)
+}
+
+func (c *Client) fetchRaw(
+	ctx context.Context,
+	spec operationSpec,
+	id string,
+	subject string,
+	opts []RequestOption,
+) (*RawContent, error) {
+	if c.configErr != nil {
+		return nil, c.configErr
 	}
 
 	config := requestConfig{}
@@ -29,16 +47,14 @@ func (r *InboundResource) GetInboundEmailRaw(
 		opt(&config)
 	}
 
-	spec := operations.GetInboundEmailRaw
-
-	path, err := buildPath(spec, []string{inboundID})
+	path, err := buildPath(spec, []string{id})
 	if err != nil {
 		return nil, err
 	}
 
-	response, err := r.client.doAttempt(ctx, spec, r.client.baseURL+path, nil, "", config)
+	response, err := c.doAttempt(ctx, spec, c.baseURL+path, nil, "", config)
 	if err != nil {
-		return nil, &TransportError{Message: "the raw message could not be fetched", Cause: err}
+		return nil, &TransportError{Message: subject + " could not be fetched", Cause: err}
 	}
 
 	meta := metaFrom(response, 1, 0, "")

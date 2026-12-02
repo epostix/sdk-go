@@ -25,19 +25,21 @@ const (
 )
 
 type Client struct {
-	Emails       *EmailsResource
-	Templates    *TemplatesResource
-	Attachments  *AttachmentsResource
-	Domains      *DomainsResource
-	Events       *EventsResource
-	Inbound      *InboundResource
-	Analytics    *AnalyticsResource
-	Broadcasts   *BroadcastsResource
-	Contacts     *ContactsResource
-	Tags         *TagsResource
-	Suppressions *SuppressionsResource
-	Webhooks     *WebhooksResource
-	APIKeys      *APIKeysResource
+	Emails        *EmailsResource
+	Templates     *TemplatesResource
+	Attachments   *AttachmentsResource
+	Domains       *DomainsResource
+	Events        *EventsResource
+	Inbound       *InboundResource
+	Analytics     *AnalyticsResource
+	Broadcasts    *BroadcastsResource
+	Contacts      *ContactsResource
+	CustomFields  *CustomFieldsResource
+	ContactEvents *ContactEventsResource
+	Tags          *TagsResource
+	Suppressions  *SuppressionsResource
+	Webhooks      *WebhooksResource
+	APIKeys       *APIKeysResource
 
 	apiKey         string
 	baseURL        string
@@ -117,7 +119,7 @@ func New(apiKey string, opts ...Option) *Client {
 	client := &Client{
 		apiKey:         apiKey,
 		baseURL:        ProductionBaseURL,
-		userAgent:      "epostix-go/1.4.0",
+		userAgent:      "epostix-go/1.5.0",
 		httpClient:     &http.Client{},
 		ownsHTTPClient: true,
 		retryPolicy:    DefaultRetryPolicy(),
@@ -143,6 +145,8 @@ func New(apiKey string, opts ...Option) *Client {
 	client.Analytics = built.Analytics
 	client.Broadcasts = built.Broadcasts
 	client.Contacts = built.Contacts
+	client.CustomFields = built.CustomFields
+	client.ContactEvents = built.ContactEvents
 	client.Tags = built.Tags
 	client.Suppressions = built.Suppressions
 	client.Webhooks = built.Webhooks

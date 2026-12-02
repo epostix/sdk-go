@@ -112,6 +112,14 @@ func (r *APIKeysResource) GetAPIKeyUsageIterator(ctx context.Context, aPIKeyID s
 	}, opts...)
 }
 
+func (r *APIKeysResource) GetIntegrationContext(ctx context.Context, opts ...RequestOption) (*IntegrationContext, error) {
+	req := &requestInput{
+		op: operations.GetIntegrationContext,
+	}
+
+	return execute[IntegrationContext](ctx, r.client, req, opts...)
+}
+
 func (r *APIKeysResource) ListAPIKeys(ctx context.Context, params *ListAPIKeysParams, opts ...RequestOption) (*APIKeyListResponse, error) {
 	req := &requestInput{
 		op:    operations.ListAPIKeys,

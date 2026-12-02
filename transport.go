@@ -35,10 +35,11 @@ type operationSpec struct {
 }
 
 type requestInput struct {
-	op    operationSpec
-	path  []string
-	query url.Values
-	body  any
+	op     operationSpec
+	path   []string
+	query  url.Values
+	header http.Header
+	body   any
 }
 
 type paginateInput struct {
@@ -143,6 +144,9 @@ func execute[T any](ctx context.Context, client *Client, input *requestInput, op
 	}
 
 	config := requestConfig{}
+	for name := range input.header {
+		WithRequestHeader(name, input.header.Get(name))(&config)
+	}
 	for _, opt := range opts {
 		opt(&config)
 	}

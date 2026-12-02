@@ -2,6 +2,8 @@ package epostix
 
 import (
 	"context"
+	"errors"
+	"io"
 	"net/http"
 	"net/http/httptest"
 	"testing"
@@ -78,5 +80,55 @@ func TestAnOversizeUploadNeverReachesTheNetwork(t *testing.T) {
 
 	if requests != 0 {
 		t.Fatalf("the size projection must run before any network call, saw %d requests", requests)
+	}
+}
+
+func TestTheExportFileStreamsFromItsOwnPath(t *testing.T) {
+	var path string
+
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		path = r.URL.Path
+		w.Header().Set("Content-Type", "application/octet-stream")
+		w.Write([]byte("email\na@example.com\n"))
+	}))
+	defer server.Close()
+
+	client := New("tix_test_abc", WithBaseURL(server.URL), WithRetryPolicy(DisabledRetryPolicy()))
+
+	file, err := client.Contacts.DownloadContactExport(context.Background(), "exp_1")
+	if err != nil {
+		t.Fatalf("export download: %v", err)
+	}
+	defer file.Body.Close()
+
+	content, err := io.ReadAll(file.Body)
+	if err != nil {
+		t.Fatalf("read export: %v", err)
+	}
+
+	if path != "/contacts/exports/exp_1/file" {
+		t.Fatalf("export download hit %q", path)
+	}
+
+	if string(content) != "email\na@example.com\n" || file.ContentType != "application/octet-stream" {
+		t.Fatalf("unexpected export %q (%s)", content, file.ContentType)
+	}
+}
+
+func TestARevokedExportSurfacesTheAPIError(t *testing.T) {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusForbidden)
+		w.Write([]byte(`{"type":"export_access_revoked","message":"revoked"}`))
+	}))
+	defer server.Close()
+
+	client := New("tix_test_abc", WithBaseURL(server.URL), WithRetryPolicy(DisabledRetryPolicy()))
+
+	_, err := client.Contacts.DownloadContactExport(context.Background(), "exp_1")
+
+	var apiErr *APIError
+	if !errors.As(err, &apiErr) || apiErr.Type != APIErrorTypeExportAccessRevoked {
+		t.Fatalf("expected export_access_revoked, got %v", err)
 	}
 }

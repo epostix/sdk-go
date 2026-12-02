@@ -80,86 +80,135 @@ type APIErrorPayload struct {
 	Type      APIErrorType  `json:"type"`
 	Details   []ErrorDetail `json:"details,omitempty"`
 	DocURL    *string       `json:"doc_url,omitempty"`
+	Retryable *bool         `json:"retryable,omitempty"`
 }
 
 type APIErrorType string
 
 const (
-	APIErrorTypeInvalidRequest        APIErrorType = "invalid_request"
-	APIErrorTypeValidationError       APIErrorType = "validation_error"
-	APIErrorTypeUnsupportedMediaType  APIErrorType = "unsupported_media_type"
-	APIErrorTypePayloadTooLarge       APIErrorType = "payload_too_large"
-	APIErrorTypeMethodNotAllowed      APIErrorType = "method_not_allowed"
-	APIErrorTypeNotFound              APIErrorType = "not_found"
-	APIErrorTypeAuthenticationFailed  APIErrorType = "authentication_failed"
-	APIErrorTypeAPIKeyExpired         APIErrorType = "api_key_expired"
-	APIErrorTypeInsufficientScope     APIErrorType = "insufficient_scope"
-	APIErrorTypeAPIKeyIPRestricted    APIErrorType = "api_key_ip_restricted"
-	APIErrorTypeDomainScopeRestricted APIErrorType = "domain_scope_restricted"
-	APIErrorTypeWorkspaceSuspended    APIErrorType = "workspace_suspended"
-	APIErrorTypeTestModeRestricted    APIErrorType = "test_mode_restricted"
-	APIErrorTypeDomainNotFound        APIErrorType = "domain_not_found"
-	APIErrorTypeDomainNotVerified     APIErrorType = "domain_not_verified"
-	APIErrorTypeInvalidFromAddress    APIErrorType = "invalid_from_address"
-	APIErrorTypeDuplicateDetected     APIErrorType = "duplicate_detected"
-	APIErrorTypeInvalidSchedule       APIErrorType = "invalid_schedule"
-	APIErrorTypeEmailNotCancellable   APIErrorType = "email_not_cancellable"
-	APIErrorTypeBatchTooLarge         APIErrorType = "batch_too_large"
-	APIErrorTypeTemplateNotFound      APIErrorType = "template_not_found"
-	APIErrorTypeTemplateRenderFailed  APIErrorType = "template_render_failed"
-	APIErrorTypeAttachmentNotFound    APIErrorType = "attachment_not_found"
-	APIErrorTypeAttachmentExpired     APIErrorType = "attachment_expired"
-	APIErrorTypeAttachmentTooLarge    APIErrorType = "attachment_too_large"
-	APIErrorTypeAttachmentFetchFailed APIErrorType = "attachment_fetch_failed"
-	APIErrorTypeRateLimitExceeded     APIErrorType = "rate_limit_exceeded"
-	APIErrorTypeDailyQuotaExceeded    APIErrorType = "daily_quota_exceeded"
-	APIErrorTypeMonthlyQuotaExceeded  APIErrorType = "monthly_quota_exceeded"
-	APIErrorTypeIdempotencyConflict   APIErrorType = "idempotency_conflict"
-	APIErrorTypeIdempotencyInProgress APIErrorType = "idempotency_in_progress"
-	APIErrorTypeAPIKeyInUse           APIErrorType = "api_key_in_use"
-	APIErrorTypeWebhookLimitReached   APIErrorType = "webhook_limit_reached"
-	APIErrorTypeWebhookURLNotAllowed  APIErrorType = "webhook_url_not_allowed"
-	APIErrorTypeInternalError         APIErrorType = "internal_error"
-	APIErrorTypeServiceUnavailable    APIErrorType = "service_unavailable"
+	APIErrorTypeInvalidRequest                  APIErrorType = "invalid_request"
+	APIErrorTypeValidationError                 APIErrorType = "validation_error"
+	APIErrorTypeUnsupportedMediaType            APIErrorType = "unsupported_media_type"
+	APIErrorTypePayloadTooLarge                 APIErrorType = "payload_too_large"
+	APIErrorTypeMethodNotAllowed                APIErrorType = "method_not_allowed"
+	APIErrorTypeNotFound                        APIErrorType = "not_found"
+	APIErrorTypeAuthenticationFailed            APIErrorType = "authentication_failed"
+	APIErrorTypeAPIKeyExpired                   APIErrorType = "api_key_expired"
+	APIErrorTypeInsufficientScope               APIErrorType = "insufficient_scope"
+	APIErrorTypeAPIKeyIPRestricted              APIErrorType = "api_key_ip_restricted"
+	APIErrorTypeDomainScopeRestricted           APIErrorType = "domain_scope_restricted"
+	APIErrorTypeWorkspaceSuspended              APIErrorType = "workspace_suspended"
+	APIErrorTypeWorkspaceInactive               APIErrorType = "workspace_inactive"
+	APIErrorTypeTestModeRestricted              APIErrorType = "test_mode_restricted"
+	APIErrorTypeDomainNotFound                  APIErrorType = "domain_not_found"
+	APIErrorTypeDomainNotVerified               APIErrorType = "domain_not_verified"
+	APIErrorTypeDomainReviewPending             APIErrorType = "domain_review_pending"
+	APIErrorTypeDomainReviewRejected            APIErrorType = "domain_review_rejected"
+	APIErrorTypeInvalidFromAddress              APIErrorType = "invalid_from_address"
+	APIErrorTypeDuplicateDetected               APIErrorType = "duplicate_detected"
+	APIErrorTypeContactErased                   APIErrorType = "contact_erased"
+	APIErrorTypeContactArchived                 APIErrorType = "contact_archived"
+	APIErrorTypeContactNotFound                 APIErrorType = "contact_not_found"
+	APIErrorTypeConsentRequired                 APIErrorType = "consent_required"
+	APIErrorTypeInvalidSchedule                 APIErrorType = "invalid_schedule"
+	APIErrorTypeEmailNotCancellable             APIErrorType = "email_not_cancellable"
+	APIErrorTypeBatchTooLarge                   APIErrorType = "batch_too_large"
+	APIErrorTypeTemplateNotFound                APIErrorType = "template_not_found"
+	APIErrorTypeTemplateRenderFailed            APIErrorType = "template_render_failed"
+	APIErrorTypeAttachmentNotFound              APIErrorType = "attachment_not_found"
+	APIErrorTypeAttachmentExpired               APIErrorType = "attachment_expired"
+	APIErrorTypeAttachmentTooLarge              APIErrorType = "attachment_too_large"
+	APIErrorTypeAttachmentFetchFailed           APIErrorType = "attachment_fetch_failed"
+	APIErrorTypeRateLimitExceeded               APIErrorType = "rate_limit_exceeded"
+	APIErrorTypeDailyQuotaExceeded              APIErrorType = "daily_quota_exceeded"
+	APIErrorTypeMonthlyQuotaExceeded            APIErrorType = "monthly_quota_exceeded"
+	APIErrorTypeIdempotencyConflict             APIErrorType = "idempotency_conflict"
+	APIErrorTypeIdempotencyInProgress           APIErrorType = "idempotency_in_progress"
+	APIErrorTypePreviouslyAcceptedResultExpired APIErrorType = "previously_accepted_result_expired"
+	APIErrorTypeTransactionalSendRefused        APIErrorType = "transactional_send_refused"
+	APIErrorTypeAPIKeyInUse                     APIErrorType = "api_key_in_use"
+	APIErrorTypeWebhookLimitReached             APIErrorType = "webhook_limit_reached"
+	APIErrorTypeWebhookURLNotAllowed            APIErrorType = "webhook_url_not_allowed"
+	APIErrorTypeCustomFieldCalculating          APIErrorType = "custom_field_calculating"
+	APIErrorTypeCustomFieldLimitReached         APIErrorType = "custom_field_limit_reached"
+	APIErrorTypeCustomFieldStateConflict        APIErrorType = "custom_field_state_conflict"
+	APIErrorTypeContactEventLimitReached        APIErrorType = "contact_event_limit_reached"
+	APIErrorTypeContactEventStateConflict       APIErrorType = "contact_event_state_conflict"
+	APIErrorTypeFieldJobStateConflict           APIErrorType = "field_job_state_conflict"
+	APIErrorTypeExportNotReady                  APIErrorType = "export_not_ready"
+	APIErrorTypeExportExpired                   APIErrorType = "export_expired"
+	APIErrorTypeExportAccessRevoked             APIErrorType = "export_access_revoked"
+	APIErrorTypeRestorePackageInvalid           APIErrorType = "restore_package_invalid"
+	APIErrorTypeRestoreMappingConflict          APIErrorType = "restore_mapping_conflict"
+	APIErrorTypePredicateBroken                 APIErrorType = "predicate_broken"
+	APIErrorTypeDependencyConflict              APIErrorType = "dependency_conflict"
+	APIErrorTypePreconditionFailed              APIErrorType = "precondition_failed"
+	APIErrorTypePreconditionRequired            APIErrorType = "precondition_required"
+	APIErrorTypeInternalError                   APIErrorType = "internal_error"
+	APIErrorTypeServiceUnavailable              APIErrorType = "service_unavailable"
 )
 
 var knownAPIErrorType = map[APIErrorType]bool{
-	APIErrorTypeInvalidRequest:        true,
-	APIErrorTypeValidationError:       true,
-	APIErrorTypeUnsupportedMediaType:  true,
-	APIErrorTypePayloadTooLarge:       true,
-	APIErrorTypeMethodNotAllowed:      true,
-	APIErrorTypeNotFound:              true,
-	APIErrorTypeAuthenticationFailed:  true,
-	APIErrorTypeAPIKeyExpired:         true,
-	APIErrorTypeInsufficientScope:     true,
-	APIErrorTypeAPIKeyIPRestricted:    true,
-	APIErrorTypeDomainScopeRestricted: true,
-	APIErrorTypeWorkspaceSuspended:    true,
-	APIErrorTypeTestModeRestricted:    true,
-	APIErrorTypeDomainNotFound:        true,
-	APIErrorTypeDomainNotVerified:     true,
-	APIErrorTypeInvalidFromAddress:    true,
-	APIErrorTypeDuplicateDetected:     true,
-	APIErrorTypeInvalidSchedule:       true,
-	APIErrorTypeEmailNotCancellable:   true,
-	APIErrorTypeBatchTooLarge:         true,
-	APIErrorTypeTemplateNotFound:      true,
-	APIErrorTypeTemplateRenderFailed:  true,
-	APIErrorTypeAttachmentNotFound:    true,
-	APIErrorTypeAttachmentExpired:     true,
-	APIErrorTypeAttachmentTooLarge:    true,
-	APIErrorTypeAttachmentFetchFailed: true,
-	APIErrorTypeRateLimitExceeded:     true,
-	APIErrorTypeDailyQuotaExceeded:    true,
-	APIErrorTypeMonthlyQuotaExceeded:  true,
-	APIErrorTypeIdempotencyConflict:   true,
-	APIErrorTypeIdempotencyInProgress: true,
-	APIErrorTypeAPIKeyInUse:           true,
-	APIErrorTypeWebhookLimitReached:   true,
-	APIErrorTypeWebhookURLNotAllowed:  true,
-	APIErrorTypeInternalError:         true,
-	APIErrorTypeServiceUnavailable:    true,
+	APIErrorTypeInvalidRequest:                  true,
+	APIErrorTypeValidationError:                 true,
+	APIErrorTypeUnsupportedMediaType:            true,
+	APIErrorTypePayloadTooLarge:                 true,
+	APIErrorTypeMethodNotAllowed:                true,
+	APIErrorTypeNotFound:                        true,
+	APIErrorTypeAuthenticationFailed:            true,
+	APIErrorTypeAPIKeyExpired:                   true,
+	APIErrorTypeInsufficientScope:               true,
+	APIErrorTypeAPIKeyIPRestricted:              true,
+	APIErrorTypeDomainScopeRestricted:           true,
+	APIErrorTypeWorkspaceSuspended:              true,
+	APIErrorTypeWorkspaceInactive:               true,
+	APIErrorTypeTestModeRestricted:              true,
+	APIErrorTypeDomainNotFound:                  true,
+	APIErrorTypeDomainNotVerified:               true,
+	APIErrorTypeDomainReviewPending:             true,
+	APIErrorTypeDomainReviewRejected:            true,
+	APIErrorTypeInvalidFromAddress:              true,
+	APIErrorTypeDuplicateDetected:               true,
+	APIErrorTypeContactErased:                   true,
+	APIErrorTypeContactArchived:                 true,
+	APIErrorTypeContactNotFound:                 true,
+	APIErrorTypeConsentRequired:                 true,
+	APIErrorTypeInvalidSchedule:                 true,
+	APIErrorTypeEmailNotCancellable:             true,
+	APIErrorTypeBatchTooLarge:                   true,
+	APIErrorTypeTemplateNotFound:                true,
+	APIErrorTypeTemplateRenderFailed:            true,
+	APIErrorTypeAttachmentNotFound:              true,
+	APIErrorTypeAttachmentExpired:               true,
+	APIErrorTypeAttachmentTooLarge:              true,
+	APIErrorTypeAttachmentFetchFailed:           true,
+	APIErrorTypeRateLimitExceeded:               true,
+	APIErrorTypeDailyQuotaExceeded:              true,
+	APIErrorTypeMonthlyQuotaExceeded:            true,
+	APIErrorTypeIdempotencyConflict:             true,
+	APIErrorTypeIdempotencyInProgress:           true,
+	APIErrorTypePreviouslyAcceptedResultExpired: true,
+	APIErrorTypeTransactionalSendRefused:        true,
+	APIErrorTypeAPIKeyInUse:                     true,
+	APIErrorTypeWebhookLimitReached:             true,
+	APIErrorTypeWebhookURLNotAllowed:            true,
+	APIErrorTypeCustomFieldCalculating:          true,
+	APIErrorTypeCustomFieldLimitReached:         true,
+	APIErrorTypeCustomFieldStateConflict:        true,
+	APIErrorTypeContactEventLimitReached:        true,
+	APIErrorTypeContactEventStateConflict:       true,
+	APIErrorTypeFieldJobStateConflict:           true,
+	APIErrorTypeExportNotReady:                  true,
+	APIErrorTypeExportExpired:                   true,
+	APIErrorTypeExportAccessRevoked:             true,
+	APIErrorTypeRestorePackageInvalid:           true,
+	APIErrorTypeRestoreMappingConflict:          true,
+	APIErrorTypePredicateBroken:                 true,
+	APIErrorTypeDependencyConflict:              true,
+	APIErrorTypePreconditionFailed:              true,
+	APIErrorTypePreconditionRequired:            true,
+	APIErrorTypeInternalError:                   true,
+	APIErrorTypeServiceUnavailable:              true,
 }
 
 func (v APIErrorType) Known() bool {
@@ -398,7 +447,7 @@ type BounceHistoryEntry struct {
 	Fault              *BounceFault           `json:"fault,omitempty"`
 	FeedbackType       *string                `json:"feedback_type,omitempty"`
 	Permanent          *bool                  `json:"permanent,omitempty"`
-	Provider           *string                `json:"provider,omitempty"`
+	Provider           *MailboxProvider       `json:"provider,omitempty"`
 	Reason             *BounceReason          `json:"reason,omitempty"`
 	Response           *string                `json:"response,omitempty"`
 	SMTPCode           *int                   `json:"smtp_code,omitempty"`
@@ -428,33 +477,35 @@ func (v BounceHistoryEntryKind) String() string {
 type BounceReason string
 
 const (
-	BounceReasonMailboxUnknown   BounceReason = "mailbox_unknown"
-	BounceReasonMailboxFull      BounceReason = "mailbox_full"
-	BounceReasonMailboxDisabled  BounceReason = "mailbox_disabled"
-	BounceReasonDomainUnroutable BounceReason = "domain_unroutable"
-	BounceReasonBlocklist        BounceReason = "blocklist"
-	BounceReasonReputation       BounceReason = "reputation"
-	BounceReasonRateLimited      BounceReason = "rate_limited"
-	BounceReasonPolicy           BounceReason = "policy"
-	BounceReasonContent          BounceReason = "content"
-	BounceReasonAuthentication   BounceReason = "authentication"
-	BounceReasonSenderAddress    BounceReason = "sender_address"
-	BounceReasonUnclassified     BounceReason = "unclassified"
+	BounceReasonMailboxUnknown    BounceReason = "mailbox_unknown"
+	BounceReasonMailboxFull       BounceReason = "mailbox_full"
+	BounceReasonMailboxDisabled   BounceReason = "mailbox_disabled"
+	BounceReasonDomainUnroutable  BounceReason = "domain_unroutable"
+	BounceReasonBlocklist         BounceReason = "blocklist"
+	BounceReasonReputation        BounceReason = "reputation"
+	BounceReasonRateLimited       BounceReason = "rate_limited"
+	BounceReasonPolicy            BounceReason = "policy"
+	BounceReasonContent           BounceReason = "content"
+	BounceReasonAuthentication    BounceReason = "authentication"
+	BounceReasonSenderAddress     BounceReason = "sender_address"
+	BounceReasonDomainUnreachable BounceReason = "domain_unreachable"
+	BounceReasonUnclassified      BounceReason = "unclassified"
 )
 
 var knownBounceReason = map[BounceReason]bool{
-	BounceReasonMailboxUnknown:   true,
-	BounceReasonMailboxFull:      true,
-	BounceReasonMailboxDisabled:  true,
-	BounceReasonDomainUnroutable: true,
-	BounceReasonBlocklist:        true,
-	BounceReasonReputation:       true,
-	BounceReasonRateLimited:      true,
-	BounceReasonPolicy:           true,
-	BounceReasonContent:          true,
-	BounceReasonAuthentication:   true,
-	BounceReasonSenderAddress:    true,
-	BounceReasonUnclassified:     true,
+	BounceReasonMailboxUnknown:    true,
+	BounceReasonMailboxFull:       true,
+	BounceReasonMailboxDisabled:   true,
+	BounceReasonDomainUnroutable:  true,
+	BounceReasonBlocklist:         true,
+	BounceReasonReputation:        true,
+	BounceReasonRateLimited:       true,
+	BounceReasonPolicy:            true,
+	BounceReasonContent:           true,
+	BounceReasonAuthentication:    true,
+	BounceReasonSenderAddress:     true,
+	BounceReasonDomainUnreachable: true,
+	BounceReasonUnclassified:      true,
 }
 
 func (v BounceReason) Known() bool {
@@ -468,13 +519,15 @@ func (v BounceReason) String() string {
 type BounceSource string
 
 const (
-	BounceSourceSMTP BounceSource = "smtp"
-	BounceSourceNdr  BounceSource = "ndr"
+	BounceSourceSMTP            BounceSource = "smtp"
+	BounceSourceNdr             BounceSource = "ndr"
+	BounceSourceSuppressionList BounceSource = "suppression_list"
 )
 
 var knownBounceSource = map[BounceSource]bool{
-	BounceSourceSMTP: true,
-	BounceSourceNdr:  true,
+	BounceSourceSMTP:            true,
+	BounceSourceNdr:             true,
+	BounceSourceSuppressionList: true,
 }
 
 func (v BounceSource) Known() bool {
@@ -641,19 +694,102 @@ func (m *CancelEmailResponse) setMeta(meta ResponseMeta) {
 	m.Meta = meta
 }
 
+type ConnectorCapability string
+
+const (
+	ConnectorCapabilityContactsRead     ConnectorCapability = "contacts_read"
+	ConnectorCapabilityContactsManage   ConnectorCapability = "contacts_manage"
+	ConnectorCapabilityCustomFieldsRead ConnectorCapability = "custom_fields_read"
+	ConnectorCapabilitySending          ConnectorCapability = "sending"
+	ConnectorCapabilityEmailStatus      ConnectorCapability = "email_status"
+	ConnectorCapabilityEmailTriggers    ConnectorCapability = "email_triggers"
+	ConnectorCapabilityContactTriggers  ConnectorCapability = "contact_triggers"
+)
+
+var knownConnectorCapability = map[ConnectorCapability]bool{
+	ConnectorCapabilityContactsRead:     true,
+	ConnectorCapabilityContactsManage:   true,
+	ConnectorCapabilityCustomFieldsRead: true,
+	ConnectorCapabilitySending:          true,
+	ConnectorCapabilityEmailStatus:      true,
+	ConnectorCapabilityEmailTriggers:    true,
+	ConnectorCapabilityContactTriggers:  true,
+}
+
+func (v ConnectorCapability) Known() bool {
+	return knownConnectorCapability[v]
+}
+
+func (v ConnectorCapability) String() string {
+	return string(v)
+}
+
+type ConnectorCapabilityGrant struct {
+	Capability    ConnectorCapability `json:"capability"`
+	Domains       []string            `json:"domains"`
+	Granted       bool                `json:"granted"`
+	MissingScopes []PermissionScope   `json:"missing_scopes"`
+}
+
+type ConsentSource string
+
+const (
+	ConsentSourceAPI             ConsentSource = "api"
+	ConsentSourceDashboard       ConsentSource = "dashboard"
+	ConsentSourceImport          ConsentSource = "import"
+	ConsentSourceBulkOperation   ConsentSource = "bulk_operation"
+	ConsentSourceSMTP            ConsentSource = "smtp"
+	ConsentSourceUnsubscribeLink ConsentSource = "unsubscribe_link"
+	ConsentSourceOneClick        ConsentSource = "one_click"
+	ConsentSourceMailto          ConsentSource = "mailto"
+	ConsentSourceFeedbackLoop    ConsentSource = "feedback_loop"
+	ConsentSourceBounce          ConsentSource = "bounce"
+	ConsentSourceCleanup         ConsentSource = "cleanup"
+	ConsentSourceOperator        ConsentSource = "operator"
+)
+
+var knownConsentSource = map[ConsentSource]bool{
+	ConsentSourceAPI:             true,
+	ConsentSourceDashboard:       true,
+	ConsentSourceImport:          true,
+	ConsentSourceBulkOperation:   true,
+	ConsentSourceSMTP:            true,
+	ConsentSourceUnsubscribeLink: true,
+	ConsentSourceOneClick:        true,
+	ConsentSourceMailto:          true,
+	ConsentSourceFeedbackLoop:    true,
+	ConsentSourceBounce:          true,
+	ConsentSourceCleanup:         true,
+	ConsentSourceOperator:        true,
+}
+
+func (v ConsentSource) Known() bool {
+	return knownConsentSource[v]
+}
+
+func (v ConsentSource) String() string {
+	return string(v)
+}
+
 type Contact struct {
-	CreatedAt              time.Time             `json:"created_at"`
-	Email                  string                `json:"email"`
-	EngagementTier         ContactEngagementTier `json:"engagement_tier"`
-	ID                     string                `json:"id"`
-	Source                 ContactSource         `json:"source"`
-	Status                 ContactStatus         `json:"status"`
-	Tags                   []Tag                 `json:"tags"`
-	UpdatedAt              time.Time             `json:"updated_at"`
-	CampaignsReceivedCount *int                  `json:"campaigns_received_count,omitempty"`
-	LastActivityAt         Optional[time.Time]   `json:"last_activity_at,omitzero"`
-	Name                   *string               `json:"name,omitempty"`
-	Meta                   ResponseMeta          `json:"-"`
+	CreatedAt              time.Time               `json:"created_at"`
+	Email                  string                  `json:"email"`
+	EngagementTier         ContactEngagementTier   `json:"engagement_tier"`
+	ID                     string                  `json:"id"`
+	Source                 ContactSource           `json:"source"`
+	Status                 ContactStatus           `json:"status"`
+	Tags                   []Tag                   `json:"tags"`
+	UpdatedAt              time.Time               `json:"updated_at"`
+	CampaignsReceivedCount *int                    `json:"campaigns_received_count,omitempty"`
+	CustomFieldSources     *CustomFieldSources     `json:"custom_field_sources,omitempty"`
+	CustomFields           *CustomFieldValues      `json:"custom_fields,omitempty"`
+	LastActivityAt         Optional[time.Time]     `json:"last_activity_at,omitzero"`
+	Name                   *string                 `json:"name,omitempty"`
+	StatusChangedAt        Optional[time.Time]     `json:"status_changed_at,omitzero"`
+	StatusReason           Optional[string]        `json:"status_reason,omitzero"`
+	StatusSource           Optional[ConsentSource] `json:"status_source,omitzero"`
+	Suppressions           []SuppressionRecord     `json:"suppressions,omitempty"`
+	Meta                   ResponseMeta            `json:"-"`
 }
 
 func (m *Contact) setMeta(meta ResponseMeta) {
@@ -661,9 +797,13 @@ func (m *Contact) setMeta(meta ResponseMeta) {
 }
 
 type ContactCreate struct {
-	Email  string   `json:"email"`
-	Name   *string  `json:"name,omitempty"`
-	TagIds []string `json:"tag_ids,omitempty"`
+	Email              string                   `json:"email"`
+	CustomFieldSources *CustomFieldSourceWrites `json:"custom_field_sources,omitempty"`
+	CustomFields       *CustomFieldValues       `json:"custom_fields,omitempty"`
+	CustomFieldsAdd    *CustomFieldMembership   `json:"custom_fields_add,omitempty"`
+	CustomFieldsRemove *CustomFieldMembership   `json:"custom_fields_remove,omitempty"`
+	Name               *string                  `json:"name,omitempty"`
+	TagIds             []string                 `json:"tag_ids,omitempty"`
 }
 
 type ContactEngagementTier string
@@ -694,6 +834,568 @@ func (v ContactEngagementTier) String() string {
 	return string(v)
 }
 
+type ContactEventBatch struct {
+	Accepted    int                          `json:"accepted"`
+	Duplicate   int                          `json:"duplicate"`
+	Environment ContactEventBatchEnvironment `json:"environment"`
+	ExpiresAt   time.Time                    `json:"expires_at"`
+	ID          string                       `json:"id"`
+	ReceivedAt  time.Time                    `json:"received_at"`
+	Rejected    int                          `json:"rejected"`
+	Results     []ContactEventResult         `json:"results"`
+	Meta        ResponseMeta                 `json:"-"`
+}
+
+func (m *ContactEventBatch) setMeta(meta ResponseMeta) {
+	m.Meta = meta
+}
+
+type ContactEventBatchEnvironment string
+
+const (
+	ContactEventBatchEnvironmentLive ContactEventBatchEnvironment = "live"
+	ContactEventBatchEnvironmentTest ContactEventBatchEnvironment = "test"
+)
+
+var knownContactEventBatchEnvironment = map[ContactEventBatchEnvironment]bool{
+	ContactEventBatchEnvironmentLive: true,
+	ContactEventBatchEnvironmentTest: true,
+}
+
+func (v ContactEventBatchEnvironment) Known() bool {
+	return knownContactEventBatchEnvironment[v]
+}
+
+func (v ContactEventBatchEnvironment) String() string {
+	return string(v)
+}
+
+type ContactEventBatchRequest struct {
+	Events []ContactEventInput `json:"events"`
+}
+
+type ContactEventCorrection struct {
+	EventID          string          `json:"event_id"`
+	ExpectedRevision int             `json:"expected_revision"`
+	OccurredAt       time.Time       `json:"occurred_at"`
+	Properties       json.RawMessage `json:"properties"`
+	Reason           string          `json:"reason"`
+}
+
+type ContactEventCoverage struct {
+	Active      bool                            `json:"active"`
+	Covered     []ContactEventCoverageInterval  `json:"covered"`
+	Environment ContactEventCoverageEnvironment `json:"environment"`
+	Records     []ContactEventCoverageRecord    `json:"records"`
+	Meta        ResponseMeta                    `json:"-"`
+}
+
+func (m *ContactEventCoverage) setMeta(meta ResponseMeta) {
+	m.Meta = meta
+}
+
+type ContactEventCoverageDeclaration struct {
+	EndsAt   time.Time                           `json:"ends_at"`
+	Kind     ContactEventCoverageDeclarationKind `json:"kind"`
+	Reason   string                              `json:"reason"`
+	StartsAt time.Time                           `json:"starts_at"`
+}
+
+type ContactEventCoverageDeclarationKind string
+
+const (
+	ContactEventCoverageDeclarationKindGap      ContactEventCoverageDeclarationKind = "gap"
+	ContactEventCoverageDeclarationKindBackfill ContactEventCoverageDeclarationKind = "backfill"
+)
+
+var knownContactEventCoverageDeclarationKind = map[ContactEventCoverageDeclarationKind]bool{
+	ContactEventCoverageDeclarationKindGap:      true,
+	ContactEventCoverageDeclarationKindBackfill: true,
+}
+
+func (v ContactEventCoverageDeclarationKind) Known() bool {
+	return knownContactEventCoverageDeclarationKind[v]
+}
+
+func (v ContactEventCoverageDeclarationKind) String() string {
+	return string(v)
+}
+
+type ContactEventCoverageEnvironment string
+
+const (
+	ContactEventCoverageEnvironmentLive ContactEventCoverageEnvironment = "live"
+	ContactEventCoverageEnvironmentTest ContactEventCoverageEnvironment = "test"
+)
+
+var knownContactEventCoverageEnvironment = map[ContactEventCoverageEnvironment]bool{
+	ContactEventCoverageEnvironmentLive: true,
+	ContactEventCoverageEnvironmentTest: true,
+}
+
+func (v ContactEventCoverageEnvironment) Known() bool {
+	return knownContactEventCoverageEnvironment[v]
+}
+
+func (v ContactEventCoverageEnvironment) String() string {
+	return string(v)
+}
+
+type ContactEventCoverageInterval struct {
+	From time.Time `json:"from"`
+	To   time.Time `json:"to"`
+}
+
+type ContactEventCoverageRecord struct {
+	CreatedAt time.Time                      `json:"created_at"`
+	EndsAt    time.Time                      `json:"ends_at"`
+	Kind      ContactEventCoverageRecordKind `json:"kind"`
+	Reason    string                         `json:"reason"`
+	StartsAt  time.Time                      `json:"starts_at"`
+}
+
+type ContactEventCoverageRecordKind string
+
+const (
+	ContactEventCoverageRecordKindActivation   ContactEventCoverageRecordKind = "activation"
+	ContactEventCoverageRecordKindDeactivation ContactEventCoverageRecordKind = "deactivation"
+	ContactEventCoverageRecordKindGap          ContactEventCoverageRecordKind = "gap"
+	ContactEventCoverageRecordKindBackfill     ContactEventCoverageRecordKind = "backfill"
+)
+
+var knownContactEventCoverageRecordKind = map[ContactEventCoverageRecordKind]bool{
+	ContactEventCoverageRecordKindActivation:   true,
+	ContactEventCoverageRecordKindDeactivation: true,
+	ContactEventCoverageRecordKindGap:          true,
+	ContactEventCoverageRecordKindBackfill:     true,
+}
+
+func (v ContactEventCoverageRecordKind) Known() bool {
+	return knownContactEventCoverageRecordKind[v]
+}
+
+func (v ContactEventCoverageRecordKind) String() string {
+	return string(v)
+}
+
+type ContactEventInput struct {
+	Backfill   *bool           `json:"backfill,omitempty"`
+	ContactID  *string         `json:"contact_id,omitempty"`
+	EventID    *string         `json:"event_id,omitempty"`
+	OccurredAt *string         `json:"occurred_at,omitempty"`
+	Properties json.RawMessage `json:"properties,omitempty"`
+	Schema     *string         `json:"schema,omitempty"`
+}
+
+type ContactEventProducer struct {
+	APIKeyIds []string     `json:"api_key_ids"`
+	CreatedAt time.Time    `json:"created_at"`
+	ID        string       `json:"id"`
+	Key       string       `json:"key"`
+	Label     string       `json:"label"`
+	SchemaIds []string     `json:"schema_ids"`
+	UpdatedAt time.Time    `json:"updated_at"`
+	Meta      ResponseMeta `json:"-"`
+}
+
+func (m *ContactEventProducer) setMeta(meta ResponseMeta) {
+	m.Meta = meta
+}
+
+type ContactEventProducerCreate struct {
+	APIKeyIds []string `json:"api_key_ids"`
+	Key       string   `json:"key"`
+	Label     string   `json:"label"`
+	SchemaIds []string `json:"schema_ids"`
+}
+
+type ContactEventProducerList struct {
+	Data []ContactEventProducer `json:"data"`
+	Meta ResponseMeta           `json:"-"`
+}
+
+func (m *ContactEventProducerList) setMeta(meta ResponseMeta) {
+	m.Meta = meta
+}
+
+type ContactEventProducerUpdate struct {
+	APIKeyIds []string `json:"api_key_ids"`
+	Label     string   `json:"label"`
+	SchemaIds []string `json:"schema_ids"`
+}
+
+type ContactEventProperty struct {
+	ID           string                   `json:"id"`
+	Key          string                   `json:"key"`
+	Label        string                   `json:"label"`
+	Required     bool                     `json:"required"`
+	Type         ContactEventPropertyType `json:"type"`
+	Children     []ContactEventProperty   `json:"children,omitempty"`
+	ItemType     *string                  `json:"item_type,omitempty"`
+	Unit         *string                  `json:"unit,omitempty"`
+	UnitProperty *string                  `json:"unit_property,omitempty"`
+}
+
+type ContactEventPropertyDefinition struct {
+	Key          string                           `json:"key"`
+	Type         ContactEventPropertyType         `json:"type"`
+	Children     []ContactEventPropertyDefinition `json:"children,omitempty"`
+	ItemType     *string                          `json:"item_type,omitempty"`
+	Label        *string                          `json:"label,omitempty"`
+	Required     *bool                            `json:"required,omitempty"`
+	Unit         *string                          `json:"unit,omitempty"`
+	UnitProperty *string                          `json:"unit_property,omitempty"`
+}
+
+type ContactEventPropertyType string
+
+const (
+	ContactEventPropertyTypeShortText        ContactEventPropertyType = "short_text"
+	ContactEventPropertyTypeLongText         ContactEventPropertyType = "long_text"
+	ContactEventPropertyTypeInteger          ContactEventPropertyType = "integer"
+	ContactEventPropertyTypeDecimal          ContactEventPropertyType = "decimal"
+	ContactEventPropertyTypeBoolean          ContactEventPropertyType = "boolean"
+	ContactEventPropertyTypeDate             ContactEventPropertyType = "date"
+	ContactEventPropertyTypeDatetime         ContactEventPropertyType = "datetime"
+	ContactEventPropertyTypeURL              ContactEventPropertyType = "url"
+	ContactEventPropertyTypeScalarList       ContactEventPropertyType = "scalar_list"
+	ContactEventPropertyTypeObject           ContactEventPropertyType = "object"
+	ContactEventPropertyTypeRepeatableObject ContactEventPropertyType = "repeatable_object"
+)
+
+var knownContactEventPropertyType = map[ContactEventPropertyType]bool{
+	ContactEventPropertyTypeShortText:        true,
+	ContactEventPropertyTypeLongText:         true,
+	ContactEventPropertyTypeInteger:          true,
+	ContactEventPropertyTypeDecimal:          true,
+	ContactEventPropertyTypeBoolean:          true,
+	ContactEventPropertyTypeDate:             true,
+	ContactEventPropertyTypeDatetime:         true,
+	ContactEventPropertyTypeURL:              true,
+	ContactEventPropertyTypeScalarList:       true,
+	ContactEventPropertyTypeObject:           true,
+	ContactEventPropertyTypeRepeatableObject: true,
+}
+
+func (v ContactEventPropertyType) Known() bool {
+	return knownContactEventPropertyType[v]
+}
+
+func (v ContactEventPropertyType) String() string {
+	return string(v)
+}
+
+type ContactEventReceipt struct {
+	EventID    string       `json:"event_id"`
+	ID         string       `json:"id"`
+	RecordedAt time.Time    `json:"recorded_at"`
+	Retracted  bool         `json:"retracted"`
+	Revision   int          `json:"revision"`
+	Meta       ResponseMeta `json:"-"`
+}
+
+func (m *ContactEventReceipt) setMeta(meta ResponseMeta) {
+	m.Meta = meta
+}
+
+type ContactEventRejection struct {
+	Code       ContactEventRejectionCode `json:"code"`
+	Constraint *string                   `json:"constraint,omitempty"`
+	Field      *string                   `json:"field,omitempty"`
+}
+
+type ContactEventRejectionCode string
+
+const (
+	ContactEventRejectionCodeInvalidEvent        ContactEventRejectionCode = "invalid_event"
+	ContactEventRejectionCodePayloadTooLarge     ContactEventRejectionCode = "payload_too_large"
+	ContactEventRejectionCodeSchemaNotFound      ContactEventRejectionCode = "schema_not_found"
+	ContactEventRejectionCodeSchemaArchived      ContactEventRejectionCode = "schema_archived"
+	ContactEventRejectionCodeSchemaNotAllowed    ContactEventRejectionCode = "schema_not_allowed"
+	ContactEventRejectionCodeContactNotFound     ContactEventRejectionCode = "contact_not_found"
+	ContactEventRejectionCodeContactErased       ContactEventRejectionCode = "contact_erased"
+	ContactEventRejectionCodeOccurredInFuture    ContactEventRejectionCode = "occurred_in_future"
+	ContactEventRejectionCodeOccurredTooLongAgo  ContactEventRejectionCode = "occurred_too_long_ago"
+	ContactEventRejectionCodeInvalidProperty     ContactEventRejectionCode = "invalid_property"
+	ContactEventRejectionCodeUnknownProperty     ContactEventRejectionCode = "unknown_property"
+	ContactEventRejectionCodeMissingProperty     ContactEventRejectionCode = "missing_property"
+	ContactEventRejectionCodeIdempotencyConflict ContactEventRejectionCode = "idempotency_conflict"
+)
+
+var knownContactEventRejectionCode = map[ContactEventRejectionCode]bool{
+	ContactEventRejectionCodeInvalidEvent:        true,
+	ContactEventRejectionCodePayloadTooLarge:     true,
+	ContactEventRejectionCodeSchemaNotFound:      true,
+	ContactEventRejectionCodeSchemaArchived:      true,
+	ContactEventRejectionCodeSchemaNotAllowed:    true,
+	ContactEventRejectionCodeContactNotFound:     true,
+	ContactEventRejectionCodeContactErased:       true,
+	ContactEventRejectionCodeOccurredInFuture:    true,
+	ContactEventRejectionCodeOccurredTooLongAgo:  true,
+	ContactEventRejectionCodeInvalidProperty:     true,
+	ContactEventRejectionCodeUnknownProperty:     true,
+	ContactEventRejectionCodeMissingProperty:     true,
+	ContactEventRejectionCodeIdempotencyConflict: true,
+}
+
+func (v ContactEventRejectionCode) Known() bool {
+	return knownContactEventRejectionCode[v]
+}
+
+func (v ContactEventRejectionCode) String() string {
+	return string(v)
+}
+
+type ContactEventResult struct {
+	EventID   string                    `json:"event_id"`
+	Index     int                       `json:"index"`
+	Outcome   ContactEventResultOutcome `json:"outcome"`
+	ID        *string                   `json:"id,omitempty"`
+	Rejection *ContactEventRejection    `json:"rejection,omitempty"`
+	Revision  *int                      `json:"revision,omitempty"`
+}
+
+type ContactEventResultOutcome string
+
+const (
+	ContactEventResultOutcomeAccepted  ContactEventResultOutcome = "accepted"
+	ContactEventResultOutcomeDuplicate ContactEventResultOutcome = "duplicate"
+	ContactEventResultOutcomeRejected  ContactEventResultOutcome = "rejected"
+)
+
+var knownContactEventResultOutcome = map[ContactEventResultOutcome]bool{
+	ContactEventResultOutcomeAccepted:  true,
+	ContactEventResultOutcomeDuplicate: true,
+	ContactEventResultOutcomeRejected:  true,
+}
+
+func (v ContactEventResultOutcome) Known() bool {
+	return knownContactEventResultOutcome[v]
+}
+
+func (v ContactEventResultOutcome) String() string {
+	return string(v)
+}
+
+type ContactEventRetraction struct {
+	EventID          string `json:"event_id"`
+	ExpectedRevision int    `json:"expected_revision"`
+	Reason           string `json:"reason"`
+}
+
+type ContactEventSchema struct {
+	ArchivedAt     time.Time               `json:"archived_at"`
+	CreatedAt      time.Time               `json:"created_at"`
+	Description    string                  `json:"description"`
+	ID             string                  `json:"id"`
+	Key            string                  `json:"key"`
+	Label          string                  `json:"label"`
+	LastReceivedAt time.Time               `json:"last_received_at"`
+	Properties     []ContactEventProperty  `json:"properties"`
+	Revision       int                     `json:"revision"`
+	State          ContactEventSchemaState `json:"state"`
+	UpdatedAt      time.Time               `json:"updated_at"`
+	Meta           ResponseMeta            `json:"-"`
+}
+
+func (m *ContactEventSchema) setMeta(meta ResponseMeta) {
+	m.Meta = meta
+}
+
+type ContactEventSchemaCreate struct {
+	Key         string                           `json:"key"`
+	Label       string                           `json:"label"`
+	Description *string                          `json:"description,omitempty"`
+	Properties  []ContactEventPropertyDefinition `json:"properties,omitempty"`
+}
+
+type ContactEventSchemaGrant struct {
+	Permissions ContactEventSchemaPermissions      `json:"permissions"`
+	SubjectID   string                             `json:"subject_id"`
+	SubjectKind ContactEventSchemaGrantSubjectKind `json:"subject_kind"`
+}
+
+type ContactEventSchemaGrants struct {
+	Grants []ContactEventSchemaGrant `json:"grants"`
+	Meta   ResponseMeta              `json:"-"`
+}
+
+func (m *ContactEventSchemaGrants) setMeta(meta ResponseMeta) {
+	m.Meta = meta
+}
+
+type ContactEventSchemaGrantSubjectKind string
+
+const (
+	ContactEventSchemaGrantSubjectKindRole   ContactEventSchemaGrantSubjectKind = "role"
+	ContactEventSchemaGrantSubjectKindAPIKey ContactEventSchemaGrantSubjectKind = "api_key"
+)
+
+var knownContactEventSchemaGrantSubjectKind = map[ContactEventSchemaGrantSubjectKind]bool{
+	ContactEventSchemaGrantSubjectKindRole:   true,
+	ContactEventSchemaGrantSubjectKindAPIKey: true,
+}
+
+func (v ContactEventSchemaGrantSubjectKind) Known() bool {
+	return knownContactEventSchemaGrantSubjectKind[v]
+}
+
+func (v ContactEventSchemaGrantSubjectKind) String() string {
+	return string(v)
+}
+
+type ContactEventSchemaListResponse struct {
+	Data       []ContactEventSchema `json:"data"`
+	HasMore    bool                 `json:"has_more"`
+	NextCursor *string              `json:"next_cursor,omitempty"`
+	Meta       ResponseMeta         `json:"-"`
+}
+
+func (m *ContactEventSchemaListResponse) setMeta(meta ResponseMeta) {
+	m.Meta = meta
+}
+
+type ContactEventSchemaPermissions struct {
+	ReadValues bool `json:"read_values"`
+	Use        bool `json:"use"`
+}
+
+type ContactEventSchemaRevise struct {
+	ExpectedRevision int                              `json:"expected_revision"`
+	Label            string                           `json:"label"`
+	Description      *string                          `json:"description,omitempty"`
+	Properties       []ContactEventPropertyDefinition `json:"properties,omitempty"`
+}
+
+type ContactEventSchemaRevision struct {
+	CreatedAt  time.Time              `json:"created_at"`
+	Properties []ContactEventProperty `json:"properties"`
+	Revision   int                    `json:"revision"`
+}
+
+type ContactEventSchemaRevisionList struct {
+	Data []ContactEventSchemaRevision `json:"data"`
+	Meta ResponseMeta                 `json:"-"`
+}
+
+func (m *ContactEventSchemaRevisionList) setMeta(meta ResponseMeta) {
+	m.Meta = meta
+}
+
+type ContactEventSchemaState string
+
+const (
+	ContactEventSchemaStateActive   ContactEventSchemaState = "active"
+	ContactEventSchemaStateArchived ContactEventSchemaState = "archived"
+)
+
+var knownContactEventSchemaState = map[ContactEventSchemaState]bool{
+	ContactEventSchemaStateActive:   true,
+	ContactEventSchemaStateArchived: true,
+}
+
+func (v ContactEventSchemaState) Known() bool {
+	return knownContactEventSchemaState[v]
+}
+
+func (v ContactEventSchemaState) String() string {
+	return string(v)
+}
+
+type ContactExport struct {
+	CreatedAt   time.Time                         `json:"created_at"`
+	FieldIds    []string                          `json:"field_ids"`
+	Format      ContactExportFormat               `json:"format"`
+	ID          string                            `json:"id"`
+	Processed   int                               `json:"processed"`
+	Status      FieldJobStatus                    `json:"status"`
+	CompletedAt Optional[time.Time]               `json:"completed_at,omitzero"`
+	Error       Optional[string]                  `json:"error,omitzero"`
+	File        Optional[ContactExportFileObject] `json:"file,omitzero"`
+	Meta        ResponseMeta                      `json:"-"`
+}
+
+func (m *ContactExport) setMeta(meta ResponseMeta) {
+	m.Meta = meta
+}
+
+type ContactExportCreate struct {
+	Format     ContactExportFormat `json:"format"`
+	ContactIds []string            `json:"contact_ids,omitempty"`
+	FieldIds   []string            `json:"field_ids,omitempty"`
+}
+
+type ContactExportFile struct {
+	Bytes     int       `json:"bytes"`
+	ExpiresAt time.Time `json:"expires_at"`
+	Filename  string    `json:"filename"`
+}
+
+type ContactExportFileObject struct {
+	Bytes     int       `json:"bytes"`
+	ExpiresAt time.Time `json:"expires_at"`
+	Filename  string    `json:"filename"`
+}
+
+type ContactExportFormat string
+
+const (
+	ContactExportFormatSpreadsheetCsv ContactExportFormat = "spreadsheet_csv"
+	ContactExportFormatPackage        ContactExportFormat = "package"
+)
+
+var knownContactExportFormat = map[ContactExportFormat]bool{
+	ContactExportFormatSpreadsheetCsv: true,
+	ContactExportFormatPackage:        true,
+}
+
+func (v ContactExportFormat) Known() bool {
+	return knownContactExportFormat[v]
+}
+
+func (v ContactExportFormat) String() string {
+	return string(v)
+}
+
+type ContactFieldsChangedEventData struct {
+	Activation     ContactFieldsChangedEventDataActivation          `json:"activation"`
+	Actor          CustomFieldActor                                 `json:"actor"`
+	Changes        []ContactFieldsChangedEventDataChangesItemObject `json:"changes"`
+	CommittedAt    time.Time                                        `json:"committed_at"`
+	ContactID      string                                           `json:"contact_id"`
+	ContactVersion int                                              `json:"contact_version"`
+	OperationID    string                                           `json:"operation_id"`
+	SchemaVersion  int                                              `json:"schema_version"`
+	Source         CustomFieldChangeSource                          `json:"source"`
+}
+
+type ContactFieldsChangedEventDataActivation string
+
+const (
+	ContactFieldsChangedEventDataActivationDataOnly ContactFieldsChangedEventDataActivation = "data_only"
+	ContactFieldsChangedEventDataActivationActivate ContactFieldsChangedEventDataActivation = "activate"
+)
+
+var knownContactFieldsChangedEventDataActivation = map[ContactFieldsChangedEventDataActivation]bool{
+	ContactFieldsChangedEventDataActivationDataOnly: true,
+	ContactFieldsChangedEventDataActivationActivate: true,
+}
+
+func (v ContactFieldsChangedEventDataActivation) Known() bool {
+	return knownContactFieldsChangedEventDataActivation[v]
+}
+
+func (v ContactFieldsChangedEventDataActivation) String() string {
+	return string(v)
+}
+
+type ContactFieldsChangedEventDataChangesItemObject struct {
+	FieldID string          `json:"field_id"`
+	Key     string          `json:"key"`
+	After   json.RawMessage `json:"after,omitempty"`
+	Before  json.RawMessage `json:"before,omitempty"`
+}
+
 type ContactListResponse struct {
 	Data       []Contact    `json:"data"`
 	HasMore    bool         `json:"has_more"`
@@ -703,6 +1405,326 @@ type ContactListResponse struct {
 
 func (m *ContactListResponse) setMeta(meta ResponseMeta) {
 	m.Meta = meta
+}
+
+type ContactPackageField struct {
+	Grants    []ContactPackageGrant        `json:"grants"`
+	ID        string                       `json:"id"`
+	Key       string                       `json:"key"`
+	Label     string                       `json:"label"`
+	Options   []ContactPackageOption       `json:"options"`
+	OwnerKind ContactPackageFieldOwnerKind `json:"owner_kind"`
+	Type      CustomFieldType              `json:"type"`
+}
+
+type ContactPackageFieldOwnerKind string
+
+const (
+	ContactPackageFieldOwnerKindWorkspace ContactPackageFieldOwnerKind = "workspace"
+	ContactPackageFieldOwnerKindAPIKey    ContactPackageFieldOwnerKind = "api_key"
+)
+
+var knownContactPackageFieldOwnerKind = map[ContactPackageFieldOwnerKind]bool{
+	ContactPackageFieldOwnerKindWorkspace: true,
+	ContactPackageFieldOwnerKindAPIKey:    true,
+}
+
+func (v ContactPackageFieldOwnerKind) Known() bool {
+	return knownContactPackageFieldOwnerKind[v]
+}
+
+func (v ContactPackageFieldOwnerKind) String() string {
+	return string(v)
+}
+
+type ContactPackageGrant struct {
+	Permissions CustomFieldPermissions `json:"permissions"`
+	Role        string                 `json:"role"`
+}
+
+type ContactPackageOption struct {
+	Key     string `json:"key"`
+	Label   string `json:"label"`
+	Retired bool   `json:"retired"`
+}
+
+type ContactPredicate struct {
+	Birthday     *string                       `json:"birthday,omitempty"`
+	Children     []ContactPredicate            `json:"children,omitempty"`
+	Date         *string                       `json:"date,omitempty"`
+	Decimal      *string                       `json:"decimal,omitempty"`
+	Field        *ContactPredicateField        `json:"field,omitempty"`
+	FieldID      *string                       `json:"field_id,omitempty"`
+	ItemFieldID  *string                       `json:"item_field_id,omitempty"`
+	Match        *ContactPredicateMatch        `json:"match,omitempty"`
+	Number       *int                          `json:"number,omitempty"`
+	Operator     *ContactPredicateOperator     `json:"operator,omitempty"`
+	Text         *string                       `json:"text,omitempty"`
+	Time         *time.Time                    `json:"time,omitempty"`
+	UpperDate    *string                       `json:"upper_date,omitempty"`
+	UpperDecimal *string                       `json:"upper_decimal,omitempty"`
+	UpperNumber  *int                          `json:"upper_number,omitempty"`
+	UpperTime    *time.Time                    `json:"upper_time,omitempty"`
+	Values       []string                      `json:"values,omitempty"`
+	Window       *ContactPredicateWindowObject `json:"window,omitempty"`
+}
+
+type ContactPredicateField string
+
+const (
+	ContactPredicateFieldEmail                  ContactPredicateField = "email"
+	ContactPredicateFieldName                   ContactPredicateField = "name"
+	ContactPredicateFieldStatus                 ContactPredicateField = "status"
+	ContactPredicateFieldSource                 ContactPredicateField = "source"
+	ContactPredicateFieldEngagementTier         ContactPredicateField = "engagement_tier"
+	ContactPredicateFieldTag                    ContactPredicateField = "tag"
+	ContactPredicateFieldCreatedAt              ContactPredicateField = "created_at"
+	ContactPredicateFieldLastActivityAt         ContactPredicateField = "last_activity_at"
+	ContactPredicateFieldCampaignsReceivedCount ContactPredicateField = "campaigns_received_count"
+	ContactPredicateFieldCustomField            ContactPredicateField = "custom_field"
+)
+
+var knownContactPredicateField = map[ContactPredicateField]bool{
+	ContactPredicateFieldEmail:                  true,
+	ContactPredicateFieldName:                   true,
+	ContactPredicateFieldStatus:                 true,
+	ContactPredicateFieldSource:                 true,
+	ContactPredicateFieldEngagementTier:         true,
+	ContactPredicateFieldTag:                    true,
+	ContactPredicateFieldCreatedAt:              true,
+	ContactPredicateFieldLastActivityAt:         true,
+	ContactPredicateFieldCampaignsReceivedCount: true,
+	ContactPredicateFieldCustomField:            true,
+}
+
+func (v ContactPredicateField) Known() bool {
+	return knownContactPredicateField[v]
+}
+
+func (v ContactPredicateField) String() string {
+	return string(v)
+}
+
+type ContactPredicateMatch string
+
+const (
+	ContactPredicateMatchAll ContactPredicateMatch = "all"
+	ContactPredicateMatchAny ContactPredicateMatch = "any"
+)
+
+var knownContactPredicateMatch = map[ContactPredicateMatch]bool{
+	ContactPredicateMatchAll: true,
+	ContactPredicateMatchAny: true,
+}
+
+func (v ContactPredicateMatch) Known() bool {
+	return knownContactPredicateMatch[v]
+}
+
+func (v ContactPredicateMatch) String() string {
+	return string(v)
+}
+
+type ContactPredicateOperator string
+
+const (
+	ContactPredicateOperatorEq                ContactPredicateOperator = "eq"
+	ContactPredicateOperatorNeq               ContactPredicateOperator = "neq"
+	ContactPredicateOperatorContains          ContactPredicateOperator = "contains"
+	ContactPredicateOperatorNotContains       ContactPredicateOperator = "not_contains"
+	ContactPredicateOperatorStartsWith        ContactPredicateOperator = "starts_with"
+	ContactPredicateOperatorEndsWith          ContactPredicateOperator = "ends_with"
+	ContactPredicateOperatorIsEmpty           ContactPredicateOperator = "is_empty"
+	ContactPredicateOperatorIsNotEmpty        ContactPredicateOperator = "is_not_empty"
+	ContactPredicateOperatorAnyOf             ContactPredicateOperator = "any_of"
+	ContactPredicateOperatorAllOf             ContactPredicateOperator = "all_of"
+	ContactPredicateOperatorNoneOf            ContactPredicateOperator = "none_of"
+	ContactPredicateOperatorGt                ContactPredicateOperator = "gt"
+	ContactPredicateOperatorGte               ContactPredicateOperator = "gte"
+	ContactPredicateOperatorLt                ContactPredicateOperator = "lt"
+	ContactPredicateOperatorLte               ContactPredicateOperator = "lte"
+	ContactPredicateOperatorBetween           ContactPredicateOperator = "between"
+	ContactPredicateOperatorWithinLast        ContactPredicateOperator = "within_last"
+	ContactPredicateOperatorWithinNext        ContactPredicateOperator = "within_next"
+	ContactPredicateOperatorNever             ContactPredicateOperator = "never"
+	ContactPredicateOperatorOn                ContactPredicateOperator = "on"
+	ContactPredicateOperatorIsSet             ContactPredicateOperator = "is_set"
+	ContactPredicateOperatorIsNotSet          ContactPredicateOperator = "is_not_set"
+	ContactPredicateOperatorIsTrue            ContactPredicateOperator = "is_true"
+	ContactPredicateOperatorIsFalse           ContactPredicateOperator = "is_false"
+	ContactPredicateOperatorAnniversaryWithin ContactPredicateOperator = "anniversary_within"
+	ContactPredicateOperatorIsStale           ContactPredicateOperator = "is_stale"
+	ContactPredicateOperatorCountEq           ContactPredicateOperator = "count_eq"
+	ContactPredicateOperatorCountGt           ContactPredicateOperator = "count_gt"
+	ContactPredicateOperatorCountLt           ContactPredicateOperator = "count_lt"
+	ContactPredicateOperatorCountBetween      ContactPredicateOperator = "count_between"
+)
+
+var knownContactPredicateOperator = map[ContactPredicateOperator]bool{
+	ContactPredicateOperatorEq:                true,
+	ContactPredicateOperatorNeq:               true,
+	ContactPredicateOperatorContains:          true,
+	ContactPredicateOperatorNotContains:       true,
+	ContactPredicateOperatorStartsWith:        true,
+	ContactPredicateOperatorEndsWith:          true,
+	ContactPredicateOperatorIsEmpty:           true,
+	ContactPredicateOperatorIsNotEmpty:        true,
+	ContactPredicateOperatorAnyOf:             true,
+	ContactPredicateOperatorAllOf:             true,
+	ContactPredicateOperatorNoneOf:            true,
+	ContactPredicateOperatorGt:                true,
+	ContactPredicateOperatorGte:               true,
+	ContactPredicateOperatorLt:                true,
+	ContactPredicateOperatorLte:               true,
+	ContactPredicateOperatorBetween:           true,
+	ContactPredicateOperatorWithinLast:        true,
+	ContactPredicateOperatorWithinNext:        true,
+	ContactPredicateOperatorNever:             true,
+	ContactPredicateOperatorOn:                true,
+	ContactPredicateOperatorIsSet:             true,
+	ContactPredicateOperatorIsNotSet:          true,
+	ContactPredicateOperatorIsTrue:            true,
+	ContactPredicateOperatorIsFalse:           true,
+	ContactPredicateOperatorAnniversaryWithin: true,
+	ContactPredicateOperatorIsStale:           true,
+	ContactPredicateOperatorCountEq:           true,
+	ContactPredicateOperatorCountGt:           true,
+	ContactPredicateOperatorCountLt:           true,
+	ContactPredicateOperatorCountBetween:      true,
+}
+
+func (v ContactPredicateOperator) Known() bool {
+	return knownContactPredicateOperator[v]
+}
+
+func (v ContactPredicateOperator) String() string {
+	return string(v)
+}
+
+type ContactPredicateWindowObject struct {
+	Amount int                              `json:"amount"`
+	Unit   ContactPredicateWindowObjectUnit `json:"unit"`
+}
+
+type ContactPredicateWindowObjectUnit string
+
+const (
+	ContactPredicateWindowObjectUnitHours  ContactPredicateWindowObjectUnit = "hours"
+	ContactPredicateWindowObjectUnitDays   ContactPredicateWindowObjectUnit = "days"
+	ContactPredicateWindowObjectUnitWeeks  ContactPredicateWindowObjectUnit = "weeks"
+	ContactPredicateWindowObjectUnitMonths ContactPredicateWindowObjectUnit = "months"
+)
+
+var knownContactPredicateWindowObjectUnit = map[ContactPredicateWindowObjectUnit]bool{
+	ContactPredicateWindowObjectUnitHours:  true,
+	ContactPredicateWindowObjectUnitDays:   true,
+	ContactPredicateWindowObjectUnitWeeks:  true,
+	ContactPredicateWindowObjectUnitMonths: true,
+}
+
+func (v ContactPredicateWindowObjectUnit) Known() bool {
+	return knownContactPredicateWindowObjectUnit[v]
+}
+
+func (v ContactPredicateWindowObjectUnit) String() string {
+	return string(v)
+}
+
+type ContactRestore struct {
+	Conflicts     []ContactRestoreConflict `json:"conflicts"`
+	Contacts      int                      `json:"contacts"`
+	ExportedAt    time.Time                `json:"exported_at"`
+	Fields        []ContactRestoreField    `json:"fields"`
+	Job           FieldJob                 `json:"job"`
+	PackageFields []ContactPackageField    `json:"package_fields"`
+	Meta          ResponseMeta             `json:"-"`
+}
+
+func (m *ContactRestore) setMeta(meta ResponseMeta) {
+	m.Meta = meta
+}
+
+type ContactRestoreConfirm struct {
+	AcceptFailedRows *bool            `json:"accept_failed_rows,omitempty"`
+	Activation       *FieldActivation `json:"activation,omitempty"`
+}
+
+type ContactRestoreConflict struct {
+	Code       string   `json:"code"`
+	Constraint string   `json:"constraint"`
+	Key        string   `json:"key"`
+	SourceID   string   `json:"source_id"`
+	Options    []string `json:"options,omitempty"`
+}
+
+type ContactRestoreField struct {
+	Action     ContactRestoreFieldAction `json:"action"`
+	SourceID   string                    `json:"source_id"`
+	AddOptions *bool                     `json:"add_options,omitempty"`
+	FieldID    *string                   `json:"field_id,omitempty"`
+	Grants     []ContactRestoreGrant     `json:"grants,omitempty"`
+	Key        *string                   `json:"key,omitempty"`
+}
+
+type ContactRestoreFieldAction string
+
+const (
+	ContactRestoreFieldActionMap    ContactRestoreFieldAction = "map"
+	ContactRestoreFieldActionCreate ContactRestoreFieldAction = "create"
+	ContactRestoreFieldActionSkip   ContactRestoreFieldAction = "skip"
+)
+
+var knownContactRestoreFieldAction = map[ContactRestoreFieldAction]bool{
+	ContactRestoreFieldActionMap:    true,
+	ContactRestoreFieldActionCreate: true,
+	ContactRestoreFieldActionSkip:   true,
+}
+
+func (v ContactRestoreFieldAction) Known() bool {
+	return knownContactRestoreFieldAction[v]
+}
+
+func (v ContactRestoreFieldAction) String() string {
+	return string(v)
+}
+
+type ContactRestoreGrant struct {
+	Role string `json:"role"`
+	To   string `json:"to"`
+}
+
+type ContactRestorePlan struct {
+	Fields []ContactRestoreField `json:"fields"`
+}
+
+type ContactSearchRequest struct {
+	CustomFields  []string                       `json:"custom_fields,omitempty"`
+	EndingBefore  *string                        `json:"ending_before,omitempty"`
+	Limit         *int                           `json:"limit,omitempty"`
+	SortField     *string                        `json:"sort_field,omitempty"`
+	SortOrder     *ContactSearchRequestSortOrder `json:"sort_order,omitempty"`
+	StartingAfter *string                        `json:"starting_after,omitempty"`
+	Where         *ContactPredicate              `json:"where,omitempty"`
+}
+
+type ContactSearchRequestSortOrder string
+
+const (
+	ContactSearchRequestSortOrderAsc  ContactSearchRequestSortOrder = "asc"
+	ContactSearchRequestSortOrderDesc ContactSearchRequestSortOrder = "desc"
+)
+
+var knownContactSearchRequestSortOrder = map[ContactSearchRequestSortOrder]bool{
+	ContactSearchRequestSortOrderAsc:  true,
+	ContactSearchRequestSortOrderDesc: true,
+}
+
+func (v ContactSearchRequestSortOrder) Known() bool {
+	return knownContactSearchRequestSortOrder[v]
+}
+
+func (v ContactSearchRequestSortOrder) String() string {
+	return string(v)
 }
 
 type ContactSource string
@@ -739,12 +1761,14 @@ const (
 	ContactStatusSubscribed   ContactStatus = "subscribed"
 	ContactStatusUnsubscribed ContactStatus = "unsubscribed"
 	ContactStatusCleaned      ContactStatus = "cleaned"
+	ContactStatusBounced      ContactStatus = "bounced"
 )
 
 var knownContactStatus = map[ContactStatus]bool{
 	ContactStatusSubscribed:   true,
 	ContactStatusUnsubscribed: true,
 	ContactStatusCleaned:      true,
+	ContactStatusBounced:      true,
 }
 
 func (v ContactStatus) Known() bool {
@@ -755,15 +1779,541 @@ func (v ContactStatus) String() string {
 	return string(v)
 }
 
+type ContactStatusChangedEventData struct {
+	ChangedAt      time.Time                                   `json:"changed_at"`
+	ContactID      string                                      `json:"contact_id"`
+	Email          string                                      `json:"email"`
+	PreviousStatus ContactStatusChangedEventDataPreviousStatus `json:"previous_status"`
+	Reason         string                                      `json:"reason"`
+	Sequence       int                                         `json:"sequence"`
+	Source         ConsentSource                               `json:"source"`
+	Status         ContactStatusChangedEventDataStatus         `json:"status"`
+}
+
+type ContactStatusChangedEventDataPreviousStatus string
+
+const (
+	ContactStatusChangedEventDataPreviousStatusSubscribed   ContactStatusChangedEventDataPreviousStatus = "subscribed"
+	ContactStatusChangedEventDataPreviousStatusUnsubscribed ContactStatusChangedEventDataPreviousStatus = "unsubscribed"
+	ContactStatusChangedEventDataPreviousStatusCleaned      ContactStatusChangedEventDataPreviousStatus = "cleaned"
+	ContactStatusChangedEventDataPreviousStatusBounced      ContactStatusChangedEventDataPreviousStatus = "bounced"
+)
+
+var knownContactStatusChangedEventDataPreviousStatus = map[ContactStatusChangedEventDataPreviousStatus]bool{
+	ContactStatusChangedEventDataPreviousStatusSubscribed:   true,
+	ContactStatusChangedEventDataPreviousStatusUnsubscribed: true,
+	ContactStatusChangedEventDataPreviousStatusCleaned:      true,
+	ContactStatusChangedEventDataPreviousStatusBounced:      true,
+}
+
+func (v ContactStatusChangedEventDataPreviousStatus) Known() bool {
+	return knownContactStatusChangedEventDataPreviousStatus[v]
+}
+
+func (v ContactStatusChangedEventDataPreviousStatus) String() string {
+	return string(v)
+}
+
+type ContactStatusChangedEventDataStatus string
+
+const (
+	ContactStatusChangedEventDataStatusSubscribed   ContactStatusChangedEventDataStatus = "subscribed"
+	ContactStatusChangedEventDataStatusUnsubscribed ContactStatusChangedEventDataStatus = "unsubscribed"
+	ContactStatusChangedEventDataStatusCleaned      ContactStatusChangedEventDataStatus = "cleaned"
+	ContactStatusChangedEventDataStatusBounced      ContactStatusChangedEventDataStatus = "bounced"
+)
+
+var knownContactStatusChangedEventDataStatus = map[ContactStatusChangedEventDataStatus]bool{
+	ContactStatusChangedEventDataStatusSubscribed:   true,
+	ContactStatusChangedEventDataStatusUnsubscribed: true,
+	ContactStatusChangedEventDataStatusCleaned:      true,
+	ContactStatusChangedEventDataStatusBounced:      true,
+}
+
+func (v ContactStatusChangedEventDataStatus) Known() bool {
+	return knownContactStatusChangedEventDataStatus[v]
+}
+
+func (v ContactStatusChangedEventDataStatus) String() string {
+	return string(v)
+}
+
 type ContactUpdate struct {
-	Name   *string  `json:"name,omitempty"`
-	TagIds []string `json:"tag_ids,omitempty"`
+	AddTagIds          []string                 `json:"add_tag_ids,omitempty"`
+	CustomFieldSources *CustomFieldSourceWrites `json:"custom_field_sources,omitempty"`
+	CustomFields       *CustomFieldValues       `json:"custom_fields,omitempty"`
+	CustomFieldsAdd    *CustomFieldMembership   `json:"custom_fields_add,omitempty"`
+	CustomFieldsRemove *CustomFieldMembership   `json:"custom_fields_remove,omitempty"`
+	Name               *string                  `json:"name,omitempty"`
+	RemoveTagIds       []string                 `json:"remove_tag_ids,omitempty"`
+	TagIds             []string                 `json:"tag_ids,omitempty"`
 }
 
 type ContactUpsert struct {
-	Name   *string  `json:"name,omitempty"`
-	TagIds []string `json:"tag_ids,omitempty"`
+	AddTagIds          []string                 `json:"add_tag_ids,omitempty"`
+	CustomFieldSources *CustomFieldSourceWrites `json:"custom_field_sources,omitempty"`
+	CustomFields       *CustomFieldValues       `json:"custom_fields,omitempty"`
+	CustomFieldsAdd    *CustomFieldMembership   `json:"custom_fields_add,omitempty"`
+	CustomFieldsRemove *CustomFieldMembership   `json:"custom_fields_remove,omitempty"`
+	Name               *string                  `json:"name,omitempty"`
+	RemoveTagIds       []string                 `json:"remove_tag_ids,omitempty"`
+	TagIds             []string                 `json:"tag_ids,omitempty"`
 }
+
+type CreateContactRestoreBodyObject struct {
+	File string `json:"file"`
+}
+
+type CreatePreferenceLinkBodyObject struct {
+	FormKey string `json:"form_key"`
+}
+
+type CustomField struct {
+	Access              CustomFieldPermissions  `json:"access"`
+	ArchivedAt          time.Time               `json:"archived_at"`
+	Children            []CustomField           `json:"children"`
+	Constraints         CustomFieldConstraints  `json:"constraints"`
+	CreatedAt           time.Time               `json:"created_at"`
+	Description         string                  `json:"description"`
+	Group               string                  `json:"group"`
+	ID                  string                  `json:"id"`
+	InternalOnly        bool                    `json:"internal_only"`
+	Key                 string                  `json:"key"`
+	Kind                CustomFieldKind         `json:"kind"`
+	Label               string                  `json:"label"`
+	Lifecycle           CustomFieldLifecycle    `json:"lifecycle"`
+	Options             []CustomFieldOption     `json:"options"`
+	ParentID            string                  `json:"parent_id"`
+	Path                string                  `json:"path"`
+	PermittedOperations []CustomFieldOperation  `json:"permitted_operations"`
+	Position            int                     `json:"position"`
+	Type                CustomFieldType         `json:"type"`
+	UpdatedAt           time.Time               `json:"updated_at"`
+	Version             int                     `json:"version"`
+	ItemType            *CustomFieldType        `json:"item_type,omitempty"`
+	PendingConstraints  *CustomFieldConstraints `json:"pending_constraints,omitempty"`
+	Preset              *CustomFieldPreset      `json:"preset,omitempty"`
+	Meta                ResponseMeta            `json:"-"`
+}
+
+func (m *CustomField) setMeta(meta ResponseMeta) {
+	m.Meta = meta
+}
+
+type CustomFieldActor struct {
+	ID   string               `json:"id"`
+	Kind CustomFieldActorKind `json:"kind"`
+}
+
+type CustomFieldActorKind string
+
+const (
+	CustomFieldActorKindUser      CustomFieldActorKind = "user"
+	CustomFieldActorKindAPIKey    CustomFieldActorKind = "api_key"
+	CustomFieldActorKindRecipient CustomFieldActorKind = "recipient"
+)
+
+var knownCustomFieldActorKind = map[CustomFieldActorKind]bool{
+	CustomFieldActorKindUser:      true,
+	CustomFieldActorKindAPIKey:    true,
+	CustomFieldActorKindRecipient: true,
+}
+
+func (v CustomFieldActorKind) Known() bool {
+	return knownCustomFieldActorKind[v]
+}
+
+func (v CustomFieldActorKind) String() string {
+	return string(v)
+}
+
+type CustomFieldChangeSource string
+
+const (
+	CustomFieldChangeSourceDashboard CustomFieldChangeSource = "dashboard"
+	CustomFieldChangeSourceAPI       CustomFieldChangeSource = "api"
+	CustomFieldChangeSourceImport    CustomFieldChangeSource = "import"
+	CustomFieldChangeSourceForm      CustomFieldChangeSource = "form"
+)
+
+var knownCustomFieldChangeSource = map[CustomFieldChangeSource]bool{
+	CustomFieldChangeSourceDashboard: true,
+	CustomFieldChangeSourceAPI:       true,
+	CustomFieldChangeSourceImport:    true,
+	CustomFieldChangeSourceForm:      true,
+}
+
+func (v CustomFieldChangeSource) Known() bool {
+	return knownCustomFieldChangeSource[v]
+}
+
+func (v CustomFieldChangeSource) String() string {
+	return string(v)
+}
+
+type CustomFieldChildAdd struct {
+	Key         string                    `json:"key"`
+	Label       string                    `json:"label"`
+	Type        CustomFieldType           `json:"type"`
+	Children    []CustomFieldChildCreate  `json:"children,omitempty"`
+	Constraints *CustomFieldConstraints   `json:"constraints,omitempty"`
+	Description *string                   `json:"description,omitempty"`
+	ItemType    *CustomFieldType          `json:"item_type,omitempty"`
+	Options     []CustomFieldOptionCreate `json:"options,omitempty"`
+	ParentID    *string                   `json:"parent_id,omitempty"`
+}
+
+type CustomFieldChildCreate struct {
+	Key         string                    `json:"key"`
+	Label       string                    `json:"label"`
+	Type        CustomFieldType           `json:"type"`
+	Children    []CustomFieldChildCreate  `json:"children,omitempty"`
+	Constraints *CustomFieldConstraints   `json:"constraints,omitempty"`
+	Description *string                   `json:"description,omitempty"`
+	ItemType    *CustomFieldType          `json:"item_type,omitempty"`
+	Options     []CustomFieldOptionCreate `json:"options,omitempty"`
+}
+
+type CustomFieldConstraints struct {
+	MaxLength   *int    `json:"max_length,omitempty"`
+	MaxSelected *int    `json:"max_selected,omitempty"`
+	Maximum     *string `json:"maximum,omitempty"`
+	MinSelected *int    `json:"min_selected,omitempty"`
+	Minimum     *string `json:"minimum,omitempty"`
+	Scale       *int    `json:"scale,omitempty"`
+}
+
+type CustomFieldConstraintViolation struct {
+	Code       string          `json:"code"`
+	Constraint string          `json:"constraint"`
+	ContactID  string          `json:"contact_id"`
+	Email      string          `json:"email"`
+	Value      json.RawMessage `json:"value"`
+}
+
+type CustomFieldConstraintViolationList struct {
+	Data       []CustomFieldConstraintViolation `json:"data"`
+	Total      int                              `json:"total"`
+	NextCursor *string                          `json:"next_cursor,omitempty"`
+	Meta       ResponseMeta                     `json:"-"`
+}
+
+func (m *CustomFieldConstraintViolationList) setMeta(meta ResponseMeta) {
+	m.Meta = meta
+}
+
+type CustomFieldCreate struct {
+	Key          string                    `json:"key"`
+	Label        string                    `json:"label"`
+	Type         CustomFieldType           `json:"type"`
+	Children     []CustomFieldChildCreate  `json:"children,omitempty"`
+	Constraints  *CustomFieldConstraints   `json:"constraints,omitempty"`
+	Description  *string                   `json:"description,omitempty"`
+	Group        *string                   `json:"group,omitempty"`
+	InternalOnly *bool                     `json:"internal_only,omitempty"`
+	ItemType     *CustomFieldType          `json:"item_type,omitempty"`
+	Options      []CustomFieldOptionCreate `json:"options,omitempty"`
+	Preset       *CustomFieldPreset        `json:"preset,omitempty"`
+}
+
+type CustomFieldGrant struct {
+	Permissions CustomFieldPermissions      `json:"permissions"`
+	SubjectID   string                      `json:"subject_id"`
+	SubjectKind CustomFieldGrantSubjectKind `json:"subject_kind"`
+}
+
+type CustomFieldGrants struct {
+	Grants []CustomFieldGrant `json:"grants"`
+	Meta   ResponseMeta       `json:"-"`
+}
+
+func (m *CustomFieldGrants) setMeta(meta ResponseMeta) {
+	m.Meta = meta
+}
+
+type CustomFieldGrantSubjectKind string
+
+const (
+	CustomFieldGrantSubjectKindRole   CustomFieldGrantSubjectKind = "role"
+	CustomFieldGrantSubjectKindAPIKey CustomFieldGrantSubjectKind = "api_key"
+)
+
+var knownCustomFieldGrantSubjectKind = map[CustomFieldGrantSubjectKind]bool{
+	CustomFieldGrantSubjectKindRole:   true,
+	CustomFieldGrantSubjectKindAPIKey: true,
+}
+
+func (v CustomFieldGrantSubjectKind) Known() bool {
+	return knownCustomFieldGrantSubjectKind[v]
+}
+
+func (v CustomFieldGrantSubjectKind) String() string {
+	return string(v)
+}
+
+type CustomFieldHistory struct {
+	Data       []CustomFieldRevision `json:"data"`
+	HasMore    bool                  `json:"has_more"`
+	NextCursor *string               `json:"next_cursor,omitempty"`
+	Meta       ResponseMeta          `json:"-"`
+}
+
+func (m *CustomFieldHistory) setMeta(meta ResponseMeta) {
+	m.Meta = meta
+}
+
+type CustomFieldKind string
+
+const (
+	CustomFieldKindStored  CustomFieldKind = "stored"
+	CustomFieldKindDerived CustomFieldKind = "derived"
+)
+
+var knownCustomFieldKind = map[CustomFieldKind]bool{
+	CustomFieldKindStored:  true,
+	CustomFieldKindDerived: true,
+}
+
+func (v CustomFieldKind) Known() bool {
+	return knownCustomFieldKind[v]
+}
+
+func (v CustomFieldKind) String() string {
+	return string(v)
+}
+
+type CustomFieldLifecycle string
+
+const (
+	CustomFieldLifecycleActive        CustomFieldLifecycle = "active"
+	CustomFieldLifecycleArchived      CustomFieldLifecycle = "archived"
+	CustomFieldLifecyclePendingDelete CustomFieldLifecycle = "pending_delete"
+)
+
+var knownCustomFieldLifecycle = map[CustomFieldLifecycle]bool{
+	CustomFieldLifecycleActive:        true,
+	CustomFieldLifecycleArchived:      true,
+	CustomFieldLifecyclePendingDelete: true,
+}
+
+func (v CustomFieldLifecycle) Known() bool {
+	return knownCustomFieldLifecycle[v]
+}
+
+func (v CustomFieldLifecycle) String() string {
+	return string(v)
+}
+
+type CustomFieldLimits struct {
+	DescriptionMaxLength int `json:"description_max_length"`
+	GroupMaxLength       int `json:"group_max_length"`
+	KeyMaxLength         int `json:"key_max_length"`
+	LabelMaxLength       int `json:"label_max_length"`
+	OptionLabelMaxLength int `json:"option_label_max_length"`
+	OptionsPerField      int `json:"options_per_field"`
+}
+
+type CustomFieldListResponse struct {
+	Data       []CustomField `json:"data"`
+	HasMore    *bool         `json:"has_more,omitempty"`
+	NextCursor *string       `json:"next_cursor,omitempty"`
+	Meta       ResponseMeta  `json:"-"`
+}
+
+func (m *CustomFieldListResponse) setMeta(meta ResponseMeta) {
+	m.Meta = meta
+}
+
+type CustomFieldMembership = json.RawMessage
+
+type CustomFieldOperation string
+
+const (
+	CustomFieldOperationUpdate         CustomFieldOperation = "update"
+	CustomFieldOperationArchive        CustomFieldOperation = "archive"
+	CustomFieldOperationRestore        CustomFieldOperation = "restore"
+	CustomFieldOperationAddOption      CustomFieldOperation = "add_option"
+	CustomFieldOperationUpdateOption   CustomFieldOperation = "update_option"
+	CustomFieldOperationRetireOption   CustomFieldOperation = "retire_option"
+	CustomFieldOperationReorderOptions CustomFieldOperation = "reorder_options"
+	CustomFieldOperationAddChild       CustomFieldOperation = "add_child"
+)
+
+var knownCustomFieldOperation = map[CustomFieldOperation]bool{
+	CustomFieldOperationUpdate:         true,
+	CustomFieldOperationArchive:        true,
+	CustomFieldOperationRestore:        true,
+	CustomFieldOperationAddOption:      true,
+	CustomFieldOperationUpdateOption:   true,
+	CustomFieldOperationRetireOption:   true,
+	CustomFieldOperationReorderOptions: true,
+	CustomFieldOperationAddChild:       true,
+}
+
+func (v CustomFieldOperation) Known() bool {
+	return knownCustomFieldOperation[v]
+}
+
+func (v CustomFieldOperation) String() string {
+	return string(v)
+}
+
+type CustomFieldOption struct {
+	ID        string    `json:"id"`
+	Key       string    `json:"key"`
+	Label     string    `json:"label"`
+	Position  int       `json:"position"`
+	Retired   bool      `json:"retired"`
+	RetiredAt time.Time `json:"retired_at"`
+}
+
+type CustomFieldOptionCreate struct {
+	Key   string `json:"key"`
+	Label string `json:"label"`
+}
+
+type CustomFieldOptionOrder struct {
+	OptionIds []string `json:"option_ids"`
+}
+
+type CustomFieldOptionUpdate struct {
+	Label string `json:"label"`
+}
+
+type CustomFieldPermissions struct {
+	Export      bool `json:"export"`
+	Personalize bool `json:"personalize"`
+	Read        bool `json:"read"`
+	Write       bool `json:"write"`
+}
+
+type CustomFieldPreset string
+
+const (
+	CustomFieldPresetCountry  CustomFieldPreset = "country"
+	CustomFieldPresetLanguage CustomFieldPreset = "language"
+	CustomFieldPresetTimezone CustomFieldPreset = "timezone"
+	CustomFieldPresetPhone    CustomFieldPreset = "phone"
+)
+
+var knownCustomFieldPreset = map[CustomFieldPreset]bool{
+	CustomFieldPresetCountry:  true,
+	CustomFieldPresetLanguage: true,
+	CustomFieldPresetTimezone: true,
+	CustomFieldPresetPhone:    true,
+}
+
+func (v CustomFieldPreset) Known() bool {
+	return knownCustomFieldPreset[v]
+}
+
+func (v CustomFieldPreset) String() string {
+	return string(v)
+}
+
+type CustomFieldRevision struct {
+	Actor          CustomFieldActor        `json:"actor"`
+	CommittedAt    time.Time               `json:"committed_at"`
+	ContactID      string                  `json:"contact_id"`
+	ContactVersion int                     `json:"contact_version"`
+	FieldID        string                  `json:"field_id"`
+	FieldKey       string                  `json:"field_key"`
+	ID             string                  `json:"id"`
+	OperationID    string                  `json:"operation_id"`
+	Source         CustomFieldChangeSource `json:"source"`
+	After          json.RawMessage         `json:"after,omitempty"`
+	Before         json.RawMessage         `json:"before,omitempty"`
+}
+
+type CustomFieldSource struct {
+	CommittedAt      time.Time `json:"committed_at"`
+	ObservedAt       time.Time `json:"observed_at"`
+	OwnershipVersion int       `json:"ownership_version"`
+	Revision         int       `json:"revision"`
+	Source           string    `json:"source"`
+	SourceID         string    `json:"source_id"`
+	Stale            bool      `json:"stale"`
+}
+
+type CustomFieldSources = map[string]CustomFieldSource
+
+type CustomFieldSourceWrite struct {
+	ObservedAt       *time.Time `json:"observed_at,omitempty"`
+	OwnershipVersion *int       `json:"ownership_version,omitempty"`
+	Revision         *int       `json:"revision,omitempty"`
+}
+
+type CustomFieldSourceWrites = map[string]CustomFieldSourceWrite
+
+type CustomFieldType string
+
+const (
+	CustomFieldTypeShortText        CustomFieldType = "short_text"
+	CustomFieldTypeLongText         CustomFieldType = "long_text"
+	CustomFieldTypeInteger          CustomFieldType = "integer"
+	CustomFieldTypeDecimal          CustomFieldType = "decimal"
+	CustomFieldTypeBoolean          CustomFieldType = "boolean"
+	CustomFieldTypeDate             CustomFieldType = "date"
+	CustomFieldTypeDatetime         CustomFieldType = "datetime"
+	CustomFieldTypeBirthday         CustomFieldType = "birthday"
+	CustomFieldTypeSingleSelect     CustomFieldType = "single_select"
+	CustomFieldTypeMultiselect      CustomFieldType = "multiselect"
+	CustomFieldTypeURL              CustomFieldType = "url"
+	CustomFieldTypeScalarList       CustomFieldType = "scalar_list"
+	CustomFieldTypeObject           CustomFieldType = "object"
+	CustomFieldTypeRepeatableObject CustomFieldType = "repeatable_object"
+)
+
+var knownCustomFieldType = map[CustomFieldType]bool{
+	CustomFieldTypeShortText:        true,
+	CustomFieldTypeLongText:         true,
+	CustomFieldTypeInteger:          true,
+	CustomFieldTypeDecimal:          true,
+	CustomFieldTypeBoolean:          true,
+	CustomFieldTypeDate:             true,
+	CustomFieldTypeDatetime:         true,
+	CustomFieldTypeBirthday:         true,
+	CustomFieldTypeSingleSelect:     true,
+	CustomFieldTypeMultiselect:      true,
+	CustomFieldTypeURL:              true,
+	CustomFieldTypeScalarList:       true,
+	CustomFieldTypeObject:           true,
+	CustomFieldTypeRepeatableObject: true,
+}
+
+func (v CustomFieldType) Known() bool {
+	return knownCustomFieldType[v]
+}
+
+func (v CustomFieldType) String() string {
+	return string(v)
+}
+
+type CustomFieldUpdate struct {
+	Constraints  *CustomFieldConstraints `json:"constraints,omitempty"`
+	Description  *string                 `json:"description,omitempty"`
+	Group        *string                 `json:"group,omitempty"`
+	InternalOnly *bool                   `json:"internal_only,omitempty"`
+	Label        *string                 `json:"label,omitempty"`
+	Position     *int                    `json:"position,omitempty"`
+}
+
+type CustomFieldUsage struct {
+	Active         int               `json:"active"`
+	ActiveLimit    int               `json:"active_limit"`
+	Limits         CustomFieldLimits `json:"limits"`
+	Retained       int               `json:"retained"`
+	RetainedLimit  int               `json:"retained_limit"`
+	Warning        bool              `json:"warning"`
+	WarningPercent int               `json:"warning_percent"`
+	Meta           ResponseMeta      `json:"-"`
+}
+
+func (m *CustomFieldUsage) setMeta(meta ResponseMeta) {
+	m.Meta = meta
+}
+
+type CustomFieldValues = json.RawMessage
 
 type DNSRecord struct {
 	Host                  string           `json:"host"`
@@ -951,36 +2501,39 @@ type DomainUpdateOpenTrackingObject struct {
 }
 
 type Email struct {
-	CreatedAt       time.Time         `json:"created_at"`
-	ID              string            `json:"id"`
-	Status          EmailStatus       `json:"status"`
-	UpdatedAt       time.Time         `json:"updated_at"`
-	BatchID         *string           `json:"batch_id,omitempty"`
-	Bcc             []string          `json:"bcc,omitempty"`
-	Cc              []string          `json:"cc,omitempty"`
-	ClickCount      *int              `json:"click_count,omitempty"`
-	DeliveryTimeMs  *int              `json:"delivery_time_ms,omitempty"`
-	ErrorMessage    *string           `json:"error_message,omitempty"`
-	Events          []EmailEvent      `json:"events,omitempty"`
-	Failure         *EmailFailure     `json:"failure,omitempty"`
-	From            *string           `json:"from,omitempty"`
-	Headers         map[string]string `json:"headers,omitempty"`
-	HTML            *string           `json:"html,omitempty"`
-	Metadata        json.RawMessage   `json:"metadata,omitempty"`
-	Mode            *EmailMode        `json:"mode,omitempty"`
-	OpenCount       *int              `json:"open_count,omitempty"`
-	PreflightResult *PreflightResult  `json:"preflight_result,omitempty"`
-	ReplyTo         *string           `json:"reply_to,omitempty"`
-	ScheduledAt     *time.Time        `json:"scheduled_at,omitempty"`
-	Subject         *string           `json:"subject,omitempty"`
-	Tags            []string          `json:"tags,omitempty"`
-	TemplateData    map[string]string `json:"template_data,omitempty"`
-	TemplateID      *string           `json:"template_id,omitempty"`
-	TemplateVersion *int              `json:"template_version,omitempty"`
-	Text            *string           `json:"text,omitempty"`
-	To              []string          `json:"to,omitempty"`
-	Tracking        *TrackingOptions  `json:"tracking,omitempty"`
-	Meta            ResponseMeta      `json:"-"`
+	CreatedAt       time.Time                `json:"created_at"`
+	ID              string                   `json:"id"`
+	PreRendered     bool                     `json:"pre_rendered"`
+	Purpose         EmailPurpose             `json:"purpose"`
+	Status          EmailStatus              `json:"status"`
+	UpdatedAt       time.Time                `json:"updated_at"`
+	BatchID         *string                  `json:"batch_id,omitempty"`
+	Bcc             []string                 `json:"bcc,omitempty"`
+	Cancellation    *EmailCancellationObject `json:"cancellation,omitempty"`
+	Cc              []string                 `json:"cc,omitempty"`
+	ClickCount      *int                     `json:"click_count,omitempty"`
+	DeliveryTimeMs  *int                     `json:"delivery_time_ms,omitempty"`
+	ErrorMessage    *string                  `json:"error_message,omitempty"`
+	Events          []EmailEvent             `json:"events,omitempty"`
+	Failure         *EmailFailure            `json:"failure,omitempty"`
+	From            *string                  `json:"from,omitempty"`
+	Headers         map[string]string        `json:"headers,omitempty"`
+	HTML            *string                  `json:"html,omitempty"`
+	Metadata        json.RawMessage          `json:"metadata,omitempty"`
+	Mode            *EmailMode               `json:"mode,omitempty"`
+	OpenCount       *int                     `json:"open_count,omitempty"`
+	PreflightResult *PreflightResult         `json:"preflight_result,omitempty"`
+	ReplyTo         *string                  `json:"reply_to,omitempty"`
+	ScheduledAt     *time.Time               `json:"scheduled_at,omitempty"`
+	Subject         *string                  `json:"subject,omitempty"`
+	Tags            []string                 `json:"tags,omitempty"`
+	TemplateData    map[string]string        `json:"template_data,omitempty"`
+	TemplateID      *string                  `json:"template_id,omitempty"`
+	TemplateVersion *int                     `json:"template_version,omitempty"`
+	Text            *string                  `json:"text,omitempty"`
+	To              []string                 `json:"to,omitempty"`
+	Tracking        *TrackingOptions         `json:"tracking,omitempty"`
+	Meta            ResponseMeta             `json:"-"`
 }
 
 func (m *Email) setMeta(meta ResponseMeta) {
@@ -1058,9 +2611,72 @@ func (v EmailBatchResultStatus) String() string {
 	return string(v)
 }
 
+type EmailCancellation struct {
+	Reason EmailCancellationReason `json:"reason"`
+}
+
+type EmailCancellationObject struct {
+	Reason EmailCancellationObjectReason `json:"reason"`
+}
+
+type EmailCancellationObjectReason string
+
+const (
+	EmailCancellationObjectReasonCancelledByRequest    EmailCancellationObjectReason = "cancelled_by_request"
+	EmailCancellationObjectReasonRecipientSuppressed   EmailCancellationObjectReason = "recipient_suppressed"
+	EmailCancellationObjectReasonRecipientComplained   EmailCancellationObjectReason = "recipient_complained"
+	EmailCancellationObjectReasonRecipientUnsubscribed EmailCancellationObjectReason = "recipient_unsubscribed"
+	EmailCancellationObjectReasonRecipientCleaned      EmailCancellationObjectReason = "recipient_cleaned"
+	EmailCancellationObjectReasonExpiredUnsent         EmailCancellationObjectReason = "expired_unsent"
+)
+
+var knownEmailCancellationObjectReason = map[EmailCancellationObjectReason]bool{
+	EmailCancellationObjectReasonCancelledByRequest:    true,
+	EmailCancellationObjectReasonRecipientSuppressed:   true,
+	EmailCancellationObjectReasonRecipientComplained:   true,
+	EmailCancellationObjectReasonRecipientUnsubscribed: true,
+	EmailCancellationObjectReasonRecipientCleaned:      true,
+	EmailCancellationObjectReasonExpiredUnsent:         true,
+}
+
+func (v EmailCancellationObjectReason) Known() bool {
+	return knownEmailCancellationObjectReason[v]
+}
+
+func (v EmailCancellationObjectReason) String() string {
+	return string(v)
+}
+
+type EmailCancellationReason string
+
+const (
+	EmailCancellationReasonCancelledByRequest    EmailCancellationReason = "cancelled_by_request"
+	EmailCancellationReasonRecipientSuppressed   EmailCancellationReason = "recipient_suppressed"
+	EmailCancellationReasonRecipientComplained   EmailCancellationReason = "recipient_complained"
+	EmailCancellationReasonRecipientUnsubscribed EmailCancellationReason = "recipient_unsubscribed"
+	EmailCancellationReasonRecipientCleaned      EmailCancellationReason = "recipient_cleaned"
+	EmailCancellationReasonExpiredUnsent         EmailCancellationReason = "expired_unsent"
+)
+
+var knownEmailCancellationReason = map[EmailCancellationReason]bool{
+	EmailCancellationReasonCancelledByRequest:    true,
+	EmailCancellationReasonRecipientSuppressed:   true,
+	EmailCancellationReasonRecipientComplained:   true,
+	EmailCancellationReasonRecipientUnsubscribed: true,
+	EmailCancellationReasonRecipientCleaned:      true,
+	EmailCancellationReasonExpiredUnsent:         true,
+}
+
+func (v EmailCancellationReason) Known() bool {
+	return knownEmailCancellationReason[v]
+}
+
+func (v EmailCancellationReason) String() string {
+	return string(v)
+}
+
 type EmailCreate struct {
 	From            Mailbox                      `json:"from"`
-	Subject         string                       `json:"subject"`
 	To              []string                     `json:"to"`
 	AllowDuplicate  *bool                        `json:"allow_duplicate,omitempty"`
 	Attachments     []EmailCreateAttachmentsItem `json:"attachments,omitempty"`
@@ -1068,10 +2684,14 @@ type EmailCreate struct {
 	Cc              []string                     `json:"cc,omitempty"`
 	Headers         map[string]string            `json:"headers,omitempty"`
 	HTML            *string                      `json:"html,omitempty"`
+	IdempotencyKey  *string                      `json:"idempotency_key,omitempty"`
 	Metadata        json.RawMessage              `json:"metadata,omitempty"`
+	PreRendered     *bool                        `json:"pre_rendered,omitempty"`
 	Preflight       *PreflightOptions            `json:"preflight,omitempty"`
+	Purpose         *EmailPurpose                `json:"purpose,omitempty"`
 	ReplyTo         *Mailbox                     `json:"reply_to,omitempty"`
 	ScheduledAt     *time.Time                   `json:"scheduled_at,omitempty"`
+	Subject         *string                      `json:"subject,omitempty"`
 	Tags            []string                     `json:"tags,omitempty"`
 	TemplateData    map[string]string            `json:"template_data,omitempty"`
 	TemplateID      *string                      `json:"template_id,omitempty"`
@@ -1142,6 +2762,7 @@ const (
 	EmailFailureReasonSendingRestricted     EmailFailureReason = "sending_restricted"
 	EmailFailureReasonPlatformError         EmailFailureReason = "platform_error"
 	EmailFailureReasonNotDelivered          EmailFailureReason = "not_delivered"
+	EmailFailureReasonContactLimitExceeded  EmailFailureReason = "contact_limit_exceeded"
 )
 
 var knownEmailFailureReason = map[EmailFailureReason]bool{
@@ -1155,6 +2776,7 @@ var knownEmailFailureReason = map[EmailFailureReason]bool{
 	EmailFailureReasonSendingRestricted:     true,
 	EmailFailureReasonPlatformError:         true,
 	EmailFailureReasonNotDelivered:          true,
+	EmailFailureReasonContactLimitExceeded:  true,
 }
 
 func (v EmailFailureReason) Known() bool {
@@ -1193,6 +2815,26 @@ func (v EmailMode) Known() bool {
 }
 
 func (v EmailMode) String() string {
+	return string(v)
+}
+
+type EmailPurpose string
+
+const (
+	EmailPurposeTransactional EmailPurpose = "transactional"
+	EmailPurposeMarketing     EmailPurpose = "marketing"
+)
+
+var knownEmailPurpose = map[EmailPurpose]bool{
+	EmailPurposeTransactional: true,
+	EmailPurposeMarketing:     true,
+}
+
+func (v EmailPurpose) Known() bool {
+	return knownEmailPurpose[v]
+}
+
+func (v EmailPurpose) String() string {
 	return string(v)
 }
 
@@ -1267,8 +2909,10 @@ const (
 	EventTypeEmailCancelled                   EventType = "email.cancelled"
 	EventTypeEmailReceived                    EventType = "email.received"
 	EventTypeEmailReturnPathReply             EventType = "email.return_path_reply"
+	EventTypeEmailAddressChanged              EventType = "email.address_changed"
 	EventTypeDomainVerified                   EventType = "domain.verified"
 	EventTypeDomainVerificationFailed         EventType = "domain.verification_failed"
+	EventTypeDomainRecordsDrifted             EventType = "domain.records_drifted"
 	EventTypeTrackingDomainVerified           EventType = "tracking_domain.verified"
 	EventTypeTrackingDomainVerificationFailed EventType = "tracking_domain.verification_failed"
 	EventTypeCampaignStarted                  EventType = "campaign.started"
@@ -1279,6 +2923,7 @@ const (
 	EventTypeCampaignAutoPaused               EventType = "campaign.auto_paused"
 	EventTypeContactStatusChanged             EventType = "contact.status_changed"
 	EventTypeContactImportCompleted           EventType = "contact.import_completed"
+	EventTypeContactFieldsChanged             EventType = "contact.fields_changed"
 	EventTypeSuppressionCreated               EventType = "suppression.created"
 	EventTypeSuppressionRemoved               EventType = "suppression.removed"
 	EventTypeWebhookTest                      EventType = "webhook.test"
@@ -1296,8 +2941,10 @@ var knownEventType = map[EventType]bool{
 	EventTypeEmailCancelled:                   true,
 	EventTypeEmailReceived:                    true,
 	EventTypeEmailReturnPathReply:             true,
+	EventTypeEmailAddressChanged:              true,
 	EventTypeDomainVerified:                   true,
 	EventTypeDomainVerificationFailed:         true,
+	EventTypeDomainRecordsDrifted:             true,
 	EventTypeTrackingDomainVerified:           true,
 	EventTypeTrackingDomainVerificationFailed: true,
 	EventTypeCampaignStarted:                  true,
@@ -1308,6 +2955,7 @@ var knownEventType = map[EventType]bool{
 	EventTypeCampaignAutoPaused:               true,
 	EventTypeContactStatusChanged:             true,
 	EventTypeContactImportCompleted:           true,
+	EventTypeContactFieldsChanged:             true,
 	EventTypeSuppressionCreated:               true,
 	EventTypeSuppressionRemoved:               true,
 	EventTypeWebhookTest:                      true,
@@ -1318,6 +2966,174 @@ func (v EventType) Known() bool {
 }
 
 func (v EventType) String() string {
+	return string(v)
+}
+
+type FieldActivation string
+
+const (
+	FieldActivationDataOnly FieldActivation = "data_only"
+	FieldActivationActivate FieldActivation = "activate"
+)
+
+var knownFieldActivation = map[FieldActivation]bool{
+	FieldActivationDataOnly: true,
+	FieldActivationActivate: true,
+}
+
+func (v FieldActivation) Known() bool {
+	return knownFieldActivation[v]
+}
+
+func (v FieldActivation) String() string {
+	return string(v)
+}
+
+type FieldJob struct {
+	Activation        FieldActivation     `json:"activation"`
+	Conflicted        int                 `json:"conflicted"`
+	CreatedAt         time.Time           `json:"created_at"`
+	Failed            int                 `json:"failed"`
+	ID                string              `json:"id"`
+	Kind              FieldJobKind        `json:"kind"`
+	Processed         int                 `json:"processed"`
+	Source            string              `json:"source"`
+	Status            FieldJobStatus      `json:"status"`
+	Total             int                 `json:"total"`
+	CancelledAt       Optional[time.Time] `json:"cancelled_at,omitzero"`
+	CompletedAt       Optional[time.Time] `json:"completed_at,omitzero"`
+	ConfirmedAt       Optional[time.Time] `json:"confirmed_at,omitzero"`
+	UndoExpiresAt     Optional[time.Time] `json:"undo_expires_at,omitzero"`
+	Undoable          Optional[bool]      `json:"undoable,omitzero"`
+	UndoesOperationID Optional[string]    `json:"undoes_operation_id,omitzero"`
+	Meta              ResponseMeta        `json:"-"`
+}
+
+func (m *FieldJob) setMeta(meta ResponseMeta) {
+	m.Meta = meta
+}
+
+type FieldJobCreate struct {
+	Items      []FieldJobItem   `json:"items"`
+	Activation *FieldActivation `json:"activation,omitempty"`
+	DryRun     *bool            `json:"dry_run,omitempty"`
+}
+
+type FieldJobItem struct {
+	ContactID          *string                `json:"contact_id,omitempty"`
+	CustomFields       *CustomFieldValues     `json:"custom_fields,omitempty"`
+	CustomFieldsAdd    *CustomFieldMembership `json:"custom_fields_add,omitempty"`
+	CustomFieldsRemove *CustomFieldMembership `json:"custom_fields_remove,omitempty"`
+	Email              *string                `json:"email,omitempty"`
+}
+
+type FieldJobKind string
+
+const (
+	FieldJobKindFieldChange    FieldJobKind = "field_change"
+	FieldJobKindFieldUndo      FieldJobKind = "field_undo"
+	FieldJobKindContactRestore FieldJobKind = "contact_restore"
+)
+
+var knownFieldJobKind = map[FieldJobKind]bool{
+	FieldJobKindFieldChange:    true,
+	FieldJobKindFieldUndo:      true,
+	FieldJobKindContactRestore: true,
+}
+
+func (v FieldJobKind) Known() bool {
+	return knownFieldJobKind[v]
+}
+
+func (v FieldJobKind) String() string {
+	return string(v)
+}
+
+type FieldJobResult struct {
+	Position       int                 `json:"position"`
+	State          FieldJobResultState `json:"state"`
+	ContactID      Optional[string]    `json:"contact_id,omitzero"`
+	ContactVersion Optional[int]       `json:"contact_version,omitzero"`
+	Email          Optional[string]    `json:"email,omitzero"`
+	Error          Optional[string]    `json:"error,omitzero"`
+	ErrorCode      Optional[string]    `json:"error_code,omitzero"`
+}
+
+type FieldJobResultList struct {
+	Data      []FieldJobResult `json:"data"`
+	NextAfter Optional[int]    `json:"next_after,omitzero"`
+	Meta      ResponseMeta     `json:"-"`
+}
+
+func (m *FieldJobResultList) setMeta(meta ResponseMeta) {
+	m.Meta = meta
+}
+
+type FieldJobResultState string
+
+const (
+	FieldJobResultStatePending        FieldJobResultState = "pending"
+	FieldJobResultStateApplied        FieldJobResultState = "applied"
+	FieldJobResultStateFailed         FieldJobResultState = "failed"
+	FieldJobResultStateConflicted     FieldJobResultState = "conflicted"
+	FieldJobResultStateSkipped        FieldJobResultState = "skipped"
+	FieldJobResultStateUndone         FieldJobResultState = "undone"
+	FieldJobResultStateUndoConflicted FieldJobResultState = "undo_conflicted"
+)
+
+var knownFieldJobResultState = map[FieldJobResultState]bool{
+	FieldJobResultStatePending:        true,
+	FieldJobResultStateApplied:        true,
+	FieldJobResultStateFailed:         true,
+	FieldJobResultStateConflicted:     true,
+	FieldJobResultStateSkipped:        true,
+	FieldJobResultStateUndone:         true,
+	FieldJobResultStateUndoConflicted: true,
+}
+
+func (v FieldJobResultState) Known() bool {
+	return knownFieldJobResultState[v]
+}
+
+func (v FieldJobResultState) String() string {
+	return string(v)
+}
+
+type FieldJobStatus string
+
+const (
+	FieldJobStatusValidating FieldJobStatus = "validating"
+	FieldJobStatusReady      FieldJobStatus = "ready"
+	FieldJobStatusQueued     FieldJobStatus = "queued"
+	FieldJobStatusRunning    FieldJobStatus = "running"
+	FieldJobStatusCompleted  FieldJobStatus = "completed"
+	FieldJobStatusPartial    FieldJobStatus = "partial"
+	FieldJobStatusFailed     FieldJobStatus = "failed"
+	FieldJobStatusCancelled  FieldJobStatus = "cancelled"
+	FieldJobStatusConflicted FieldJobStatus = "conflicted"
+	FieldJobStatusUndoing    FieldJobStatus = "undoing"
+	FieldJobStatusUndone     FieldJobStatus = "undone"
+)
+
+var knownFieldJobStatus = map[FieldJobStatus]bool{
+	FieldJobStatusValidating: true,
+	FieldJobStatusReady:      true,
+	FieldJobStatusQueued:     true,
+	FieldJobStatusRunning:    true,
+	FieldJobStatusCompleted:  true,
+	FieldJobStatusPartial:    true,
+	FieldJobStatusFailed:     true,
+	FieldJobStatusCancelled:  true,
+	FieldJobStatusConflicted: true,
+	FieldJobStatusUndoing:    true,
+	FieldJobStatusUndone:     true,
+}
+
+func (v FieldJobStatus) Known() bool {
+	return knownFieldJobStatus[v]
+}
+
+func (v FieldJobStatus) String() string {
 	return string(v)
 }
 
@@ -1437,6 +3253,50 @@ func (m *InboundEmailListResponse) setMeta(meta ResponseMeta) {
 	m.Meta = meta
 }
 
+type IntegrationContext struct {
+	APIKey             IntegrationContextAPIKeyObject    `json:"api_key"`
+	Capabilities       []ConnectorCapabilityGrant        `json:"capabilities"`
+	DomainRestrictions map[string][]string               `json:"domain_restrictions"`
+	Scopes             []PermissionGrant                 `json:"scopes"`
+	Workspace          IntegrationContextWorkspaceObject `json:"workspace"`
+	Meta               ResponseMeta                      `json:"-"`
+}
+
+func (m *IntegrationContext) setMeta(meta ResponseMeta) {
+	m.Meta = meta
+}
+
+type IntegrationContextAPIKeyObject struct {
+	Environment IntegrationContextAPIKeyObjectEnvironment `json:"environment"`
+	ID          string                                    `json:"id"`
+	Name        string                                    `json:"name"`
+}
+
+type IntegrationContextAPIKeyObjectEnvironment string
+
+const (
+	IntegrationContextAPIKeyObjectEnvironmentLive IntegrationContextAPIKeyObjectEnvironment = "live"
+	IntegrationContextAPIKeyObjectEnvironmentTest IntegrationContextAPIKeyObjectEnvironment = "test"
+)
+
+var knownIntegrationContextAPIKeyObjectEnvironment = map[IntegrationContextAPIKeyObjectEnvironment]bool{
+	IntegrationContextAPIKeyObjectEnvironmentLive: true,
+	IntegrationContextAPIKeyObjectEnvironmentTest: true,
+}
+
+func (v IntegrationContextAPIKeyObjectEnvironment) Known() bool {
+	return knownIntegrationContextAPIKeyObjectEnvironment[v]
+}
+
+func (v IntegrationContextAPIKeyObjectEnvironment) String() string {
+	return string(v)
+}
+
+type IntegrationContextWorkspaceObject struct {
+	ID   string `json:"id"`
+	Name string `json:"name"`
+}
+
 type ListContactsEngagementTier string
 
 const (
@@ -1471,12 +3331,14 @@ const (
 	ListContactsStatusSubscribed   ListContactsStatus = "subscribed"
 	ListContactsStatusUnsubscribed ListContactsStatus = "unsubscribed"
 	ListContactsStatusCleaned      ListContactsStatus = "cleaned"
+	ListContactsStatusBounced      ListContactsStatus = "bounced"
 )
 
 var knownListContactsStatus = map[ListContactsStatus]bool{
 	ListContactsStatusSubscribed:   true,
 	ListContactsStatusUnsubscribed: true,
 	ListContactsStatusCleaned:      true,
+	ListContactsStatusBounced:      true,
 }
 
 func (v ListContactsStatus) Known() bool {
@@ -1624,48 +3486,124 @@ type MailboxAddressValue struct {
 	Name  *string `json:"name,omitempty"`
 }
 
+type MailboxProvider string
+
+const (
+	MailboxProviderGmail        MailboxProvider = "gmail"
+	MailboxProviderMicrosoft    MailboxProvider = "microsoft"
+	MailboxProviderYahoo        MailboxProvider = "yahoo"
+	MailboxProviderApple        MailboxProvider = "apple"
+	MailboxProviderProton       MailboxProvider = "proton"
+	MailboxProviderZoho         MailboxProvider = "zoho"
+	MailboxProviderGmx          MailboxProvider = "gmx"
+	MailboxProviderWp           MailboxProvider = "wp"
+	MailboxProviderOnet         MailboxProvider = "onet"
+	MailboxProviderInteria      MailboxProvider = "interia"
+	MailboxProviderMailru       MailboxProvider = "mailru"
+	MailboxProviderYandex       MailboxProvider = "yandex"
+	MailboxProviderOrange       MailboxProvider = "orange"
+	MailboxProviderFree         MailboxProvider = "free"
+	MailboxProviderSfr          MailboxProvider = "sfr"
+	MailboxProviderLaposte      MailboxProvider = "laposte"
+	MailboxProviderTonline      MailboxProvider = "tonline"
+	MailboxProviderSeznam       MailboxProvider = "seznam"
+	MailboxProviderItaliaonline MailboxProvider = "italiaonline"
+	MailboxProviderComcast      MailboxProvider = "comcast"
+	MailboxProviderOther        MailboxProvider = "other"
+)
+
+var knownMailboxProvider = map[MailboxProvider]bool{
+	MailboxProviderGmail:        true,
+	MailboxProviderMicrosoft:    true,
+	MailboxProviderYahoo:        true,
+	MailboxProviderApple:        true,
+	MailboxProviderProton:       true,
+	MailboxProviderZoho:         true,
+	MailboxProviderGmx:          true,
+	MailboxProviderWp:           true,
+	MailboxProviderOnet:         true,
+	MailboxProviderInteria:      true,
+	MailboxProviderMailru:       true,
+	MailboxProviderYandex:       true,
+	MailboxProviderOrange:       true,
+	MailboxProviderFree:         true,
+	MailboxProviderSfr:          true,
+	MailboxProviderLaposte:      true,
+	MailboxProviderTonline:      true,
+	MailboxProviderSeznam:       true,
+	MailboxProviderItaliaonline: true,
+	MailboxProviderComcast:      true,
+	MailboxProviderOther:        true,
+}
+
+func (v MailboxProvider) Known() bool {
+	return knownMailboxProvider[v]
+}
+
+func (v MailboxProvider) String() string {
+	return string(v)
+}
+
 type PermissionGrant = string
 
 type PermissionScope string
 
 const (
-	PermissionScopeSending            PermissionScope = "sending"
-	PermissionScopeEmailsRead         PermissionScope = "emails:read"
-	PermissionScopeDomainsManage      PermissionScope = "domains:manage"
-	PermissionScopeContactsManage     PermissionScope = "contacts:manage"
-	PermissionScopeWebhooksManage     PermissionScope = "webhooks:manage"
-	PermissionScopeAnalyticsRead      PermissionScope = "analytics:read"
-	PermissionScopeAPIKeysManage      PermissionScope = "api-keys:manage"
-	PermissionScopeSuppressionsRead   PermissionScope = "suppressions:read"
-	PermissionScopeSuppressionsManage PermissionScope = "suppressions:manage"
-	PermissionScopeTemplatesRead      PermissionScope = "templates:read"
-	PermissionScopeTemplatesManage    PermissionScope = "templates:manage"
-	PermissionScopeInboundRead        PermissionScope = "inbound:read"
-	PermissionScopeInboundManage      PermissionScope = "inbound:manage"
-	PermissionScopeBroadcastsRead     PermissionScope = "broadcasts:read"
-	PermissionScopeBroadcastsManage   PermissionScope = "broadcasts:manage"
-	PermissionScopeBroadcastsSend     PermissionScope = "broadcasts:send"
-	PermissionScopeAll                PermissionScope = "*"
+	PermissionScopeSending                   PermissionScope = "sending"
+	PermissionScopeEmailsRead                PermissionScope = "emails:read"
+	PermissionScopeDomainsRead               PermissionScope = "domains:read"
+	PermissionScopeDomainsManage             PermissionScope = "domains:manage"
+	PermissionScopeContactsRead              PermissionScope = "contacts:read"
+	PermissionScopeContactsManage            PermissionScope = "contacts:manage"
+	PermissionScopeContactsExport            PermissionScope = "contacts:export"
+	PermissionScopeCustomFieldsRead          PermissionScope = "custom-fields:read"
+	PermissionScopeCustomFieldsManage        PermissionScope = "custom-fields:manage"
+	PermissionScopeWebhooksRead              PermissionScope = "webhooks:read"
+	PermissionScopeWebhooksManage            PermissionScope = "webhooks:manage"
+	PermissionScopeAnalyticsRead             PermissionScope = "analytics:read"
+	PermissionScopeAPIKeysRead               PermissionScope = "api-keys:read"
+	PermissionScopeAPIKeysManage             PermissionScope = "api-keys:manage"
+	PermissionScopeSuppressionsRead          PermissionScope = "suppressions:read"
+	PermissionScopeSuppressionsManage        PermissionScope = "suppressions:manage"
+	PermissionScopeTemplatesRead             PermissionScope = "templates:read"
+	PermissionScopeTemplatesManage           PermissionScope = "templates:manage"
+	PermissionScopeInboundRead               PermissionScope = "inbound:read"
+	PermissionScopeInboundManage             PermissionScope = "inbound:manage"
+	PermissionScopeBroadcastsRead            PermissionScope = "broadcasts:read"
+	PermissionScopeBroadcastsManage          PermissionScope = "broadcasts:manage"
+	PermissionScopeBroadcastsSend            PermissionScope = "broadcasts:send"
+	PermissionScopeContactEventsWrite        PermissionScope = "contact-events:write"
+	PermissionScopeContactEventsManageSchema PermissionScope = "contact-events:manage-schema"
+	PermissionScopeAll                       PermissionScope = "*"
 )
 
 var knownPermissionScope = map[PermissionScope]bool{
-	PermissionScopeSending:            true,
-	PermissionScopeEmailsRead:         true,
-	PermissionScopeDomainsManage:      true,
-	PermissionScopeContactsManage:     true,
-	PermissionScopeWebhooksManage:     true,
-	PermissionScopeAnalyticsRead:      true,
-	PermissionScopeAPIKeysManage:      true,
-	PermissionScopeSuppressionsRead:   true,
-	PermissionScopeSuppressionsManage: true,
-	PermissionScopeTemplatesRead:      true,
-	PermissionScopeTemplatesManage:    true,
-	PermissionScopeInboundRead:        true,
-	PermissionScopeInboundManage:      true,
-	PermissionScopeBroadcastsRead:     true,
-	PermissionScopeBroadcastsManage:   true,
-	PermissionScopeBroadcastsSend:     true,
-	PermissionScopeAll:                true,
+	PermissionScopeSending:                   true,
+	PermissionScopeEmailsRead:                true,
+	PermissionScopeDomainsRead:               true,
+	PermissionScopeDomainsManage:             true,
+	PermissionScopeContactsRead:              true,
+	PermissionScopeContactsManage:            true,
+	PermissionScopeContactsExport:            true,
+	PermissionScopeCustomFieldsRead:          true,
+	PermissionScopeCustomFieldsManage:        true,
+	PermissionScopeWebhooksRead:              true,
+	PermissionScopeWebhooksManage:            true,
+	PermissionScopeAnalyticsRead:             true,
+	PermissionScopeAPIKeysRead:               true,
+	PermissionScopeAPIKeysManage:             true,
+	PermissionScopeSuppressionsRead:          true,
+	PermissionScopeSuppressionsManage:        true,
+	PermissionScopeTemplatesRead:             true,
+	PermissionScopeTemplatesManage:           true,
+	PermissionScopeInboundRead:               true,
+	PermissionScopeInboundManage:             true,
+	PermissionScopeBroadcastsRead:            true,
+	PermissionScopeBroadcastsManage:          true,
+	PermissionScopeBroadcastsSend:            true,
+	PermissionScopeContactEventsWrite:        true,
+	PermissionScopeContactEventsManageSchema: true,
+	PermissionScopeAll:                       true,
 }
 
 func (v PermissionScope) Known() bool {
@@ -1674,6 +3612,16 @@ func (v PermissionScope) Known() bool {
 
 func (v PermissionScope) String() string {
 	return string(v)
+}
+
+type PreferenceLink struct {
+	ExpiresAt time.Time    `json:"expires_at"`
+	URL       string       `json:"url"`
+	Meta      ResponseMeta `json:"-"`
+}
+
+func (m *PreferenceLink) setMeta(meta ResponseMeta) {
+	m.Meta = meta
 }
 
 type PreflightOptions struct {
@@ -1685,6 +3633,29 @@ type PreflightResult struct {
 	SpamAction       *string       `json:"spam_action,omitempty"`
 	SpamScore        *float64      `json:"spam_score,omitempty"`
 	ValidationErrors []ErrorDetail `json:"validation_errors,omitempty"`
+}
+
+type SendingCapacity struct {
+	ExpectedToExpire  int                       `json:"expected_to_expire"`
+	ExpiresAfterHours int                       `json:"expires_after_hours"`
+	Providers         []SendingCapacityProvider `json:"providers"`
+	SentBy            time.Time                 `json:"sent_by"`
+	Waiting           int                       `json:"waiting"`
+	Meta              ResponseMeta              `json:"-"`
+}
+
+func (m *SendingCapacity) setMeta(meta ResponseMeta) {
+	m.Meta = meta
+}
+
+type SendingCapacityProvider struct {
+	ExpectedToExpire int       `json:"expected_to_expire"`
+	Level            int       `json:"level"`
+	Provider         string    `json:"provider"`
+	Sending          bool      `json:"sending"`
+	SentBy           time.Time `json:"sent_by"`
+	SentLast24Hours  int       `json:"sent_last_24_hours"`
+	Waiting          int       `json:"waiting"`
 }
 
 type SpamAction string
@@ -1800,11 +3771,17 @@ type SpamRule struct {
 }
 
 type Suppression struct {
-	CreatedAt time.Time         `json:"created_at"`
-	Email     string            `json:"email"`
-	ID        string            `json:"id"`
-	Reason    SuppressionReason `json:"reason"`
-	Meta      ResponseMeta      `json:"-"`
+	CreatedAt       time.Time         `json:"created_at"`
+	Email           string            `json:"email"`
+	ID              string            `json:"id"`
+	Origin          SuppressionOrigin `json:"origin"`
+	Reason          SuppressionReason `json:"reason"`
+	Scope           SuppressionScope  `json:"scope"`
+	Source          ConsentSource     `json:"source"`
+	SuppressedUntil time.Time         `json:"suppressed_until"`
+	Temporary       bool              `json:"temporary"`
+	UpdatedAt       time.Time         `json:"updated_at"`
+	Meta            ResponseMeta      `json:"-"`
 }
 
 func (m *Suppression) setMeta(meta ResponseMeta) {
@@ -1816,12 +3793,19 @@ type SuppressionCreate struct {
 }
 
 type SuppressionDetail struct {
-	Email         string                   `json:"email"`
-	Suppressed    bool                     `json:"suppressed"`
-	BounceHistory []BounceHistoryEntry     `json:"bounce_history,omitempty"`
-	CreatedAt     *time.Time               `json:"created_at,omitempty"`
-	Reason        *SuppressionDetailReason `json:"reason,omitempty"`
-	Meta          ResponseMeta             `json:"-"`
+	Email           string                      `json:"email"`
+	Suppressed      bool                        `json:"suppressed"`
+	Suppressions    []SuppressionRecord         `json:"suppressions"`
+	BounceHistory   []BounceHistoryEntry        `json:"bounce_history,omitempty"`
+	CreatedAt       *time.Time                  `json:"created_at,omitempty"`
+	Origin          Optional[SuppressionOrigin] `json:"origin,omitzero"`
+	Reason          *SuppressionDetailReason    `json:"reason,omitempty"`
+	Scope           *SuppressionScope           `json:"scope,omitempty"`
+	Source          Optional[ConsentSource]     `json:"source,omitzero"`
+	SuppressedUntil Optional[time.Time]         `json:"suppressed_until,omitzero"`
+	Temporary       *bool                       `json:"temporary,omitempty"`
+	UpdatedAt       *time.Time                  `json:"updated_at,omitempty"`
+	Meta            ResponseMeta                `json:"-"`
 }
 
 func (m *SuppressionDetail) setMeta(meta ResponseMeta) {
@@ -1856,6 +3840,45 @@ func (v SuppressionDetailReason) String() string {
 	return string(v)
 }
 
+type SuppressionEventData struct {
+	Email           string                     `json:"email"`
+	Origin          SuppressionOrigin          `json:"origin"`
+	Reason          SuppressionEventDataReason `json:"reason"`
+	Scope           SuppressionScope           `json:"scope"`
+	Source          ConsentSource              `json:"source"`
+	Temporary       bool                       `json:"temporary"`
+	CreatedAt       *time.Time                 `json:"created_at,omitempty"`
+	SuppressedUntil *time.Time                 `json:"suppressed_until,omitempty"`
+}
+
+type SuppressionEventDataReason string
+
+const (
+	SuppressionEventDataReasonHardBounce  SuppressionEventDataReason = "hard_bounce"
+	SuppressionEventDataReasonSoftBounce  SuppressionEventDataReason = "soft_bounce"
+	SuppressionEventDataReasonComplaint   SuppressionEventDataReason = "complaint"
+	SuppressionEventDataReasonManual      SuppressionEventDataReason = "manual"
+	SuppressionEventDataReasonUnsubscribe SuppressionEventDataReason = "unsubscribe"
+	SuppressionEventDataReasonCleaned     SuppressionEventDataReason = "cleaned"
+)
+
+var knownSuppressionEventDataReason = map[SuppressionEventDataReason]bool{
+	SuppressionEventDataReasonHardBounce:  true,
+	SuppressionEventDataReasonSoftBounce:  true,
+	SuppressionEventDataReasonComplaint:   true,
+	SuppressionEventDataReasonManual:      true,
+	SuppressionEventDataReasonUnsubscribe: true,
+	SuppressionEventDataReasonCleaned:     true,
+}
+
+func (v SuppressionEventDataReason) Known() bool {
+	return knownSuppressionEventDataReason[v]
+}
+
+func (v SuppressionEventDataReason) String() string {
+	return string(v)
+}
+
 type SuppressionListResponse struct {
 	Data       []Suppression `json:"data"`
 	HasMore    bool          `json:"has_more"`
@@ -1865,6 +3888,26 @@ type SuppressionListResponse struct {
 
 func (m *SuppressionListResponse) setMeta(meta ResponseMeta) {
 	m.Meta = meta
+}
+
+type SuppressionOrigin string
+
+const (
+	SuppressionOriginWorkspace SuppressionOrigin = "workspace"
+	SuppressionOriginRecipient SuppressionOrigin = "recipient"
+)
+
+var knownSuppressionOrigin = map[SuppressionOrigin]bool{
+	SuppressionOriginWorkspace: true,
+	SuppressionOriginRecipient: true,
+}
+
+func (v SuppressionOrigin) Known() bool {
+	return knownSuppressionOrigin[v]
+}
+
+func (v SuppressionOrigin) String() string {
+	return string(v)
 }
 
 type SuppressionReason string
@@ -1892,6 +3935,65 @@ func (v SuppressionReason) Known() bool {
 }
 
 func (v SuppressionReason) String() string {
+	return string(v)
+}
+
+type SuppressionRecord struct {
+	CreatedAt       time.Time               `json:"created_at"`
+	Origin          SuppressionOrigin       `json:"origin"`
+	Reason          SuppressionRecordReason `json:"reason"`
+	Scope           SuppressionScope        `json:"scope"`
+	Source          ConsentSource           `json:"source"`
+	SuppressedUntil time.Time               `json:"suppressed_until"`
+	Temporary       bool                    `json:"temporary"`
+	UpdatedAt       time.Time               `json:"updated_at"`
+}
+
+type SuppressionRecordReason string
+
+const (
+	SuppressionRecordReasonHardBounce  SuppressionRecordReason = "hard_bounce"
+	SuppressionRecordReasonSoftBounce  SuppressionRecordReason = "soft_bounce"
+	SuppressionRecordReasonComplaint   SuppressionRecordReason = "complaint"
+	SuppressionRecordReasonManual      SuppressionRecordReason = "manual"
+	SuppressionRecordReasonUnsubscribe SuppressionRecordReason = "unsubscribe"
+	SuppressionRecordReasonCleaned     SuppressionRecordReason = "cleaned"
+)
+
+var knownSuppressionRecordReason = map[SuppressionRecordReason]bool{
+	SuppressionRecordReasonHardBounce:  true,
+	SuppressionRecordReasonSoftBounce:  true,
+	SuppressionRecordReasonComplaint:   true,
+	SuppressionRecordReasonManual:      true,
+	SuppressionRecordReasonUnsubscribe: true,
+	SuppressionRecordReasonCleaned:     true,
+}
+
+func (v SuppressionRecordReason) Known() bool {
+	return knownSuppressionRecordReason[v]
+}
+
+func (v SuppressionRecordReason) String() string {
+	return string(v)
+}
+
+type SuppressionScope string
+
+const (
+	SuppressionScopeAll       SuppressionScope = "all"
+	SuppressionScopeMarketing SuppressionScope = "marketing"
+)
+
+var knownSuppressionScope = map[SuppressionScope]bool{
+	SuppressionScopeAll:       true,
+	SuppressionScopeMarketing: true,
+}
+
+func (v SuppressionScope) Known() bool {
+	return knownSuppressionScope[v]
+}
+
+func (v SuppressionScope) String() string {
 	return string(v)
 }
 
@@ -2062,6 +4164,7 @@ type Webhook struct {
 	Events         []WebhookEventType  `json:"events"`
 	ID             string              `json:"id"`
 	URL            string              `json:"url"`
+	CustomFieldIds []string            `json:"custom_field_ids,omitempty"`
 	Description    *string             `json:"description,omitempty"`
 	DisabledAt     Optional[time.Time] `json:"disabled_at,omitzero"`
 	DisabledReason Optional[string]    `json:"disabled_reason,omitzero"`
@@ -2089,24 +4192,26 @@ func (m *WebhookBulkReplayResponse) setMeta(meta ResponseMeta) {
 }
 
 type WebhookCreateRequest struct {
-	Events      []WebhookEventType `json:"events"`
-	URL         string             `json:"url"`
-	Description *string            `json:"description,omitempty"`
-	DomainIds   []string           `json:"domain_ids,omitempty"`
-	Secret      *string            `json:"secret,omitempty"`
+	Events         []WebhookEventType `json:"events"`
+	URL            string             `json:"url"`
+	CustomFieldIds []string           `json:"custom_field_ids,omitempty"`
+	Description    *string            `json:"description,omitempty"`
+	DomainIds      []string           `json:"domain_ids,omitempty"`
+	Secret         *string            `json:"secret,omitempty"`
 }
 
 type WebhookCreateResponse struct {
-	Active      bool               `json:"active"`
-	CreatedAt   time.Time          `json:"created_at"`
-	Events      []WebhookEventType `json:"events"`
-	ID          string             `json:"id"`
-	Secret      string             `json:"secret"`
-	URL         string             `json:"url"`
-	Description *string            `json:"description,omitempty"`
-	DomainIds   []string           `json:"domain_ids,omitempty"`
-	UpdatedAt   *time.Time         `json:"updated_at,omitempty"`
-	Meta        ResponseMeta       `json:"-"`
+	Active         bool               `json:"active"`
+	CreatedAt      time.Time          `json:"created_at"`
+	Events         []WebhookEventType `json:"events"`
+	ID             string             `json:"id"`
+	Secret         string             `json:"secret"`
+	URL            string             `json:"url"`
+	CustomFieldIds []string           `json:"custom_field_ids,omitempty"`
+	Description    *string            `json:"description,omitempty"`
+	DomainIds      []string           `json:"domain_ids,omitempty"`
+	UpdatedAt      *time.Time         `json:"updated_at,omitempty"`
+	Meta           ResponseMeta       `json:"-"`
 }
 
 func (m *WebhookCreateResponse) setMeta(meta ResponseMeta) {
@@ -2180,8 +4285,10 @@ const (
 	WebhookEventTypeEmailCancelled                   WebhookEventType = "email.cancelled"
 	WebhookEventTypeEmailReceived                    WebhookEventType = "email.received"
 	WebhookEventTypeEmailReturnPathReply             WebhookEventType = "email.return_path_reply"
+	WebhookEventTypeEmailAddressChanged              WebhookEventType = "email.address_changed"
 	WebhookEventTypeDomainVerified                   WebhookEventType = "domain.verified"
 	WebhookEventTypeDomainVerificationFailed         WebhookEventType = "domain.verification_failed"
+	WebhookEventTypeDomainRecordsDrifted             WebhookEventType = "domain.records_drifted"
 	WebhookEventTypeTrackingDomainVerified           WebhookEventType = "tracking_domain.verified"
 	WebhookEventTypeTrackingDomainVerificationFailed WebhookEventType = "tracking_domain.verification_failed"
 	WebhookEventTypeCampaignStarted                  WebhookEventType = "campaign.started"
@@ -2192,6 +4299,7 @@ const (
 	WebhookEventTypeCampaignAutoPaused               WebhookEventType = "campaign.auto_paused"
 	WebhookEventTypeContactStatusChanged             WebhookEventType = "contact.status_changed"
 	WebhookEventTypeContactImportCompleted           WebhookEventType = "contact.import_completed"
+	WebhookEventTypeContactFieldsChanged             WebhookEventType = "contact.fields_changed"
 	WebhookEventTypeSuppressionCreated               WebhookEventType = "suppression.created"
 	WebhookEventTypeSuppressionRemoved               WebhookEventType = "suppression.removed"
 )
@@ -2208,8 +4316,10 @@ var knownWebhookEventType = map[WebhookEventType]bool{
 	WebhookEventTypeEmailCancelled:                   true,
 	WebhookEventTypeEmailReceived:                    true,
 	WebhookEventTypeEmailReturnPathReply:             true,
+	WebhookEventTypeEmailAddressChanged:              true,
 	WebhookEventTypeDomainVerified:                   true,
 	WebhookEventTypeDomainVerificationFailed:         true,
+	WebhookEventTypeDomainRecordsDrifted:             true,
 	WebhookEventTypeTrackingDomainVerified:           true,
 	WebhookEventTypeTrackingDomainVerificationFailed: true,
 	WebhookEventTypeCampaignStarted:                  true,
@@ -2220,6 +4330,7 @@ var knownWebhookEventType = map[WebhookEventType]bool{
 	WebhookEventTypeCampaignAutoPaused:               true,
 	WebhookEventTypeContactStatusChanged:             true,
 	WebhookEventTypeContactImportCompleted:           true,
+	WebhookEventTypeContactFieldsChanged:             true,
 	WebhookEventTypeSuppressionCreated:               true,
 	WebhookEventTypeSuppressionRemoved:               true,
 }
@@ -2254,9 +4365,10 @@ func (m *WebhookRotateSecretResponse) setMeta(meta ResponseMeta) {
 }
 
 type WebhookUpdateRequest struct {
-	Active      *bool              `json:"active,omitempty"`
-	Description *string            `json:"description,omitempty"`
-	DomainIds   []string           `json:"domain_ids,omitempty"`
-	Events      []WebhookEventType `json:"events,omitempty"`
-	URL         *string            `json:"url,omitempty"`
+	Active         *bool              `json:"active,omitempty"`
+	CustomFieldIds []string           `json:"custom_field_ids,omitempty"`
+	Description    *string            `json:"description,omitempty"`
+	DomainIds      []string           `json:"domain_ids,omitempty"`
+	Events         []WebhookEventType `json:"events,omitempty"`
+	URL            *string            `json:"url,omitempty"`
 }

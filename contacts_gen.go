@@ -4,6 +4,7 @@ package epostix
 
 import (
 	"context"
+	"net/http"
 	"net/url"
 	"time"
 )
@@ -13,6 +14,52 @@ var _ = url.Values{}
 
 type ContactsResource struct {
 	client *Client
+}
+
+type ListContactCustomFieldHistoryParams struct {
+	Limit         *int
+	StartingAfter *string
+}
+
+func (p *ListContactCustomFieldHistoryParams) values() url.Values {
+	out := url.Values{}
+	if p == nil {
+		return out
+	}
+
+	if p.Limit != nil {
+		out.Set("limit", formatQueryValue(*p.Limit))
+	}
+	if p.StartingAfter != nil {
+		out.Set("starting_after", formatQueryValue(*p.StartingAfter))
+	}
+
+	return out
+}
+
+type ListContactRestoreResultsParams struct {
+	State *FieldJobResultState
+	After *int
+	Limit *int
+}
+
+func (p *ListContactRestoreResultsParams) values() url.Values {
+	out := url.Values{}
+	if p == nil {
+		return out
+	}
+
+	if p.State != nil {
+		out.Set("state", formatQueryValue(*p.State))
+	}
+	if p.After != nil {
+		out.Set("after", formatQueryValue(*p.After))
+	}
+	if p.Limit != nil {
+		out.Set("limit", formatQueryValue(*p.Limit))
+	}
+
+	return out
 }
 
 type ListContactsParams struct {
@@ -25,6 +72,7 @@ type ListContactsParams struct {
 	TagID          *string
 	CreatedAfter   *time.Time
 	CreatedBefore  *time.Time
+	CustomFields   []string
 }
 
 func (p *ListContactsParams) values() url.Values {
@@ -60,6 +108,68 @@ func (p *ListContactsParams) values() url.Values {
 	if p.CreatedBefore != nil {
 		out.Set("created_before", formatQueryValue(*p.CreatedBefore))
 	}
+	for _, item := range p.CustomFields {
+		out.Add("custom_fields", formatQueryValue(item))
+	}
+
+	return out
+}
+
+type ListFieldJobResultsParams struct {
+	State *FieldJobResultState
+	After *int
+	Limit *int
+}
+
+func (p *ListFieldJobResultsParams) values() url.Values {
+	out := url.Values{}
+	if p == nil {
+		return out
+	}
+
+	if p.State != nil {
+		out.Set("state", formatQueryValue(*p.State))
+	}
+	if p.After != nil {
+		out.Set("after", formatQueryValue(*p.After))
+	}
+	if p.Limit != nil {
+		out.Set("limit", formatQueryValue(*p.Limit))
+	}
+
+	return out
+}
+
+type UpdateContactParams struct {
+	IfMatch *string
+}
+
+func (p *UpdateContactParams) header() http.Header {
+	out := http.Header{}
+	if p == nil {
+		return out
+	}
+
+	if p.IfMatch != nil {
+		out.Set("If-Match", formatQueryValue(*p.IfMatch))
+	}
+
+	return out
+}
+
+type UpsertContactParams struct {
+	IfMatch *string
+}
+
+func (p *UpsertContactParams) header() http.Header {
+	out := http.Header{}
+	if p == nil {
+		return out
+	}
+
+	if p.IfMatch != nil {
+		out.Set("If-Match", formatQueryValue(*p.IfMatch))
+	}
 
 	return out
 }
@@ -83,6 +193,34 @@ func (r *ContactsResource) BulkCreateContacts(ctx context.Context, body *BulkCon
 	return execute[BulkContactCreateResponse](ctx, r.client, req, opts...)
 }
 
+func (r *ContactsResource) CancelFieldJob(ctx context.Context, jobID string, opts ...RequestOption) (*FieldJob, error) {
+	req := &requestInput{
+		op:   operations.CancelFieldJob,
+		path: []string{jobID},
+	}
+
+	return execute[FieldJob](ctx, r.client, req, opts...)
+}
+
+func (r *ContactsResource) ConfirmContactRestore(ctx context.Context, restoreID string, body *ContactRestoreConfirm, opts ...RequestOption) (*ContactRestore, error) {
+	req := &requestInput{
+		op:   operations.ConfirmContactRestore,
+		path: []string{restoreID},
+		body: body,
+	}
+
+	return execute[ContactRestore](ctx, r.client, req, opts...)
+}
+
+func (r *ContactsResource) ConfirmFieldJob(ctx context.Context, jobID string, opts ...RequestOption) (*FieldJob, error) {
+	req := &requestInput{
+		op:   operations.ConfirmFieldJob,
+		path: []string{jobID},
+	}
+
+	return execute[FieldJob](ctx, r.client, req, opts...)
+}
+
 func (r *ContactsResource) CreateContact(ctx context.Context, body *ContactCreate, opts ...RequestOption) (*Contact, error) {
 	req := &requestInput{
 		op:   operations.CreateContact,
@@ -90,6 +228,43 @@ func (r *ContactsResource) CreateContact(ctx context.Context, body *ContactCreat
 	}
 
 	return execute[Contact](ctx, r.client, req, opts...)
+}
+
+func (r *ContactsResource) CreateContactExport(ctx context.Context, body *ContactExportCreate, opts ...RequestOption) (*ContactExport, error) {
+	req := &requestInput{
+		op:   operations.CreateContactExport,
+		body: body,
+	}
+
+	return execute[ContactExport](ctx, r.client, req, opts...)
+}
+
+func (r *ContactsResource) CreateContactRestore(ctx context.Context, body *CreateContactRestoreBodyObject, opts ...RequestOption) (*ContactRestore, error) {
+	req := &requestInput{
+		op:   operations.CreateContactRestore,
+		body: body,
+	}
+
+	return execute[ContactRestore](ctx, r.client, req, opts...)
+}
+
+func (r *ContactsResource) CreateFieldJob(ctx context.Context, body *FieldJobCreate, opts ...RequestOption) (*FieldJob, error) {
+	req := &requestInput{
+		op:   operations.CreateFieldJob,
+		body: body,
+	}
+
+	return execute[FieldJob](ctx, r.client, req, opts...)
+}
+
+func (r *ContactsResource) CreatePreferenceLink(ctx context.Context, contactID string, body *CreatePreferenceLinkBodyObject, opts ...RequestOption) (*PreferenceLink, error) {
+	req := &requestInput{
+		op:   operations.CreatePreferenceLink,
+		path: []string{contactID},
+		body: body,
+	}
+
+	return execute[PreferenceLink](ctx, r.client, req, opts...)
 }
 
 func (r *ContactsResource) DeleteContact(ctx context.Context, contactID string, opts ...RequestOption) error {
@@ -111,6 +286,62 @@ func (r *ContactsResource) GetContact(ctx context.Context, contactID string, opt
 	return execute[Contact](ctx, r.client, req, opts...)
 }
 
+func (r *ContactsResource) GetContactExport(ctx context.Context, exportID string, opts ...RequestOption) (*ContactExport, error) {
+	req := &requestInput{
+		op:   operations.GetContactExport,
+		path: []string{exportID},
+	}
+
+	return execute[ContactExport](ctx, r.client, req, opts...)
+}
+
+func (r *ContactsResource) GetContactRestore(ctx context.Context, restoreID string, opts ...RequestOption) (*ContactRestore, error) {
+	req := &requestInput{
+		op:   operations.GetContactRestore,
+		path: []string{restoreID},
+	}
+
+	return execute[ContactRestore](ctx, r.client, req, opts...)
+}
+
+func (r *ContactsResource) GetFieldJob(ctx context.Context, jobID string, opts ...RequestOption) (*FieldJob, error) {
+	req := &requestInput{
+		op:   operations.GetFieldJob,
+		path: []string{jobID},
+	}
+
+	return execute[FieldJob](ctx, r.client, req, opts...)
+}
+
+func (r *ContactsResource) ListContactCustomFieldHistory(ctx context.Context, contactID string, params *ListContactCustomFieldHistoryParams, opts ...RequestOption) (*CustomFieldHistory, error) {
+	req := &requestInput{
+		op:    operations.ListContactCustomFieldHistory,
+		path:  []string{contactID},
+		query: params.values(),
+	}
+
+	return execute[CustomFieldHistory](ctx, r.client, req, opts...)
+}
+
+func (r *ContactsResource) ListContactCustomFieldHistoryIterator(ctx context.Context, contactID string, params *ListContactCustomFieldHistoryParams, opts ...RequestOption) *Iterator[CustomFieldRevision] {
+	return newIterator[CustomFieldRevision](ctx, r.client, &paginateInput{
+		op:          operations.ListContactCustomFieldHistory,
+		path:        []string{contactID},
+		query:       params.values(),
+		cursorParam: "starting_after",
+	}, opts...)
+}
+
+func (r *ContactsResource) ListContactRestoreResults(ctx context.Context, restoreID string, params *ListContactRestoreResultsParams, opts ...RequestOption) (*FieldJobResultList, error) {
+	req := &requestInput{
+		op:    operations.ListContactRestoreResults,
+		path:  []string{restoreID},
+		query: params.values(),
+	}
+
+	return execute[FieldJobResultList](ctx, r.client, req, opts...)
+}
+
 func (r *ContactsResource) ListContacts(ctx context.Context, params *ListContactsParams, opts ...RequestOption) (*ContactListResponse, error) {
 	req := &requestInput{
 		op:    operations.ListContacts,
@@ -128,6 +359,16 @@ func (r *ContactsResource) ListContactsIterator(ctx context.Context, params *Lis
 	}, opts...)
 }
 
+func (r *ContactsResource) ListFieldJobResults(ctx context.Context, jobID string, params *ListFieldJobResultsParams, opts ...RequestOption) (*FieldJobResultList, error) {
+	req := &requestInput{
+		op:    operations.ListFieldJobResults,
+		path:  []string{jobID},
+		query: params.values(),
+	}
+
+	return execute[FieldJobResultList](ctx, r.client, req, opts...)
+}
+
 func (r *ContactsResource) RemoveContactTag(ctx context.Context, contactID string, tagID string, opts ...RequestOption) error {
 	req := &requestInput{
 		op:   operations.RemoveContactTag,
@@ -136,6 +377,43 @@ func (r *ContactsResource) RemoveContactTag(ctx context.Context, contactID strin
 
 	_, err := execute[struct{}](ctx, r.client, req, opts...)
 	return err
+}
+
+func (r *ContactsResource) RetryFieldJob(ctx context.Context, jobID string, opts ...RequestOption) (*FieldJob, error) {
+	req := &requestInput{
+		op:   operations.RetryFieldJob,
+		path: []string{jobID},
+	}
+
+	return execute[FieldJob](ctx, r.client, req, opts...)
+}
+
+func (r *ContactsResource) ReviseContactRestore(ctx context.Context, restoreID string, body *ContactRestorePlan, opts ...RequestOption) (*ContactRestore, error) {
+	req := &requestInput{
+		op:   operations.ReviseContactRestore,
+		path: []string{restoreID},
+		body: body,
+	}
+
+	return execute[ContactRestore](ctx, r.client, req, opts...)
+}
+
+func (r *ContactsResource) SearchContacts(ctx context.Context, body *ContactSearchRequest, opts ...RequestOption) (*ContactListResponse, error) {
+	req := &requestInput{
+		op:   operations.SearchContacts,
+		body: body,
+	}
+
+	return execute[ContactListResponse](ctx, r.client, req, opts...)
+}
+
+func (r *ContactsResource) UndoFieldOperation(ctx context.Context, operationID string, opts ...RequestOption) (*FieldJob, error) {
+	req := &requestInput{
+		op:   operations.UndoFieldOperation,
+		path: []string{operationID},
+	}
+
+	return execute[FieldJob](ctx, r.client, req, opts...)
 }
 
 func (r *ContactsResource) UnsubscribeContact(ctx context.Context, contactID string, body *UnsubscribeContactBodyObject, opts ...RequestOption) (*Contact, error) {
@@ -148,21 +426,23 @@ func (r *ContactsResource) UnsubscribeContact(ctx context.Context, contactID str
 	return execute[Contact](ctx, r.client, req, opts...)
 }
 
-func (r *ContactsResource) UpdateContact(ctx context.Context, contactID string, body *ContactUpdate, opts ...RequestOption) (*Contact, error) {
+func (r *ContactsResource) UpdateContact(ctx context.Context, contactID string, body *ContactUpdate, params *UpdateContactParams, opts ...RequestOption) (*Contact, error) {
 	req := &requestInput{
-		op:   operations.UpdateContact,
-		path: []string{contactID},
-		body: body,
+		op:     operations.UpdateContact,
+		path:   []string{contactID},
+		header: params.header(),
+		body:   body,
 	}
 
 	return execute[Contact](ctx, r.client, req, opts...)
 }
 
-func (r *ContactsResource) UpsertContact(ctx context.Context, email string, body *ContactUpsert, opts ...RequestOption) (*Contact, error) {
+func (r *ContactsResource) UpsertContact(ctx context.Context, email string, body *ContactUpsert, params *UpsertContactParams, opts ...RequestOption) (*Contact, error) {
 	req := &requestInput{
-		op:   operations.UpsertContact,
-		path: []string{email},
-		body: body,
+		op:     operations.UpsertContact,
+		path:   []string{email},
+		header: params.header(),
+		body:   body,
 	}
 
 	return execute[Contact](ctx, r.client, req, opts...)

@@ -3,86 +3,189 @@
 package epostix
 
 var operations = struct {
-	AssignContactTag       operationSpec
-	BulkCreateContacts     operationSpec
-	BulkCreateSuppressions operationSpec
-	BulkReplayWebhook      operationSpec
-	CancelBroadcast        operationSpec
-	CancelEmail            operationSpec
-	CheckEmail             operationSpec
-	CreateAPIKey           operationSpec
-	CreateBroadcast        operationSpec
-	CreateContact          operationSpec
-	CreateDomain           operationSpec
-	CreateSuppression      operationSpec
-	CreateTag              operationSpec
-	CreateTemplate         operationSpec
-	CreateTemplateVersion  operationSpec
-	CreateWebhook          operationSpec
-	DeleteAPIKey           operationSpec
-	DeleteBroadcast        operationSpec
-	DeleteContact          operationSpec
-	DeleteDomain           operationSpec
-	DeleteInboundEmail     operationSpec
-	DeleteSuppression      operationSpec
-	DeleteTag              operationSpec
-	DeleteTemplate         operationSpec
-	DeleteWebhook          operationSpec
-	GetAnalyticsSummary    operationSpec
-	GetAnalyticsTimeseries operationSpec
-	GetAPIKey              operationSpec
-	GetAPIKeyUsage         operationSpec
-	GetBroadcast           operationSpec
-	GetContact             operationSpec
-	GetDomain              operationSpec
-	GetEmail               operationSpec
-	GetEvent               operationSpec
-	GetInboundEmail        operationSpec
-	GetInboundEmailContent operationSpec
-	GetInboundEmailRaw     operationSpec
-	GetSuppression         operationSpec
-	GetTemplate            operationSpec
-	GetTemplateVersion     operationSpec
-	GetWebhook             operationSpec
-	ListAPIKeys            operationSpec
-	ListBroadcasts         operationSpec
-	ListContacts           operationSpec
-	ListDomains            operationSpec
-	ListEmailEvents        operationSpec
-	ListEmails             operationSpec
-	ListEvents             operationSpec
-	ListInboundEmails      operationSpec
-	ListSuppressions       operationSpec
-	ListTags               operationSpec
-	ListTemplates          operationSpec
-	ListTemplateVersions   operationSpec
-	ListWebhookLogs        operationSpec
-	ListWebhooks           operationSpec
-	PublishTemplateVersion operationSpec
-	ReleaseInboundEmail    operationSpec
-	RemoveContactTag       operationSpec
-	RenderTemplate         operationSpec
-	ReplayWebhookLog       operationSpec
-	ResendEmail            operationSpec
-	RotateWebhookSecret    operationSpec
-	SendBroadcast          operationSpec
-	SendBroadcastTest      operationSpec
-	SendEmail              operationSpec
-	SendEmailBatch         operationSpec
-	TestWebhook            operationSpec
-	ToggleWebhook          operationSpec
-	UnsubscribeContact     operationSpec
-	UpdateAPIKey           operationSpec
-	UpdateBroadcast        operationSpec
-	UpdateContact          operationSpec
-	UpdateDomain           operationSpec
-	UpdateEmail            operationSpec
-	UpdateTemplate         operationSpec
-	UpdateWebhook          operationSpec
-	UploadAttachment       operationSpec
-	UpsertContact          operationSpec
-	VerifyDomain           operationSpec
+	ActivateContactEventSchema          operationSpec
+	ActivateCustomFieldConstraints      operationSpec
+	ArchiveContactEventSchema           operationSpec
+	ArchiveCustomField                  operationSpec
+	AssignContactTag                    operationSpec
+	BulkCreateContacts                  operationSpec
+	BulkCreateSuppressions              operationSpec
+	BulkReplayWebhook                   operationSpec
+	CancelBroadcast                     operationSpec
+	CancelCustomFieldConstraints        operationSpec
+	CancelEmail                         operationSpec
+	CancelFieldJob                      operationSpec
+	CheckEmail                          operationSpec
+	ConfirmContactRestore               operationSpec
+	ConfirmFieldJob                     operationSpec
+	CorrectContactEvent                 operationSpec
+	CreateAPIKey                        operationSpec
+	CreateBroadcast                     operationSpec
+	CreateContact                       operationSpec
+	CreateContactEventProducer          operationSpec
+	CreateContactEventSchema            operationSpec
+	CreateContactExport                 operationSpec
+	CreateContactRestore                operationSpec
+	CreateCustomField                   operationSpec
+	CreateCustomFieldChild              operationSpec
+	CreateCustomFieldOption             operationSpec
+	CreateDomain                        operationSpec
+	CreateFieldJob                      operationSpec
+	CreatePreferenceLink                operationSpec
+	CreateSuppression                   operationSpec
+	CreateTag                           operationSpec
+	CreateTemplate                      operationSpec
+	CreateTemplateVersion               operationSpec
+	CreateWebhook                       operationSpec
+	DeclareContactEventCoverage         operationSpec
+	DeleteAPIKey                        operationSpec
+	DeleteBroadcast                     operationSpec
+	DeleteContact                       operationSpec
+	DeleteContactEventSchema            operationSpec
+	DeleteDomain                        operationSpec
+	DeleteInboundEmail                  operationSpec
+	DeleteSuppression                   operationSpec
+	DeleteTag                           operationSpec
+	DeleteTemplate                      operationSpec
+	DeleteWebhook                       operationSpec
+	DownloadContactExport               operationSpec
+	GetAnalyticsSummary                 operationSpec
+	GetAnalyticsTimeseries              operationSpec
+	GetAPIKey                           operationSpec
+	GetAPIKeyUsage                      operationSpec
+	GetBroadcast                        operationSpec
+	GetContact                          operationSpec
+	GetContactEventBatch                operationSpec
+	GetContactEventCoverage             operationSpec
+	GetContactEventProducer             operationSpec
+	GetContactEventSchema               operationSpec
+	GetContactExport                    operationSpec
+	GetContactRestore                   operationSpec
+	GetCustomField                      operationSpec
+	GetCustomFieldUsage                 operationSpec
+	GetDomain                           operationSpec
+	GetDomainSendingCapacity            operationSpec
+	GetEmail                            operationSpec
+	GetEvent                            operationSpec
+	GetFieldJob                         operationSpec
+	GetInboundEmail                     operationSpec
+	GetInboundEmailContent              operationSpec
+	GetInboundEmailRaw                  operationSpec
+	GetIntegrationContext               operationSpec
+	GetSuppression                      operationSpec
+	GetTemplate                         operationSpec
+	GetTemplateVersion                  operationSpec
+	GetWebhook                          operationSpec
+	ListAPIKeys                         operationSpec
+	ListBroadcasts                      operationSpec
+	ListContactCustomFieldHistory       operationSpec
+	ListContactEventProducers           operationSpec
+	ListContactEventSchemaGrants        operationSpec
+	ListContactEventSchemaRevisions     operationSpec
+	ListContactEventSchemas             operationSpec
+	ListContactRestoreResults           operationSpec
+	ListContacts                        operationSpec
+	ListCustomFieldConstraintViolations operationSpec
+	ListCustomFieldGrants               operationSpec
+	ListCustomFieldHistory              operationSpec
+	ListCustomFields                    operationSpec
+	ListDomains                         operationSpec
+	ListEmailEvents                     operationSpec
+	ListEmails                          operationSpec
+	ListEvents                          operationSpec
+	ListFieldJobResults                 operationSpec
+	ListInboundEmails                   operationSpec
+	ListSuppressions                    operationSpec
+	ListTags                            operationSpec
+	ListTemplates                       operationSpec
+	ListTemplateVersions                operationSpec
+	ListWebhookLogs                     operationSpec
+	ListWebhooks                        operationSpec
+	PublishTemplateVersion              operationSpec
+	RecordContactEvents                 operationSpec
+	ReleaseInboundEmail                 operationSpec
+	RemoveContactTag                    operationSpec
+	RenderTemplate                      operationSpec
+	ReorderCustomFieldOptions           operationSpec
+	ReplaceContactEventSchemaGrants     operationSpec
+	ReplaceCustomFieldGrants            operationSpec
+	ReplayWebhookLog                    operationSpec
+	ResendEmail                         operationSpec
+	RestoreContactEventSchema           operationSpec
+	RestoreCustomField                  operationSpec
+	RetireCustomFieldOption             operationSpec
+	RetractContactEvent                 operationSpec
+	RetryFieldJob                       operationSpec
+	ReviseContactEventSchema            operationSpec
+	ReviseContactRestore                operationSpec
+	RotateWebhookSecret                 operationSpec
+	SearchContacts                      operationSpec
+	SendBroadcast                       operationSpec
+	SendBroadcastTest                   operationSpec
+	SendEmail                           operationSpec
+	SendEmailBatch                      operationSpec
+	TestWebhook                         operationSpec
+	ToggleWebhook                       operationSpec
+	UndoFieldOperation                  operationSpec
+	UnsubscribeContact                  operationSpec
+	UpdateAPIKey                        operationSpec
+	UpdateBroadcast                     operationSpec
+	UpdateContact                       operationSpec
+	UpdateContactEventProducer          operationSpec
+	UpdateCustomField                   operationSpec
+	UpdateCustomFieldOption             operationSpec
+	UpdateDomain                        operationSpec
+	UpdateEmail                         operationSpec
+	UpdateTemplate                      operationSpec
+	UpdateWebhook                       operationSpec
+	UploadAttachment                    operationSpec
+	UpsertContact                       operationSpec
+	VerifyDomain                        operationSpec
 }{
+	ActivateContactEventSchema: operationSpec{
+		ID:            "activateContactEventSchema",
+		Method:        "POST",
+		PathLiterals:  []string{"/contact-event-schemas/", "/activation"},
+		PathParams:    []string{"schema_id"},
+		SuccessStatus: 200,
+		Empty:         false,
+		Binary:        false,
+		Idempotent:    false,
+		RetryClass:    RetryClassDeduplicatedAdmission,
+	},
+	ActivateCustomFieldConstraints: operationSpec{
+		ID:            "activateCustomFieldConstraints",
+		Method:        "POST",
+		PathLiterals:  []string{"/custom-fields/", "/constraints/activate"},
+		PathParams:    []string{"field_id"},
+		SuccessStatus: 200,
+		Empty:         false,
+		Binary:        false,
+		Idempotent:    false,
+		RetryClass:    RetryClassDeduplicatedAdmission,
+	},
+	ArchiveContactEventSchema: operationSpec{
+		ID:            "archiveContactEventSchema",
+		Method:        "POST",
+		PathLiterals:  []string{"/contact-event-schemas/", "/archive"},
+		PathParams:    []string{"schema_id"},
+		SuccessStatus: 200,
+		Empty:         false,
+		Binary:        false,
+		Idempotent:    false,
+		RetryClass:    RetryClassDeduplicatedAdmission,
+	},
+	ArchiveCustomField: operationSpec{
+		ID:            "archiveCustomField",
+		Method:        "POST",
+		PathLiterals:  []string{"/custom-fields/", "/archive"},
+		PathParams:    []string{"field_id"},
+		SuccessStatus: 200,
+		Empty:         false,
+		Binary:        false,
+		Idempotent:    false,
+		RetryClass:    RetryClassDeduplicatedAdmission,
+	},
 	AssignContactTag: operationSpec{
 		ID:            "assignContactTag",
 		Method:        "POST",
@@ -138,6 +241,17 @@ var operations = struct {
 		Idempotent:    false,
 		RetryClass:    RetryClassDeduplicatedAdmission,
 	},
+	CancelCustomFieldConstraints: operationSpec{
+		ID:            "cancelCustomFieldConstraints",
+		Method:        "POST",
+		PathLiterals:  []string{"/custom-fields/", "/constraints/cancel"},
+		PathParams:    []string{"field_id"},
+		SuccessStatus: 200,
+		Empty:         false,
+		Binary:        false,
+		Idempotent:    false,
+		RetryClass:    RetryClassDeduplicatedAdmission,
+	},
 	CancelEmail: operationSpec{
 		ID:            "cancelEmail",
 		Method:        "POST",
@@ -149,10 +263,54 @@ var operations = struct {
 		Idempotent:    false,
 		RetryClass:    RetryClassDeduplicatedAdmission,
 	},
+	CancelFieldJob: operationSpec{
+		ID:            "cancelFieldJob",
+		Method:        "POST",
+		PathLiterals:  []string{"/contacts/field-jobs/", "/cancel"},
+		PathParams:    []string{"job_id"},
+		SuccessStatus: 200,
+		Empty:         false,
+		Binary:        false,
+		Idempotent:    false,
+		RetryClass:    RetryClassDeduplicatedAdmission,
+	},
 	CheckEmail: operationSpec{
 		ID:            "checkEmail",
 		Method:        "POST",
 		PathLiterals:  []string{"/emails/check"},
+		PathParams:    []string{},
+		SuccessStatus: 200,
+		Empty:         false,
+		Binary:        false,
+		Idempotent:    false,
+		RetryClass:    RetryClassDeduplicatedAdmission,
+	},
+	ConfirmContactRestore: operationSpec{
+		ID:            "confirmContactRestore",
+		Method:        "POST",
+		PathLiterals:  []string{"/contacts/restores/", "/confirm"},
+		PathParams:    []string{"restore_id"},
+		SuccessStatus: 200,
+		Empty:         false,
+		Binary:        false,
+		Idempotent:    false,
+		RetryClass:    RetryClassDeduplicatedAdmission,
+	},
+	ConfirmFieldJob: operationSpec{
+		ID:            "confirmFieldJob",
+		Method:        "POST",
+		PathLiterals:  []string{"/contacts/field-jobs/", "/confirm"},
+		PathParams:    []string{"job_id"},
+		SuccessStatus: 200,
+		Empty:         false,
+		Binary:        false,
+		Idempotent:    false,
+		RetryClass:    RetryClassDeduplicatedAdmission,
+	},
+	CorrectContactEvent: operationSpec{
+		ID:            "correctContactEvent",
+		Method:        "POST",
+		PathLiterals:  []string{"/contact-events/corrections"},
 		PathParams:    []string{},
 		SuccessStatus: 200,
 		Empty:         false,
@@ -193,11 +351,110 @@ var operations = struct {
 		Idempotent:    false,
 		RetryClass:    RetryClassDeduplicatedAdmission,
 	},
+	CreateContactEventProducer: operationSpec{
+		ID:            "createContactEventProducer",
+		Method:        "POST",
+		PathLiterals:  []string{"/contact-event-producers"},
+		PathParams:    []string{},
+		SuccessStatus: 201,
+		Empty:         false,
+		Binary:        false,
+		Idempotent:    false,
+		RetryClass:    RetryClassDeduplicatedAdmission,
+	},
+	CreateContactEventSchema: operationSpec{
+		ID:            "createContactEventSchema",
+		Method:        "POST",
+		PathLiterals:  []string{"/contact-event-schemas"},
+		PathParams:    []string{},
+		SuccessStatus: 201,
+		Empty:         false,
+		Binary:        false,
+		Idempotent:    false,
+		RetryClass:    RetryClassDeduplicatedAdmission,
+	},
+	CreateContactExport: operationSpec{
+		ID:            "createContactExport",
+		Method:        "POST",
+		PathLiterals:  []string{"/contacts/exports"},
+		PathParams:    []string{},
+		SuccessStatus: 202,
+		Empty:         false,
+		Binary:        false,
+		Idempotent:    true,
+		RetryClass:    RetryClassDeduplicatedAdmission,
+	},
+	CreateContactRestore: operationSpec{
+		ID:            "createContactRestore",
+		Method:        "POST",
+		PathLiterals:  []string{"/contacts/restores"},
+		PathParams:    []string{},
+		SuccessStatus: 202,
+		Empty:         false,
+		Binary:        false,
+		Idempotent:    true,
+		RetryClass:    RetryClassDeduplicatedAdmission,
+	},
+	CreateCustomField: operationSpec{
+		ID:            "createCustomField",
+		Method:        "POST",
+		PathLiterals:  []string{"/custom-fields"},
+		PathParams:    []string{},
+		SuccessStatus: 201,
+		Empty:         false,
+		Binary:        false,
+		Idempotent:    false,
+		RetryClass:    RetryClassDeduplicatedAdmission,
+	},
+	CreateCustomFieldChild: operationSpec{
+		ID:            "createCustomFieldChild",
+		Method:        "POST",
+		PathLiterals:  []string{"/custom-fields/", "/children"},
+		PathParams:    []string{"field_id"},
+		SuccessStatus: 201,
+		Empty:         false,
+		Binary:        false,
+		Idempotent:    false,
+		RetryClass:    RetryClassDeduplicatedAdmission,
+	},
+	CreateCustomFieldOption: operationSpec{
+		ID:            "createCustomFieldOption",
+		Method:        "POST",
+		PathLiterals:  []string{"/custom-fields/", "/options"},
+		PathParams:    []string{"field_id"},
+		SuccessStatus: 201,
+		Empty:         false,
+		Binary:        false,
+		Idempotent:    false,
+		RetryClass:    RetryClassDeduplicatedAdmission,
+	},
 	CreateDomain: operationSpec{
 		ID:            "createDomain",
 		Method:        "POST",
 		PathLiterals:  []string{"/domains"},
 		PathParams:    []string{},
+		SuccessStatus: 201,
+		Empty:         false,
+		Binary:        false,
+		Idempotent:    false,
+		RetryClass:    RetryClassDeduplicatedAdmission,
+	},
+	CreateFieldJob: operationSpec{
+		ID:            "createFieldJob",
+		Method:        "POST",
+		PathLiterals:  []string{"/contacts/field-jobs"},
+		PathParams:    []string{},
+		SuccessStatus: 202,
+		Empty:         false,
+		Binary:        false,
+		Idempotent:    true,
+		RetryClass:    RetryClassDeduplicatedAdmission,
+	},
+	CreatePreferenceLink: operationSpec{
+		ID:            "createPreferenceLink",
+		Method:        "POST",
+		PathLiterals:  []string{"/contacts/", "/preference-links"},
+		PathParams:    []string{"contact_id"},
 		SuccessStatus: 201,
 		Empty:         false,
 		Binary:        false,
@@ -259,6 +516,17 @@ var operations = struct {
 		Idempotent:    false,
 		RetryClass:    RetryClassExcludedMutation,
 	},
+	DeclareContactEventCoverage: operationSpec{
+		ID:            "declareContactEventCoverage",
+		Method:        "POST",
+		PathLiterals:  []string{"/contact-event-schemas/", "/coverage"},
+		PathParams:    []string{"schema_id"},
+		SuccessStatus: 201,
+		Empty:         false,
+		Binary:        false,
+		Idempotent:    false,
+		RetryClass:    RetryClassDeduplicatedAdmission,
+	},
 	DeleteAPIKey: operationSpec{
 		ID:            "deleteAPIKey",
 		Method:        "DELETE",
@@ -286,6 +554,17 @@ var operations = struct {
 		Method:        "DELETE",
 		PathLiterals:  []string{"/contacts/", ""},
 		PathParams:    []string{"contact_id"},
+		SuccessStatus: 204,
+		Empty:         true,
+		Binary:        false,
+		Idempotent:    false,
+		RetryClass:    RetryClassNaturallyIdempotent,
+	},
+	DeleteContactEventSchema: operationSpec{
+		ID:            "deleteContactEventSchema",
+		Method:        "DELETE",
+		PathLiterals:  []string{"/contact-event-schemas/", ""},
+		PathParams:    []string{"schema_id"},
 		SuccessStatus: 204,
 		Empty:         true,
 		Binary:        false,
@@ -358,6 +637,17 @@ var operations = struct {
 		Idempotent:    false,
 		RetryClass:    RetryClassNaturallyIdempotent,
 	},
+	DownloadContactExport: operationSpec{
+		ID:            "downloadContactExport",
+		Method:        "GET",
+		PathLiterals:  []string{"/contacts/exports/", "/file"},
+		PathParams:    []string{"export_id"},
+		SuccessStatus: 200,
+		Empty:         false,
+		Binary:        true,
+		Idempotent:    false,
+		RetryClass:    RetryClassStreaming,
+	},
 	GetAnalyticsSummary: operationSpec{
 		ID:            "getAnalyticsSummary",
 		Method:        "GET",
@@ -424,10 +714,109 @@ var operations = struct {
 		Idempotent:    false,
 		RetryClass:    RetryClassSafeRead,
 	},
+	GetContactEventBatch: operationSpec{
+		ID:            "getContactEventBatch",
+		Method:        "GET",
+		PathLiterals:  []string{"/contact-events/batches/", ""},
+		PathParams:    []string{"batch_id"},
+		SuccessStatus: 200,
+		Empty:         false,
+		Binary:        false,
+		Idempotent:    false,
+		RetryClass:    RetryClassSafeRead,
+	},
+	GetContactEventCoverage: operationSpec{
+		ID:            "getContactEventCoverage",
+		Method:        "GET",
+		PathLiterals:  []string{"/contact-event-schemas/", "/coverage"},
+		PathParams:    []string{"schema_id"},
+		SuccessStatus: 200,
+		Empty:         false,
+		Binary:        false,
+		Idempotent:    false,
+		RetryClass:    RetryClassSafeRead,
+	},
+	GetContactEventProducer: operationSpec{
+		ID:            "getContactEventProducer",
+		Method:        "GET",
+		PathLiterals:  []string{"/contact-event-producers/", ""},
+		PathParams:    []string{"producer_id"},
+		SuccessStatus: 200,
+		Empty:         false,
+		Binary:        false,
+		Idempotent:    false,
+		RetryClass:    RetryClassSafeRead,
+	},
+	GetContactEventSchema: operationSpec{
+		ID:            "getContactEventSchema",
+		Method:        "GET",
+		PathLiterals:  []string{"/contact-event-schemas/", ""},
+		PathParams:    []string{"schema_id"},
+		SuccessStatus: 200,
+		Empty:         false,
+		Binary:        false,
+		Idempotent:    false,
+		RetryClass:    RetryClassSafeRead,
+	},
+	GetContactExport: operationSpec{
+		ID:            "getContactExport",
+		Method:        "GET",
+		PathLiterals:  []string{"/contacts/exports/", ""},
+		PathParams:    []string{"export_id"},
+		SuccessStatus: 200,
+		Empty:         false,
+		Binary:        false,
+		Idempotent:    false,
+		RetryClass:    RetryClassSafeRead,
+	},
+	GetContactRestore: operationSpec{
+		ID:            "getContactRestore",
+		Method:        "GET",
+		PathLiterals:  []string{"/contacts/restores/", ""},
+		PathParams:    []string{"restore_id"},
+		SuccessStatus: 200,
+		Empty:         false,
+		Binary:        false,
+		Idempotent:    false,
+		RetryClass:    RetryClassSafeRead,
+	},
+	GetCustomField: operationSpec{
+		ID:            "getCustomField",
+		Method:        "GET",
+		PathLiterals:  []string{"/custom-fields/", ""},
+		PathParams:    []string{"field_id"},
+		SuccessStatus: 200,
+		Empty:         false,
+		Binary:        false,
+		Idempotent:    false,
+		RetryClass:    RetryClassSafeRead,
+	},
+	GetCustomFieldUsage: operationSpec{
+		ID:            "getCustomFieldUsage",
+		Method:        "GET",
+		PathLiterals:  []string{"/custom-fields/usage"},
+		PathParams:    []string{},
+		SuccessStatus: 200,
+		Empty:         false,
+		Binary:        false,
+		Idempotent:    false,
+		RetryClass:    RetryClassSafeRead,
+	},
 	GetDomain: operationSpec{
 		ID:            "getDomain",
 		Method:        "GET",
 		PathLiterals:  []string{"/domains/", ""},
+		PathParams:    []string{"domain_id"},
+		SuccessStatus: 200,
+		Empty:         false,
+		Binary:        false,
+		Idempotent:    false,
+		RetryClass:    RetryClassSafeRead,
+	},
+	GetDomainSendingCapacity: operationSpec{
+		ID:            "getDomainSendingCapacity",
+		Method:        "GET",
+		PathLiterals:  []string{"/domains/", "/sending-capacity"},
 		PathParams:    []string{"domain_id"},
 		SuccessStatus: 200,
 		Empty:         false,
@@ -451,6 +840,17 @@ var operations = struct {
 		Method:        "GET",
 		PathLiterals:  []string{"/events/", ""},
 		PathParams:    []string{"event_id"},
+		SuccessStatus: 200,
+		Empty:         false,
+		Binary:        false,
+		Idempotent:    false,
+		RetryClass:    RetryClassSafeRead,
+	},
+	GetFieldJob: operationSpec{
+		ID:            "getFieldJob",
+		Method:        "GET",
+		PathLiterals:  []string{"/contacts/field-jobs/", ""},
+		PathParams:    []string{"job_id"},
 		SuccessStatus: 200,
 		Empty:         false,
 		Binary:        false,
@@ -489,6 +889,17 @@ var operations = struct {
 		Binary:        true,
 		Idempotent:    false,
 		RetryClass:    RetryClassStreaming,
+	},
+	GetIntegrationContext: operationSpec{
+		ID:            "getIntegrationContext",
+		Method:        "GET",
+		PathLiterals:  []string{"/integration-context"},
+		PathParams:    []string{},
+		SuccessStatus: 200,
+		Empty:         false,
+		Binary:        false,
+		Idempotent:    false,
+		RetryClass:    RetryClassSafeRead,
 	},
 	GetSuppression: operationSpec{
 		ID:            "getSuppression",
@@ -556,10 +967,120 @@ var operations = struct {
 		Idempotent:    false,
 		RetryClass:    RetryClassSafeRead,
 	},
+	ListContactCustomFieldHistory: operationSpec{
+		ID:            "listContactCustomFieldHistory",
+		Method:        "GET",
+		PathLiterals:  []string{"/contacts/", "/custom-fields/history"},
+		PathParams:    []string{"contact_id"},
+		SuccessStatus: 200,
+		Empty:         false,
+		Binary:        false,
+		Idempotent:    false,
+		RetryClass:    RetryClassSafeRead,
+	},
+	ListContactEventProducers: operationSpec{
+		ID:            "listContactEventProducers",
+		Method:        "GET",
+		PathLiterals:  []string{"/contact-event-producers"},
+		PathParams:    []string{},
+		SuccessStatus: 200,
+		Empty:         false,
+		Binary:        false,
+		Idempotent:    false,
+		RetryClass:    RetryClassSafeRead,
+	},
+	ListContactEventSchemaGrants: operationSpec{
+		ID:            "listContactEventSchemaGrants",
+		Method:        "GET",
+		PathLiterals:  []string{"/contact-event-schemas/", "/grants"},
+		PathParams:    []string{"schema_id"},
+		SuccessStatus: 200,
+		Empty:         false,
+		Binary:        false,
+		Idempotent:    false,
+		RetryClass:    RetryClassSafeRead,
+	},
+	ListContactEventSchemaRevisions: operationSpec{
+		ID:            "listContactEventSchemaRevisions",
+		Method:        "GET",
+		PathLiterals:  []string{"/contact-event-schemas/", "/revisions"},
+		PathParams:    []string{"schema_id"},
+		SuccessStatus: 200,
+		Empty:         false,
+		Binary:        false,
+		Idempotent:    false,
+		RetryClass:    RetryClassSafeRead,
+	},
+	ListContactEventSchemas: operationSpec{
+		ID:            "listContactEventSchemas",
+		Method:        "GET",
+		PathLiterals:  []string{"/contact-event-schemas"},
+		PathParams:    []string{},
+		SuccessStatus: 200,
+		Empty:         false,
+		Binary:        false,
+		Idempotent:    false,
+		RetryClass:    RetryClassSafeRead,
+	},
+	ListContactRestoreResults: operationSpec{
+		ID:            "listContactRestoreResults",
+		Method:        "GET",
+		PathLiterals:  []string{"/contacts/restores/", "/results"},
+		PathParams:    []string{"restore_id"},
+		SuccessStatus: 200,
+		Empty:         false,
+		Binary:        false,
+		Idempotent:    false,
+		RetryClass:    RetryClassSafeRead,
+	},
 	ListContacts: operationSpec{
 		ID:            "listContacts",
 		Method:        "GET",
 		PathLiterals:  []string{"/contacts"},
+		PathParams:    []string{},
+		SuccessStatus: 200,
+		Empty:         false,
+		Binary:        false,
+		Idempotent:    false,
+		RetryClass:    RetryClassSafeRead,
+	},
+	ListCustomFieldConstraintViolations: operationSpec{
+		ID:            "listCustomFieldConstraintViolations",
+		Method:        "GET",
+		PathLiterals:  []string{"/custom-fields/", "/constraint-violations"},
+		PathParams:    []string{"field_id"},
+		SuccessStatus: 200,
+		Empty:         false,
+		Binary:        false,
+		Idempotent:    false,
+		RetryClass:    RetryClassSafeRead,
+	},
+	ListCustomFieldGrants: operationSpec{
+		ID:            "listCustomFieldGrants",
+		Method:        "GET",
+		PathLiterals:  []string{"/custom-fields/", "/grants"},
+		PathParams:    []string{"field_id"},
+		SuccessStatus: 200,
+		Empty:         false,
+		Binary:        false,
+		Idempotent:    false,
+		RetryClass:    RetryClassSafeRead,
+	},
+	ListCustomFieldHistory: operationSpec{
+		ID:            "listCustomFieldHistory",
+		Method:        "GET",
+		PathLiterals:  []string{"/custom-fields/", "/history"},
+		PathParams:    []string{"field_id"},
+		SuccessStatus: 200,
+		Empty:         false,
+		Binary:        false,
+		Idempotent:    false,
+		RetryClass:    RetryClassSafeRead,
+	},
+	ListCustomFields: operationSpec{
+		ID:            "listCustomFields",
+		Method:        "GET",
+		PathLiterals:  []string{"/custom-fields"},
 		PathParams:    []string{},
 		SuccessStatus: 200,
 		Empty:         false,
@@ -605,6 +1126,17 @@ var operations = struct {
 		Method:        "GET",
 		PathLiterals:  []string{"/events"},
 		PathParams:    []string{},
+		SuccessStatus: 200,
+		Empty:         false,
+		Binary:        false,
+		Idempotent:    false,
+		RetryClass:    RetryClassSafeRead,
+	},
+	ListFieldJobResults: operationSpec{
+		ID:            "listFieldJobResults",
+		Method:        "GET",
+		PathLiterals:  []string{"/contacts/field-jobs/", "/results"},
+		PathParams:    []string{"job_id"},
 		SuccessStatus: 200,
 		Empty:         false,
 		Binary:        false,
@@ -699,6 +1231,17 @@ var operations = struct {
 		Idempotent:    false,
 		RetryClass:    RetryClassDeduplicatedAdmission,
 	},
+	RecordContactEvents: operationSpec{
+		ID:            "recordContactEvents",
+		Method:        "POST",
+		PathLiterals:  []string{"/contact-events"},
+		PathParams:    []string{},
+		SuccessStatus: 200,
+		Empty:         false,
+		Binary:        false,
+		Idempotent:    false,
+		RetryClass:    RetryClassDeduplicatedAdmission,
+	},
 	ReleaseInboundEmail: operationSpec{
 		ID:            "releaseInboundEmail",
 		Method:        "POST",
@@ -732,6 +1275,39 @@ var operations = struct {
 		Idempotent:    false,
 		RetryClass:    RetryClassDeduplicatedAdmission,
 	},
+	ReorderCustomFieldOptions: operationSpec{
+		ID:            "reorderCustomFieldOptions",
+		Method:        "PUT",
+		PathLiterals:  []string{"/custom-fields/", "/options/order"},
+		PathParams:    []string{"field_id"},
+		SuccessStatus: 200,
+		Empty:         false,
+		Binary:        false,
+		Idempotent:    false,
+		RetryClass:    RetryClassNaturallyIdempotent,
+	},
+	ReplaceContactEventSchemaGrants: operationSpec{
+		ID:            "replaceContactEventSchemaGrants",
+		Method:        "PUT",
+		PathLiterals:  []string{"/contact-event-schemas/", "/grants"},
+		PathParams:    []string{"schema_id"},
+		SuccessStatus: 200,
+		Empty:         false,
+		Binary:        false,
+		Idempotent:    false,
+		RetryClass:    RetryClassNaturallyIdempotent,
+	},
+	ReplaceCustomFieldGrants: operationSpec{
+		ID:            "replaceCustomFieldGrants",
+		Method:        "PUT",
+		PathLiterals:  []string{"/custom-fields/", "/grants"},
+		PathParams:    []string{"field_id"},
+		SuccessStatus: 200,
+		Empty:         false,
+		Binary:        false,
+		Idempotent:    false,
+		RetryClass:    RetryClassNaturallyIdempotent,
+	},
 	ReplayWebhookLog: operationSpec{
 		ID:            "replayWebhookLog",
 		Method:        "POST",
@@ -751,8 +1327,85 @@ var operations = struct {
 		SuccessStatus: 201,
 		Empty:         false,
 		Binary:        false,
+		Idempotent:    true,
+		RetryClass:    RetryClassDeduplicatedAdmission,
+	},
+	RestoreContactEventSchema: operationSpec{
+		ID:            "restoreContactEventSchema",
+		Method:        "POST",
+		PathLiterals:  []string{"/contact-event-schemas/", "/restore"},
+		PathParams:    []string{"schema_id"},
+		SuccessStatus: 200,
+		Empty:         false,
+		Binary:        false,
 		Idempotent:    false,
 		RetryClass:    RetryClassDeduplicatedAdmission,
+	},
+	RestoreCustomField: operationSpec{
+		ID:            "restoreCustomField",
+		Method:        "POST",
+		PathLiterals:  []string{"/custom-fields/", "/restore"},
+		PathParams:    []string{"field_id"},
+		SuccessStatus: 200,
+		Empty:         false,
+		Binary:        false,
+		Idempotent:    false,
+		RetryClass:    RetryClassDeduplicatedAdmission,
+	},
+	RetireCustomFieldOption: operationSpec{
+		ID:            "retireCustomFieldOption",
+		Method:        "POST",
+		PathLiterals:  []string{"/custom-fields/", "/options/", "/retire"},
+		PathParams:    []string{"field_id", "option_id"},
+		SuccessStatus: 200,
+		Empty:         false,
+		Binary:        false,
+		Idempotent:    false,
+		RetryClass:    RetryClassDeduplicatedAdmission,
+	},
+	RetractContactEvent: operationSpec{
+		ID:            "retractContactEvent",
+		Method:        "POST",
+		PathLiterals:  []string{"/contact-events/retractions"},
+		PathParams:    []string{},
+		SuccessStatus: 200,
+		Empty:         false,
+		Binary:        false,
+		Idempotent:    false,
+		RetryClass:    RetryClassDeduplicatedAdmission,
+	},
+	RetryFieldJob: operationSpec{
+		ID:            "retryFieldJob",
+		Method:        "POST",
+		PathLiterals:  []string{"/contacts/field-jobs/", "/retry"},
+		PathParams:    []string{"job_id"},
+		SuccessStatus: 200,
+		Empty:         false,
+		Binary:        false,
+		Idempotent:    false,
+		RetryClass:    RetryClassDeduplicatedAdmission,
+	},
+	ReviseContactEventSchema: operationSpec{
+		ID:            "reviseContactEventSchema",
+		Method:        "PUT",
+		PathLiterals:  []string{"/contact-event-schemas/", ""},
+		PathParams:    []string{"schema_id"},
+		SuccessStatus: 200,
+		Empty:         false,
+		Binary:        false,
+		Idempotent:    false,
+		RetryClass:    RetryClassNaturallyIdempotent,
+	},
+	ReviseContactRestore: operationSpec{
+		ID:            "reviseContactRestore",
+		Method:        "PUT",
+		PathLiterals:  []string{"/contacts/restores/", "/plan"},
+		PathParams:    []string{"restore_id"},
+		SuccessStatus: 200,
+		Empty:         false,
+		Binary:        false,
+		Idempotent:    false,
+		RetryClass:    RetryClassNaturallyIdempotent,
 	},
 	RotateWebhookSecret: operationSpec{
 		ID:            "rotateWebhookSecret",
@@ -764,6 +1417,17 @@ var operations = struct {
 		Binary:        false,
 		Idempotent:    false,
 		RetryClass:    RetryClassExcludedMutation,
+	},
+	SearchContacts: operationSpec{
+		ID:            "searchContacts",
+		Method:        "POST",
+		PathLiterals:  []string{"/contacts/search"},
+		PathParams:    []string{},
+		SuccessStatus: 200,
+		Empty:         false,
+		Binary:        false,
+		Idempotent:    false,
+		RetryClass:    RetryClassDeduplicatedAdmission,
 	},
 	SendBroadcast: operationSpec{
 		ID:            "sendBroadcast",
@@ -831,6 +1495,17 @@ var operations = struct {
 		Idempotent:    false,
 		RetryClass:    RetryClassNaturallyIdempotent,
 	},
+	UndoFieldOperation: operationSpec{
+		ID:            "undoFieldOperation",
+		Method:        "POST",
+		PathLiterals:  []string{"/contacts/field-operations/", "/undo"},
+		PathParams:    []string{"operation_id"},
+		SuccessStatus: 202,
+		Empty:         false,
+		Binary:        false,
+		Idempotent:    false,
+		RetryClass:    RetryClassDeduplicatedAdmission,
+	},
 	UnsubscribeContact: operationSpec{
 		ID:            "unsubscribeContact",
 		Method:        "POST",
@@ -869,6 +1544,39 @@ var operations = struct {
 		Method:        "PATCH",
 		PathLiterals:  []string{"/contacts/", ""},
 		PathParams:    []string{"contact_id"},
+		SuccessStatus: 200,
+		Empty:         false,
+		Binary:        false,
+		Idempotent:    false,
+		RetryClass:    RetryClassNaturallyIdempotent,
+	},
+	UpdateContactEventProducer: operationSpec{
+		ID:            "updateContactEventProducer",
+		Method:        "PUT",
+		PathLiterals:  []string{"/contact-event-producers/", ""},
+		PathParams:    []string{"producer_id"},
+		SuccessStatus: 200,
+		Empty:         false,
+		Binary:        false,
+		Idempotent:    false,
+		RetryClass:    RetryClassNaturallyIdempotent,
+	},
+	UpdateCustomField: operationSpec{
+		ID:            "updateCustomField",
+		Method:        "PATCH",
+		PathLiterals:  []string{"/custom-fields/", ""},
+		PathParams:    []string{"field_id"},
+		SuccessStatus: 200,
+		Empty:         false,
+		Binary:        false,
+		Idempotent:    false,
+		RetryClass:    RetryClassNaturallyIdempotent,
+	},
+	UpdateCustomFieldOption: operationSpec{
+		ID:            "updateCustomFieldOption",
+		Method:        "PATCH",
+		PathLiterals:  []string{"/custom-fields/", "/options/", ""},
+		PathParams:    []string{"field_id", "option_id"},
 		SuccessStatus: 200,
 		Empty:         false,
 		Binary:        false,
