@@ -4,9 +4,9 @@
     "raw_sha256": "30b7669e4008412a4391da7630943648ace16a7e4375ca0dfd99fd552a5346b5",
     "contract_sha256": "043858ab1893435aaad37a01cad3857e5d8fc6a2ba23cc8e7aef6793f8d4832c"
   },
-  "ir_sha256": "f58d14613d98b7f01e2de5b1d20b9dc5133771846ed6f9ae3d81908e5de39bbb",
+  "ir_sha256": "3ddfbeed2132ac543e52daaa9a82d06a94e2507ae060858ae10f24c8a084d242",
   "files": {
-    "models_gen.go": "cc73615d2b6153e1918664b4fc0caa47d52638d661837fc683307ba8edebd439",
+    "models_gen.go": "8f198110979fa176c9013bad943c5ad9830c42e380fc7ac8dec78da7f8ec211f",
     "unions_gen.go": "46a7180792876ff820b98fa1bc73cfa459b2400ef0a86f4673d1abe4f3d7979a",
     "operations_gen.go": "740b148f7b8e489db9069333dc05e80badffabe4a4db1b658db9fda52b057053",
     "analytics_gen.go": "e3630bbaa08e129468c1854858b3376b9684cc0907c58d1219a9fce81db105dc",

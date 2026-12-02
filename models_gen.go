@@ -2130,8 +2130,7 @@ func (m *CustomFieldListResponse) setMeta(meta ResponseMeta) {
 	m.Meta = meta
 }
 
-type CustomFieldMembership struct {
-}
+type CustomFieldMembership = json.RawMessage
 
 type CustomFieldOperation string
 
@@ -2242,8 +2241,7 @@ type CustomFieldSource struct {
 	Stale            bool      `json:"stale"`
 }
 
-type CustomFieldSources struct {
-}
+type CustomFieldSources = map[string]CustomFieldSource
 
 type CustomFieldSourceWrite struct {
 	ObservedAt       *time.Time `json:"observed_at,omitempty"`
@@ -2251,8 +2249,7 @@ type CustomFieldSourceWrite struct {
 	Revision         *int       `json:"revision,omitempty"`
 }
 
-type CustomFieldSourceWrites struct {
-}
+type CustomFieldSourceWrites = map[string]CustomFieldSourceWrite
 
 type CustomFieldType string
 
@@ -2322,8 +2319,7 @@ func (m *CustomFieldUsage) setMeta(meta ResponseMeta) {
 	m.Meta = meta
 }
 
-type CustomFieldValues struct {
-}
+type CustomFieldValues = json.RawMessage
 
 type DNSRecord struct {
 	Host                  string           `json:"host"`
