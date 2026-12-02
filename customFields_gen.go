@@ -4,6 +4,7 @@ package epostix
 
 import (
 	"context"
+	"net/http"
 	"net/url"
 	"time"
 )
@@ -19,8 +20,8 @@ type ActivateCustomFieldConstraintsParams struct {
 	IfMatch *string
 }
 
-func (p *ActivateCustomFieldConstraintsParams) values() url.Values {
-	out := url.Values{}
+func (p *ActivateCustomFieldConstraintsParams) header() http.Header {
+	out := http.Header{}
 	if p == nil {
 		return out
 	}
@@ -36,8 +37,8 @@ type ArchiveCustomFieldParams struct {
 	IfMatch *string
 }
 
-func (p *ArchiveCustomFieldParams) values() url.Values {
-	out := url.Values{}
+func (p *ArchiveCustomFieldParams) header() http.Header {
+	out := http.Header{}
 	if p == nil {
 		return out
 	}
@@ -53,8 +54,8 @@ type CancelCustomFieldConstraintsParams struct {
 	IfMatch *string
 }
 
-func (p *CancelCustomFieldConstraintsParams) values() url.Values {
-	out := url.Values{}
+func (p *CancelCustomFieldConstraintsParams) header() http.Header {
+	out := http.Header{}
 	if p == nil {
 		return out
 	}
@@ -70,8 +71,8 @@ type CreateCustomFieldChildParams struct {
 	IfMatch *string
 }
 
-func (p *CreateCustomFieldChildParams) values() url.Values {
-	out := url.Values{}
+func (p *CreateCustomFieldChildParams) header() http.Header {
+	out := http.Header{}
 	if p == nil {
 		return out
 	}
@@ -87,8 +88,8 @@ type CreateCustomFieldOptionParams struct {
 	IfMatch *string
 }
 
-func (p *CreateCustomFieldOptionParams) values() url.Values {
-	out := url.Values{}
+func (p *CreateCustomFieldOptionParams) header() http.Header {
+	out := http.Header{}
 	if p == nil {
 		return out
 	}
@@ -175,8 +176,8 @@ type ReorderCustomFieldOptionsParams struct {
 	IfMatch *string
 }
 
-func (p *ReorderCustomFieldOptionsParams) values() url.Values {
-	out := url.Values{}
+func (p *ReorderCustomFieldOptionsParams) header() http.Header {
+	out := http.Header{}
 	if p == nil {
 		return out
 	}
@@ -192,8 +193,8 @@ type ReplaceCustomFieldGrantsParams struct {
 	IfMatch *string
 }
 
-func (p *ReplaceCustomFieldGrantsParams) values() url.Values {
-	out := url.Values{}
+func (p *ReplaceCustomFieldGrantsParams) header() http.Header {
+	out := http.Header{}
 	if p == nil {
 		return out
 	}
@@ -209,8 +210,8 @@ type RestoreCustomFieldParams struct {
 	IfMatch *string
 }
 
-func (p *RestoreCustomFieldParams) values() url.Values {
-	out := url.Values{}
+func (p *RestoreCustomFieldParams) header() http.Header {
+	out := http.Header{}
 	if p == nil {
 		return out
 	}
@@ -226,8 +227,8 @@ type RetireCustomFieldOptionParams struct {
 	IfMatch *string
 }
 
-func (p *RetireCustomFieldOptionParams) values() url.Values {
-	out := url.Values{}
+func (p *RetireCustomFieldOptionParams) header() http.Header {
+	out := http.Header{}
 	if p == nil {
 		return out
 	}
@@ -243,8 +244,8 @@ type UpdateCustomFieldParams struct {
 	IfMatch *string
 }
 
-func (p *UpdateCustomFieldParams) values() url.Values {
-	out := url.Values{}
+func (p *UpdateCustomFieldParams) header() http.Header {
+	out := http.Header{}
 	if p == nil {
 		return out
 	}
@@ -260,8 +261,8 @@ type UpdateCustomFieldOptionParams struct {
 	IfMatch *string
 }
 
-func (p *UpdateCustomFieldOptionParams) values() url.Values {
-	out := url.Values{}
+func (p *UpdateCustomFieldOptionParams) header() http.Header {
+	out := http.Header{}
 	if p == nil {
 		return out
 	}
@@ -275,9 +276,9 @@ func (p *UpdateCustomFieldOptionParams) values() url.Values {
 
 func (r *CustomFieldsResource) ActivateCustomFieldConstraints(ctx context.Context, fieldID string, params *ActivateCustomFieldConstraintsParams, opts ...RequestOption) (*CustomField, error) {
 	req := &requestInput{
-		op:    operations.ActivateCustomFieldConstraints,
-		path:  []string{fieldID},
-		query: params.values(),
+		op:     operations.ActivateCustomFieldConstraints,
+		path:   []string{fieldID},
+		header: params.header(),
 	}
 
 	return execute[CustomField](ctx, r.client, req, opts...)
@@ -285,9 +286,9 @@ func (r *CustomFieldsResource) ActivateCustomFieldConstraints(ctx context.Contex
 
 func (r *CustomFieldsResource) ArchiveCustomField(ctx context.Context, fieldID string, params *ArchiveCustomFieldParams, opts ...RequestOption) (*CustomField, error) {
 	req := &requestInput{
-		op:    operations.ArchiveCustomField,
-		path:  []string{fieldID},
-		query: params.values(),
+		op:     operations.ArchiveCustomField,
+		path:   []string{fieldID},
+		header: params.header(),
 	}
 
 	return execute[CustomField](ctx, r.client, req, opts...)
@@ -295,9 +296,9 @@ func (r *CustomFieldsResource) ArchiveCustomField(ctx context.Context, fieldID s
 
 func (r *CustomFieldsResource) CancelCustomFieldConstraints(ctx context.Context, fieldID string, params *CancelCustomFieldConstraintsParams, opts ...RequestOption) (*CustomField, error) {
 	req := &requestInput{
-		op:    operations.CancelCustomFieldConstraints,
-		path:  []string{fieldID},
-		query: params.values(),
+		op:     operations.CancelCustomFieldConstraints,
+		path:   []string{fieldID},
+		header: params.header(),
 	}
 
 	return execute[CustomField](ctx, r.client, req, opts...)
@@ -314,10 +315,10 @@ func (r *CustomFieldsResource) CreateCustomField(ctx context.Context, body *Cust
 
 func (r *CustomFieldsResource) CreateCustomFieldChild(ctx context.Context, fieldID string, body *CustomFieldChildAdd, params *CreateCustomFieldChildParams, opts ...RequestOption) (*CustomField, error) {
 	req := &requestInput{
-		op:    operations.CreateCustomFieldChild,
-		path:  []string{fieldID},
-		query: params.values(),
-		body:  body,
+		op:     operations.CreateCustomFieldChild,
+		path:   []string{fieldID},
+		header: params.header(),
+		body:   body,
 	}
 
 	return execute[CustomField](ctx, r.client, req, opts...)
@@ -325,10 +326,10 @@ func (r *CustomFieldsResource) CreateCustomFieldChild(ctx context.Context, field
 
 func (r *CustomFieldsResource) CreateCustomFieldOption(ctx context.Context, fieldID string, body *CustomFieldOptionCreate, params *CreateCustomFieldOptionParams, opts ...RequestOption) (*CustomField, error) {
 	req := &requestInput{
-		op:    operations.CreateCustomFieldOption,
-		path:  []string{fieldID},
-		query: params.values(),
-		body:  body,
+		op:     operations.CreateCustomFieldOption,
+		path:   []string{fieldID},
+		header: params.header(),
+		body:   body,
 	}
 
 	return execute[CustomField](ctx, r.client, req, opts...)
@@ -408,10 +409,10 @@ func (r *CustomFieldsResource) ListCustomFieldsIterator(ctx context.Context, par
 
 func (r *CustomFieldsResource) ReorderCustomFieldOptions(ctx context.Context, fieldID string, body *CustomFieldOptionOrder, params *ReorderCustomFieldOptionsParams, opts ...RequestOption) (*CustomField, error) {
 	req := &requestInput{
-		op:    operations.ReorderCustomFieldOptions,
-		path:  []string{fieldID},
-		query: params.values(),
-		body:  body,
+		op:     operations.ReorderCustomFieldOptions,
+		path:   []string{fieldID},
+		header: params.header(),
+		body:   body,
 	}
 
 	return execute[CustomField](ctx, r.client, req, opts...)
@@ -419,10 +420,10 @@ func (r *CustomFieldsResource) ReorderCustomFieldOptions(ctx context.Context, fi
 
 func (r *CustomFieldsResource) ReplaceCustomFieldGrants(ctx context.Context, fieldID string, body *CustomFieldGrants, params *ReplaceCustomFieldGrantsParams, opts ...RequestOption) (*CustomFieldGrants, error) {
 	req := &requestInput{
-		op:    operations.ReplaceCustomFieldGrants,
-		path:  []string{fieldID},
-		query: params.values(),
-		body:  body,
+		op:     operations.ReplaceCustomFieldGrants,
+		path:   []string{fieldID},
+		header: params.header(),
+		body:   body,
 	}
 
 	return execute[CustomFieldGrants](ctx, r.client, req, opts...)
@@ -430,9 +431,9 @@ func (r *CustomFieldsResource) ReplaceCustomFieldGrants(ctx context.Context, fie
 
 func (r *CustomFieldsResource) RestoreCustomField(ctx context.Context, fieldID string, params *RestoreCustomFieldParams, opts ...RequestOption) (*CustomField, error) {
 	req := &requestInput{
-		op:    operations.RestoreCustomField,
-		path:  []string{fieldID},
-		query: params.values(),
+		op:     operations.RestoreCustomField,
+		path:   []string{fieldID},
+		header: params.header(),
 	}
 
 	return execute[CustomField](ctx, r.client, req, opts...)
@@ -440,9 +441,9 @@ func (r *CustomFieldsResource) RestoreCustomField(ctx context.Context, fieldID s
 
 func (r *CustomFieldsResource) RetireCustomFieldOption(ctx context.Context, fieldID string, optionID string, params *RetireCustomFieldOptionParams, opts ...RequestOption) (*CustomField, error) {
 	req := &requestInput{
-		op:    operations.RetireCustomFieldOption,
-		path:  []string{fieldID, optionID},
-		query: params.values(),
+		op:     operations.RetireCustomFieldOption,
+		path:   []string{fieldID, optionID},
+		header: params.header(),
 	}
 
 	return execute[CustomField](ctx, r.client, req, opts...)
@@ -450,10 +451,10 @@ func (r *CustomFieldsResource) RetireCustomFieldOption(ctx context.Context, fiel
 
 func (r *CustomFieldsResource) UpdateCustomField(ctx context.Context, fieldID string, body *CustomFieldUpdate, params *UpdateCustomFieldParams, opts ...RequestOption) (*CustomField, error) {
 	req := &requestInput{
-		op:    operations.UpdateCustomField,
-		path:  []string{fieldID},
-		query: params.values(),
-		body:  body,
+		op:     operations.UpdateCustomField,
+		path:   []string{fieldID},
+		header: params.header(),
+		body:   body,
 	}
 
 	return execute[CustomField](ctx, r.client, req, opts...)
@@ -461,10 +462,10 @@ func (r *CustomFieldsResource) UpdateCustomField(ctx context.Context, fieldID st
 
 func (r *CustomFieldsResource) UpdateCustomFieldOption(ctx context.Context, fieldID string, optionID string, body *CustomFieldOptionUpdate, params *UpdateCustomFieldOptionParams, opts ...RequestOption) (*CustomField, error) {
 	req := &requestInput{
-		op:    operations.UpdateCustomFieldOption,
-		path:  []string{fieldID, optionID},
-		query: params.values(),
-		body:  body,
+		op:     operations.UpdateCustomFieldOption,
+		path:   []string{fieldID, optionID},
+		header: params.header(),
+		body:   body,
 	}
 
 	return execute[CustomField](ctx, r.client, req, opts...)

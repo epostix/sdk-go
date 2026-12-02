@@ -772,24 +772,24 @@ func (v ConsentSource) String() string {
 }
 
 type Contact struct {
-	CreatedAt              time.Time                           `json:"created_at"`
-	Email                  string                              `json:"email"`
-	EngagementTier         ContactEngagementTier               `json:"engagement_tier"`
-	ID                     string                              `json:"id"`
-	Source                 ContactSource                       `json:"source"`
-	Status                 ContactStatus                       `json:"status"`
-	Tags                   []Tag                               `json:"tags"`
-	UpdatedAt              time.Time                           `json:"updated_at"`
-	CampaignsReceivedCount *int                                `json:"campaigns_received_count,omitempty"`
-	CustomFieldSources     *CustomFieldSources                 `json:"custom_field_sources,omitempty"`
-	CustomFields           *CustomFieldValues                  `json:"custom_fields,omitempty"`
-	LastActivityAt         Optional[time.Time]                 `json:"last_activity_at,omitzero"`
-	Name                   *string                             `json:"name,omitempty"`
-	StatusChangedAt        Optional[time.Time]                 `json:"status_changed_at,omitzero"`
-	StatusReason           Optional[string]                    `json:"status_reason,omitzero"`
-	StatusSource           Optional[ContactStatusSourceObject] `json:"status_source,omitzero"`
-	Suppressions           []SuppressionRecord                 `json:"suppressions,omitempty"`
-	Meta                   ResponseMeta                        `json:"-"`
+	CreatedAt              time.Time               `json:"created_at"`
+	Email                  string                  `json:"email"`
+	EngagementTier         ContactEngagementTier   `json:"engagement_tier"`
+	ID                     string                  `json:"id"`
+	Source                 ContactSource           `json:"source"`
+	Status                 ContactStatus           `json:"status"`
+	Tags                   []Tag                   `json:"tags"`
+	UpdatedAt              time.Time               `json:"updated_at"`
+	CampaignsReceivedCount *int                    `json:"campaigns_received_count,omitempty"`
+	CustomFieldSources     *CustomFieldSources     `json:"custom_field_sources,omitempty"`
+	CustomFields           *CustomFieldValues      `json:"custom_fields,omitempty"`
+	LastActivityAt         Optional[time.Time]     `json:"last_activity_at,omitzero"`
+	Name                   *string                 `json:"name,omitempty"`
+	StatusChangedAt        Optional[time.Time]     `json:"status_changed_at,omitzero"`
+	StatusReason           Optional[string]        `json:"status_reason,omitzero"`
+	StatusSource           Optional[ConsentSource] `json:"status_source,omitzero"`
+	Suppressions           []SuppressionRecord     `json:"suppressions,omitempty"`
+	Meta                   ResponseMeta            `json:"-"`
 }
 
 func (m *Contact) setMeta(meta ResponseMeta) {
@@ -1786,7 +1786,7 @@ type ContactStatusChangedEventData struct {
 	PreviousStatus ContactStatusChangedEventDataPreviousStatus `json:"previous_status"`
 	Reason         string                                      `json:"reason"`
 	Sequence       int                                         `json:"sequence"`
-	Source         ContactStatusChangedEventDataSourceObject   `json:"source"`
+	Source         ConsentSource                               `json:"source"`
 	Status         ContactStatusChangedEventDataStatus         `json:"status"`
 }
 
@@ -1814,9 +1814,6 @@ func (v ContactStatusChangedEventDataPreviousStatus) String() string {
 	return string(v)
 }
 
-type ContactStatusChangedEventDataSourceObject struct {
-}
-
 type ContactStatusChangedEventDataStatus string
 
 const (
@@ -1839,9 +1836,6 @@ func (v ContactStatusChangedEventDataStatus) Known() bool {
 
 func (v ContactStatusChangedEventDataStatus) String() string {
 	return string(v)
-}
-
-type ContactStatusSourceObject struct {
 }
 
 type ContactUpdate struct {
@@ -3777,17 +3771,17 @@ type SpamRule struct {
 }
 
 type Suppression struct {
-	CreatedAt       time.Time               `json:"created_at"`
-	Email           string                  `json:"email"`
-	ID              string                  `json:"id"`
-	Origin          SuppressionOriginObject `json:"origin"`
-	Reason          SuppressionReason       `json:"reason"`
-	Scope           SuppressionScope        `json:"scope"`
-	Source          SuppressionSourceObject `json:"source"`
-	SuppressedUntil time.Time               `json:"suppressed_until"`
-	Temporary       bool                    `json:"temporary"`
-	UpdatedAt       time.Time               `json:"updated_at"`
-	Meta            ResponseMeta            `json:"-"`
+	CreatedAt       time.Time         `json:"created_at"`
+	Email           string            `json:"email"`
+	ID              string            `json:"id"`
+	Origin          SuppressionOrigin `json:"origin"`
+	Reason          SuppressionReason `json:"reason"`
+	Scope           SuppressionScope  `json:"scope"`
+	Source          ConsentSource     `json:"source"`
+	SuppressedUntil time.Time         `json:"suppressed_until"`
+	Temporary       bool              `json:"temporary"`
+	UpdatedAt       time.Time         `json:"updated_at"`
+	Meta            ResponseMeta      `json:"-"`
 }
 
 func (m *Suppression) setMeta(meta ResponseMeta) {
@@ -3799,26 +3793,23 @@ type SuppressionCreate struct {
 }
 
 type SuppressionDetail struct {
-	Email           string                                  `json:"email"`
-	Suppressed      bool                                    `json:"suppressed"`
-	Suppressions    []SuppressionRecord                     `json:"suppressions"`
-	BounceHistory   []BounceHistoryEntry                    `json:"bounce_history,omitempty"`
-	CreatedAt       *time.Time                              `json:"created_at,omitempty"`
-	Origin          Optional[SuppressionDetailOriginObject] `json:"origin,omitzero"`
-	Reason          *SuppressionDetailReason                `json:"reason,omitempty"`
-	Scope           *SuppressionScope                       `json:"scope,omitempty"`
-	Source          Optional[SuppressionDetailSourceObject] `json:"source,omitzero"`
-	SuppressedUntil Optional[time.Time]                     `json:"suppressed_until,omitzero"`
-	Temporary       *bool                                   `json:"temporary,omitempty"`
-	UpdatedAt       *time.Time                              `json:"updated_at,omitempty"`
-	Meta            ResponseMeta                            `json:"-"`
+	Email           string                      `json:"email"`
+	Suppressed      bool                        `json:"suppressed"`
+	Suppressions    []SuppressionRecord         `json:"suppressions"`
+	BounceHistory   []BounceHistoryEntry        `json:"bounce_history,omitempty"`
+	CreatedAt       *time.Time                  `json:"created_at,omitempty"`
+	Origin          Optional[SuppressionOrigin] `json:"origin,omitzero"`
+	Reason          *SuppressionDetailReason    `json:"reason,omitempty"`
+	Scope           *SuppressionScope           `json:"scope,omitempty"`
+	Source          Optional[ConsentSource]     `json:"source,omitzero"`
+	SuppressedUntil Optional[time.Time]         `json:"suppressed_until,omitzero"`
+	Temporary       *bool                       `json:"temporary,omitempty"`
+	UpdatedAt       *time.Time                  `json:"updated_at,omitempty"`
+	Meta            ResponseMeta                `json:"-"`
 }
 
 func (m *SuppressionDetail) setMeta(meta ResponseMeta) {
 	m.Meta = meta
-}
-
-type SuppressionDetailOriginObject struct {
 }
 
 type SuppressionDetailReason string
@@ -3849,21 +3840,15 @@ func (v SuppressionDetailReason) String() string {
 	return string(v)
 }
 
-type SuppressionDetailSourceObject struct {
-}
-
 type SuppressionEventData struct {
-	Email           string                           `json:"email"`
-	Origin          SuppressionEventDataOriginObject `json:"origin"`
-	Reason          SuppressionEventDataReason       `json:"reason"`
-	Scope           SuppressionScope                 `json:"scope"`
-	Source          SuppressionEventDataSourceObject `json:"source"`
-	Temporary       bool                             `json:"temporary"`
-	CreatedAt       *time.Time                       `json:"created_at,omitempty"`
-	SuppressedUntil *time.Time                       `json:"suppressed_until,omitempty"`
-}
-
-type SuppressionEventDataOriginObject struct {
+	Email           string                     `json:"email"`
+	Origin          SuppressionOrigin          `json:"origin"`
+	Reason          SuppressionEventDataReason `json:"reason"`
+	Scope           SuppressionScope           `json:"scope"`
+	Source          ConsentSource              `json:"source"`
+	Temporary       bool                       `json:"temporary"`
+	CreatedAt       *time.Time                 `json:"created_at,omitempty"`
+	SuppressedUntil *time.Time                 `json:"suppressed_until,omitempty"`
 }
 
 type SuppressionEventDataReason string
@@ -3892,9 +3877,6 @@ func (v SuppressionEventDataReason) Known() bool {
 
 func (v SuppressionEventDataReason) String() string {
 	return string(v)
-}
-
-type SuppressionEventDataSourceObject struct {
 }
 
 type SuppressionListResponse struct {
@@ -3928,9 +3910,6 @@ func (v SuppressionOrigin) String() string {
 	return string(v)
 }
 
-type SuppressionOriginObject struct {
-}
-
 type SuppressionReason string
 
 const (
@@ -3960,17 +3939,14 @@ func (v SuppressionReason) String() string {
 }
 
 type SuppressionRecord struct {
-	CreatedAt       time.Time                     `json:"created_at"`
-	Origin          SuppressionRecordOriginObject `json:"origin"`
-	Reason          SuppressionRecordReason       `json:"reason"`
-	Scope           SuppressionScope              `json:"scope"`
-	Source          SuppressionRecordSourceObject `json:"source"`
-	SuppressedUntil time.Time                     `json:"suppressed_until"`
-	Temporary       bool                          `json:"temporary"`
-	UpdatedAt       time.Time                     `json:"updated_at"`
-}
-
-type SuppressionRecordOriginObject struct {
+	CreatedAt       time.Time               `json:"created_at"`
+	Origin          SuppressionOrigin       `json:"origin"`
+	Reason          SuppressionRecordReason `json:"reason"`
+	Scope           SuppressionScope        `json:"scope"`
+	Source          ConsentSource           `json:"source"`
+	SuppressedUntil time.Time               `json:"suppressed_until"`
+	Temporary       bool                    `json:"temporary"`
+	UpdatedAt       time.Time               `json:"updated_at"`
 }
 
 type SuppressionRecordReason string
@@ -4001,9 +3977,6 @@ func (v SuppressionRecordReason) String() string {
 	return string(v)
 }
 
-type SuppressionRecordSourceObject struct {
-}
-
 type SuppressionScope string
 
 const (
@@ -4022,9 +3995,6 @@ func (v SuppressionScope) Known() bool {
 
 func (v SuppressionScope) String() string {
 	return string(v)
-}
-
-type SuppressionSourceObject struct {
 }
 
 type Tag struct {

@@ -454,3 +454,29 @@ func TestDerivedClientDoesNotShareCredentials(t *testing.T) {
 		t.Error("the derived credential must be used by the derived client")
 	}
 }
+
+func TestIfMatchTravelsAsAHeaderNotAQueryParameter(t *testing.T) {
+	var seen *http.Request
+
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		seen = r.Clone(context.Background())
+		w.Header().Set("Content-Type", "application/json")
+		w.Write([]byte(`{"id":"con_1","email":"a@example.com"}`))
+	}))
+	defer server.Close()
+
+	client := New("tix_test_abc", WithBaseURL(server.URL), WithRetryPolicy(DisabledRetryPolicy()))
+
+	_, err := client.Contacts.UpdateContact(context.Background(), "con_1", &ContactUpdate{}, &UpdateContactParams{IfMatch: new(`"3"`)})
+	if err != nil {
+		t.Fatalf("update contact: %v", err)
+	}
+
+	if got := seen.Header.Get("If-Match"); got != `"3"` {
+		t.Fatalf("If-Match header = %q, want %q", got, `"3"`)
+	}
+
+	if seen.URL.RawQuery != "" {
+		t.Fatalf("If-Match must not reach the query string, got %q", seen.URL.RawQuery)
+	}
+}

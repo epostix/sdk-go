@@ -4,6 +4,7 @@ package epostix
 
 import (
 	"context"
+	"net/http"
 	"net/url"
 	"time"
 )
@@ -143,8 +144,8 @@ type UpdateContactParams struct {
 	IfMatch *string
 }
 
-func (p *UpdateContactParams) values() url.Values {
-	out := url.Values{}
+func (p *UpdateContactParams) header() http.Header {
+	out := http.Header{}
 	if p == nil {
 		return out
 	}
@@ -160,8 +161,8 @@ type UpsertContactParams struct {
 	IfMatch *string
 }
 
-func (p *UpsertContactParams) values() url.Values {
-	out := url.Values{}
+func (p *UpsertContactParams) header() http.Header {
+	out := http.Header{}
 	if p == nil {
 		return out
 	}
@@ -427,10 +428,10 @@ func (r *ContactsResource) UnsubscribeContact(ctx context.Context, contactID str
 
 func (r *ContactsResource) UpdateContact(ctx context.Context, contactID string, body *ContactUpdate, params *UpdateContactParams, opts ...RequestOption) (*Contact, error) {
 	req := &requestInput{
-		op:    operations.UpdateContact,
-		path:  []string{contactID},
-		query: params.values(),
-		body:  body,
+		op:     operations.UpdateContact,
+		path:   []string{contactID},
+		header: params.header(),
+		body:   body,
 	}
 
 	return execute[Contact](ctx, r.client, req, opts...)
@@ -438,10 +439,10 @@ func (r *ContactsResource) UpdateContact(ctx context.Context, contactID string, 
 
 func (r *ContactsResource) UpsertContact(ctx context.Context, email string, body *ContactUpsert, params *UpsertContactParams, opts ...RequestOption) (*Contact, error) {
 	req := &requestInput{
-		op:    operations.UpsertContact,
-		path:  []string{email},
-		query: params.values(),
-		body:  body,
+		op:     operations.UpsertContact,
+		path:   []string{email},
+		header: params.header(),
+		body:   body,
 	}
 
 	return execute[Contact](ctx, r.client, req, opts...)
