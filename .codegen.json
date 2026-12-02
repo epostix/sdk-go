@@ -1,22 +1,24 @@
 {
   "generator": "epostix-codegen",
   "spec": {
-    "raw_sha256": "54379af3745df1d6ff6e25c0a00105eefcc7887a70aaf39db0998e3ffce4a8a7",
-    "contract_sha256": "8bf52ce46c813c19a334353438be0aa57e581a6b4a81fa6c03ccb6c8c36d47e0"
+    "raw_sha256": "30b7669e4008412a4391da7630943648ace16a7e4375ca0dfd99fd552a5346b5",
+    "contract_sha256": "043858ab1893435aaad37a01cad3857e5d8fc6a2ba23cc8e7aef6793f8d4832c"
   },
-  "ir_sha256": "b6ce8bbe98f47fad49e3c929de5d8094da77a2144ec228074cbb5dc87fcb1193",
+  "ir_sha256": "f58d14613d98b7f01e2de5b1d20b9dc5133771846ed6f9ae3d81908e5de39bbb",
   "files": {
-    "models_gen.go": "9fed3bf0f8f55fcfab5e9c1d210abd6b0f6a3d6392b52701d30c461d4486acc7",
+    "models_gen.go": "cc73615d2b6153e1918664b4fc0caa47d52638d661837fc683307ba8edebd439",
     "unions_gen.go": "46a7180792876ff820b98fa1bc73cfa459b2400ef0a86f4673d1abe4f3d7979a",
-    "operations_gen.go": "aaad9516d0509d09d9fad7cbb7a385b28af58285acdc3785675cbb4a1451a66f",
+    "operations_gen.go": "740b148f7b8e489db9069333dc05e80badffabe4a4db1b658db9fda52b057053",
     "analytics_gen.go": "e3630bbaa08e129468c1854858b3376b9684cc0907c58d1219a9fce81db105dc",
-    "apiKeys_gen.go": "bfd8088248928e668e5db89b7973dc3d98cefde879d4bb0f263357f41fac6188",
+    "apiKeys_gen.go": "e1ae53647c9a930e0128064aec7be760e72a9214f8b57bf3dfdeb6e18533837d",
     "attachments_gen.go": "84c2a535c9d77e51ecacf2ccd995f6ca81de7c7faa972cb973046b8d8838f66a",
     "broadcasts_gen.go": "c00f04c533c05f2d3839163a2228b2736bab6ddd818a770e5c4e4c32906bc2fc",
-    "contacts_gen.go": "0317b376d445ec8f794dfb6b0f07278fba79b53ed7355c4dace3a80864a94219",
-    "domains_gen.go": "e1405e1f61ee172767719302f40b143a7dbe3437c6439a511acf50c08510e77a",
+    "contactEvents_gen.go": "d64bd2c98352ab52bb05f44fa49c07d5ef142968d02b76d8f4ea1d814800370d",
+    "contacts_gen.go": "67fd1bead77788287d51429a58f74faff2f945ac34da96b571184b700bf3c1a4",
+    "customFields_gen.go": "408a06ace600a0097f40fad01b484479c19fbbff0ce09923248931f1e4289c51",
+    "domains_gen.go": "68dd811001e6634e3bf454d621783ea35efd5b5738cd4c8c2fdb207e7d214ecc",
     "emails_gen.go": "fbea8de7311ed24be4e43964cd612ba062fae7d732c1979c1ed2a15e9ef8461e",
-    "events_gen.go": "48035338efb66882099dbe7bcf61a5a6f386c637e066677c202372e9d480787b",
+    "events_gen.go": "8df4a81ce83dd367e85ccf815b6bb022a17a91b57ca15aceeb8742dc9a922e56",
     "inbound_gen.go": "46c448c842171347d13c11df2a4457cf1d73119f5fa46484e87acbfe173c0bcf",
     "suppressions_gen.go": "0fd7b1a1573ad2052b6b92632fcf4649362a28f896f294e5300dca5d4c3ba357",
     "tags_gen.go": "01a04cd494ef8caa7259ceed40364de30cfb47f0eda07c10b32d47182bcde74a",
@@ -24,6 +26,6 @@
     "templates_versions_gen.go": "434cd22a0ac89e04d89b81cf78e74f8bc2ea1dc1d30699fc2f5d0a36ae8e42d1",
     "webhooks_gen.go": "25d40d97cda13fbba6d00381c0fdca090008bad05d234fb39f2a2b5888f86f9f",
     "webhooks_logs_gen.go": "af589c346c2688f2dc00c67d354216b831fde559f65be3a5fcf876ec10f0485a",
-    "resources_gen.go": "f51837eab8cb657dd2e6fcb1a336fbbbc0cb3e25d55c976f38956d28e9f9badc"
+    "resources_gen.go": "2258cde8469c88d13188b51d965eeb799fd5309be6f6c85ca84c8c68cb2c13be"
   }
 }

@@ -72,6 +72,15 @@ func (r *DomainsResource) GetDomain(ctx context.Context, domainID string, opts .
 	return execute[Domain](ctx, r.client, req, opts...)
 }
 
+func (r *DomainsResource) GetDomainSendingCapacity(ctx context.Context, domainID string, opts ...RequestOption) (*SendingCapacity, error) {
+	req := &requestInput{
+		op:   operations.GetDomainSendingCapacity,
+		path: []string{domainID},
+	}
+
+	return execute[SendingCapacity](ctx, r.client, req, opts...)
+}
+
 func (r *DomainsResource) ListDomains(ctx context.Context, params *ListDomainsParams, opts ...RequestOption) (*DomainListResponse, error) {
 	req := &requestInput{
 		op:    operations.ListDomains,

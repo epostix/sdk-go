@@ -59,8 +59,8 @@ func TestEveryOperationIsReachableFromTheClient(t *testing.T) {
 }
 
 func TestTheOperationTableCoversEveryOperation(t *testing.T) {
-	if count := reflect.ValueOf(operations).NumField(); count != 79 {
-		t.Fatalf("operation table has %d entries, want 79", count)
+	if count := reflect.ValueOf(operations).NumField(); count != 138 {
+		t.Fatalf("operation table has %d entries, want 138", count)
 	}
 }
 
@@ -81,7 +81,7 @@ func TestOnlyDeduplicatedOperationsAdvertiseAnIdempotencyKey(t *testing.T) {
 		}
 	}
 
-	if len(idempotent) != 7 {
-		t.Fatalf("expected 7 idempotent operations, got %d: %s", len(idempotent), strings.Join(idempotent, ", "))
+	if len(idempotent) != 11 {
+		t.Fatalf("expected 11 idempotent operations, got %d: %s", len(idempotent), strings.Join(idempotent, ", "))
 	}
 }

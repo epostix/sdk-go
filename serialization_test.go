@@ -113,7 +113,7 @@ func TestFalseAndEmptyStringReachTheWire(t *testing.T) {
 	body := EmailCreate{
 		From:           Addr("a@example.com"),
 		To:             []string{"b@example.com"},
-		Subject:        "s",
+		Subject:        new("s"),
 		AllowDuplicate: &allowDuplicate,
 		Text:           &text,
 	}
@@ -130,12 +130,12 @@ func TestFalseAndEmptyStringReachTheWire(t *testing.T) {
 }
 
 func TestMailboxEmitsNarrowestForm(t *testing.T) {
-	bare := encodeToMap(t, EmailCreate{From: Addr("a@example.com"), To: []string{"b@example.com"}, Subject: "s"})
+	bare := encodeToMap(t, EmailCreate{From: Addr("a@example.com"), To: []string{"b@example.com"}, Subject: new("s")})
 	if bare["from"] != "a@example.com" {
 		t.Errorf("a mailbox without a display name must serialize as a bare string, got %#v", bare["from"])
 	}
 
-	named := encodeToMap(t, EmailCreate{From: Named("Billing", "a@example.com"), To: []string{"b@example.com"}, Subject: "s"})
+	named := encodeToMap(t, EmailCreate{From: Named("Billing", "a@example.com"), To: []string{"b@example.com"}, Subject: new("s")})
 
 	object, ok := named["from"].(map[string]any)
 	if !ok || object["email"] != "a@example.com" || object["name"] != "Billing" {
@@ -144,7 +144,7 @@ func TestMailboxEmitsNarrowestForm(t *testing.T) {
 }
 
 func TestRecipientsAreAlwaysAnArray(t *testing.T) {
-	wire := encodeToMap(t, EmailCreate{From: Addr("a@example.com"), To: []string{"b@example.com"}, Subject: "s"})
+	wire := encodeToMap(t, EmailCreate{From: Addr("a@example.com"), To: []string{"b@example.com"}, Subject: new("s")})
 
 	recipients, ok := wire["to"].([]any)
 	if !ok || len(recipients) != 1 || recipients[0] != "b@example.com" {

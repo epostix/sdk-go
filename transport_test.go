@@ -205,7 +205,7 @@ func TestAutomaticIdempotencyKeyOnDeduplicatedSend(t *testing.T) {
 	})
 
 	_, err := client.Emails.SendEmail(context.Background(), &EmailCreate{
-		From: Addr("a@example.com"), To: []string{"b@example.com"}, Subject: "s",
+		From: Addr("a@example.com"), To: []string{"b@example.com"}, Subject: new("s"),
 	})
 	if err != nil {
 		t.Fatalf("send: %v", err)
@@ -268,7 +268,7 @@ func TestRetryReplaysIdenticalBytesAndKey(t *testing.T) {
 	}))
 
 	_, err := client.Emails.SendEmail(context.Background(), &EmailCreate{
-		From: Addr("a@example.com"), To: []string{"b@example.com"}, Subject: "s",
+		From: Addr("a@example.com"), To: []string{"b@example.com"}, Subject: new("s"),
 	})
 	if err != nil {
 		t.Fatalf("send: %v", err)
@@ -300,7 +300,7 @@ func TestValidationFailureIsNeverRetried(t *testing.T) {
 	}))
 
 	client.Emails.SendEmail(context.Background(), &EmailCreate{
-		From: Addr("a@example.com"), To: []string{"b@example.com"}, Subject: "s",
+		From: Addr("a@example.com"), To: []string{"b@example.com"}, Subject: new("s"),
 	})
 
 	if requests != 1 {
@@ -323,7 +323,7 @@ func TestLostResponseReportsUnknownOutcome(t *testing.T) {
 	client := New("tix_test_abc", WithBaseURL(server.URL), WithRetryPolicy(DisabledRetryPolicy()))
 
 	_, err := client.Emails.SendEmail(context.Background(), &EmailCreate{
-		From: Addr("a@example.com"), To: []string{"b@example.com"}, Subject: "s",
+		From: Addr("a@example.com"), To: []string{"b@example.com"}, Subject: new("s"),
 	})
 
 	var unknown *OutcomeUnknownError

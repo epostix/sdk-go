@@ -21,6 +21,7 @@ type ListEventsParams struct {
 	EndingBefore  *string
 	EventType     *ListEventsEventType
 	EmailID       *string
+	SendID        *string
 	DomainID      *string
 	To            *string
 	From          *string
@@ -49,6 +50,9 @@ func (p *ListEventsParams) values() url.Values {
 	}
 	if p.EmailID != nil {
 		out.Set("email_id", formatQueryValue(*p.EmailID))
+	}
+	if p.SendID != nil {
+		out.Set("send_id", formatQueryValue(*p.SendID))
 	}
 	if p.DomainID != nil {
 		out.Set("domain_id", formatQueryValue(*p.DomainID))
